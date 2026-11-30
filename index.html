@@ -1,0 +1,359 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Argentina 2000–2026 por gobierno</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Archivo:wght@500;700;800&display=swap" rel="stylesheet">
+<style>
+/* VOICE: mesa de gráficos sobria; el lector elige el período.
+   IDEA: la placa del tweet convertida en explorador: franjas por gobierno, cabeceras azul marino.
+   PICTURE: siete series 2000–2026 que se recortan con un deslizador doble.
+   COLOUR and TYPE: navy #0d2b4e; un color por gobierno; Archivo.
+   LAYOUT: barra de período fija arriba, aviso INDEC, tarjetas a todo el ancho. */
+:root{color-scheme:light dark;--bg:light-dark(#eef1f5,#0b1220);--card:light-dark(#fff,#141c2c);--ink:light-dark(#13202e,#e6ebf2);--muted:light-dark(#5a6676,#9aa6b6);--grid:light-dark(#dde2e8,#2a3446);--navy:#0d2b4e;--foot:light-dark(#f1f3f6,#1a2335);--warn:light-dark(#fff4e0,#33260f);--warnb:#d98a00}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.5 Archivo,system-ui,sans-serif;overflow-x:clip}
+.band{padding:clamp(18px,3vw,40px) max(4vw,14px);max-width:1180px;margin:0 auto}
+h1{font-size:clamp(28px,4.4vw,44px);line-height:1.05;margin:0 0 6px;font-weight:800;text-wrap:balance}
+.lede{color:var(--muted);margin:0 0 14px}
+.ctrl{position:sticky;top:0;z-index:5;background:var(--card);border-radius:14px;padding:12px 16px 14px;box-shadow:0 2px 10px #0002;margin:0 0 18px}
+.ctrl-top{display:flex;justify-content:space-between;align-items:baseline;gap:10px;flex-wrap:wrap}
+.range-lab{font-size:22px;font-weight:800;font-variant-numeric:tabular-nums}
+.ctrl small{color:var(--muted)}
+.slider{position:relative;height:44px;margin:4px 0 2px}
+#axis{transition:margin .15s}
+.sel{position:absolute;top:15px;height:14px;border:2px solid var(--ink);border-radius:7px;pointer-events:none}
+.slider input{position:absolute;left:calc(100% * .5 / 27 - 12px);width:calc(100% * 26 / 27 + 24px);top:10px;height:24px;margin:0;background:none;pointer-events:none;-webkit-appearance:none;appearance:none}
+.slider input::-webkit-slider-thumb{-webkit-appearance:none;pointer-events:auto;width:24px;height:24px;border-radius:50%;background:var(--navy);border:3px solid #fff;box-shadow:0 1px 4px #0006;cursor:grab}
+.slider input::-moz-range-thumb{pointer-events:auto;width:20px;height:20px;border-radius:50%;background:var(--navy);border:3px solid #fff;box-shadow:0 1px 4px #0006;cursor:grab}
+.slider input::-moz-range-track{background:none}
+.slider input:focus-visible::-webkit-slider-thumb{outline:3px solid var(--warnb)}
+.track{position:absolute;left:0;right:0;top:19px;height:6px}
+.track span{position:absolute;top:0;height:100%}
+.tl{position:relative;height:44px;margin:0}
+.tl button{position:absolute;top:0;height:44px;border:0;border-left:1px solid var(--grid);background:none;color:var(--ink);font:inherit;padding:2px 0 0;cursor:pointer;overflow:hidden;text-align:center;line-height:1.15}
+.tl button:first-child{border-left:0}
+.tl button b{display:block;font-size:13px;font-weight:800;white-space:nowrap}
+.tl button small{display:block;font-size:11px;color:var(--muted);white-space:nowrap}
+.tl button.on{background:color-mix(in srgb,var(--c) 16%,transparent);border-radius:6px}
+.tl button:hover b{text-decoration:underline}
+.tl button:focus-visible{outline:2px solid var(--warnb);outline-offset:-2px}
+.ticks{position:relative;height:16px;margin:0;font-size:11px;color:var(--muted)}
+.ticks span{position:absolute;transform:translateX(-50%)}
+.all{font:700 13px Archivo,sans-serif;background:none;border:1px solid var(--grid);color:var(--ink);border-radius:8px;padding:6px 12px;cursor:pointer;min-height:34px}
+.why{margin:12px 14px 0;border:2px solid var(--warnb);border-radius:10px;padding:10px 14px;font-size:14px}
+.why b{font-size:15px}
+.why ol{margin:6px 0 0;padding-left:20px}.why li{margin:3px 0}
+.data{background:var(--card);border-radius:14px;padding:16px 18px;margin-top:20px;box-shadow:0 1px 3px #0002}
+.data h2{margin:0 0 4px;font-size:24px}
+.data p{margin:4px 0 10px;color:var(--muted);font-size:14px}
+.data .acts{display:flex;gap:10px;flex-wrap:wrap;margin-bottom:10px}
+.data .acts a,.data .acts button{font:700 14px Archivo,sans-serif;border:1px solid var(--grid);background:var(--bg);color:var(--ink);border-radius:8px;padding:8px 14px;text-decoration:none;cursor:pointer;min-height:40px}
+.data details{border-top:1px solid var(--grid);padding:8px 0}
+.data summary{cursor:pointer;font-weight:700}
+.data table{max-width:none;font-size:13.5px;margin-top:6px}
+.data td{white-space:normal}.data td:nth-child(2){white-space:nowrap}
+.data td:last-child{text-align:left;color:var(--muted);font-size:12.5px}
+.warn{background:var(--warn);border-left:5px solid var(--warnb);border-radius:10px;padding:10px 16px;margin:0 0 18px;font-size:15px}
+.warn b{display:block;font-size:16.5px}
+.warn ul{margin:4px 0 0;padding-left:18px}
+.grid{display:grid;grid-template-columns:minmax(0,1fr);gap:20px}
+.card{background:var(--card);border-radius:14px;overflow:hidden;box-shadow:0 1px 3px #0002}
+.card header{background:var(--navy);color:#fff;text-align:center;padding:12px 14px 10px}
+.card h2{margin:0;font-size:26px;line-height:1.1;font-weight:800}
+.card header p{margin:2px 0 0;font-size:14px;opacity:.88}
+.fig{position:relative;min-height:320px;margin:10px 8px 0}
+.fig.short{min-height:240px}
+.fig>svg{position:absolute;inset:0;width:100%;height:100%;overflow:visible}
+.tbl{padding:12px 14px 0;overflow-x:auto}
+table{border-collapse:collapse;width:100%;max-width:640px;margin:0 auto;font-size:15px}
+th{font-size:12.5px;color:var(--muted);font-weight:600;text-align:right;padding:4px 10px;border-bottom:1px solid var(--grid)}
+th:first-child,td:first-child{text-align:left}
+td{padding:6px 10px;border-bottom:1px solid var(--grid);text-align:right;font-variant-numeric:tabular-nums;white-space:nowrap}
+td.g{font-weight:800}
+td.g i{display:inline-block;width:10px;height:10px;border-radius:50%;margin-right:7px}
+td .up{color:#c62828;font-weight:700}td .dn{color:#2e7d32;font-weight:700}
+.key{display:flex;gap:16px;justify-content:center;font-size:13px;color:var(--muted);padding:4px 10px 0;flex-wrap:wrap}
+.key i{display:inline-block;width:14px;height:10px;vertical-align:middle;margin-right:6px;border-radius:2px}
+.card footer{background:var(--foot);font-size:13px;padding:8px 14px 10px;margin-top:10px;color:var(--muted)}
+.card footer ul{margin:0;padding-left:16px}
+.card footer strong{color:var(--ink)}
+.notes{font-size:14px;color:var(--muted);margin-top:22px}
+.notes ul{padding-left:18px}
+svg text{font-family:Archivo,system-ui,sans-serif}
+@media(max-width:600px){.range-lab{font-size:19px}.tl button b{font-size:11.5px}.tl button small{font-size:10px}table{font-size:13.5px}td,th{padding:5px 5px}td.g i{margin-right:4px}.ctrl small{display:none}}
+</style>
+</head>
+<body>
+<main class="band">
+<h1>Argentina 2000–2026, gobierno por gobierno</h1>
+<p class="lede">Elegí el período: los siete gráficos se ajustan. Datos crudos y fuentes al final.</p>
+<div class="ctrl">
+ <div class="ctrl-top"><span class="range-lab" id="rlab"></span><span><small>Arrastrá los extremos o tocá un gobierno&nbsp;</small><button class="all" id="all">Ver todo</button></span></div>
+ <div id="axis"><div class="slider"><div class="track" id="track"></div><div class="sel" id="sel"></div>
+  <input type="range" id="a" min="2000" max="2026" step="1" value="2012" aria-label="Año inicial">
+  <input type="range" id="b" min="2000" max="2026" step="1" value="2026" aria-label="Año final"></div>
+ <div class="tl" id="tl"></div>
+ <div class="ticks" id="ticks"></div></div>
+</div>
+<div class="warn">
+ <b>2007–2015: INDEC intervenido (zona rayada)</b>
+ <ul>
+  <li>La inflación oficial pasó a ser un tercio de la real; la pobreza quedó subestimada.</li>
+  <li>Para esos años se usan fuentes alternativas (ex técnicos del INDEC, Congreso, CABA, UCA).</li>
+ </ul>
+</div>
+<div class="grid" id="grid"></div>
+<section class="data" id="datos">
+ <h2>Datos crudos y fuentes</h2>
+ <p>Cada valor de la página, con su fuente año por año. La metodología completa está en FUENTES.md.</p>
+ <div class="acts"><a href="datos.csv">datos.csv</a><a href="FUENTES.md">FUENTES.md</a><button id="copy">Copiar CSV</button><span id="copied" style="align-self:center;color:var(--muted);font-size:13px"></span></div>
+ <div id="dtabs"></div>
+</section>
+<section class="notes">
+ <ul>
+  <li>Cada año se asigna al gobierno que estuvo la mayor parte del año (2003: Néstor; 2007: Néstor).</li>
+  <li>Línea punteada = sin dato o cambio de fuente. No leer ese salto como dato.</li>
+  <li>2026 = dato parcial (ver cada gráfico).</li>
+ </ul>
+</section>
+</main>
+<script>
+{
+const ALL=[];for(let y=2000;y<=2026;y++)ALL.push(y);
+const GOV=[
+ {n:'De la Rúa',r:'2000–01',c:'#a0522d',bg:'rgba(160,82,45,.12)',from:2000,to:2001},
+ {n:'Duhalde',r:'2002',c:'#d9607a',bg:'rgba(217,96,122,.13)',from:2002,to:2002},
+ {n:'Néstor',r:'2003–07',c:'#5f6f86',bg:'rgba(95,111,134,.14)',from:2003,to:2007},
+ {n:'CFK I',r:'2008–11',c:'#11908f',bg:'rgba(17,144,143,.13)',from:2008,to:2011},
+ {n:'CFK II',r:'2012–15',c:'#3c9a3f',bg:'rgba(60,154,63,.14)',from:2012,to:2015},
+ {n:'Macri',r:'2016–19',c:'#d4ac0d',bg:'rgba(212,172,13,.16)',from:2016,to:2019},
+ {n:'Alberto',r:'2020–23',c:'#1f78d1',bg:'rgba(31,120,209,.12)',from:2020,to:2023},
+ {n:'Milei',r:'2024–26',c:'#7d3cc1',bg:'rgba(125,60,193,.13)',from:2024,to:2026}];
+const gov=y=>GOV.find(g=>y>=g.from&&y<=g.to);
+const nf=(v,d=1)=>v.toLocaleString('es-AR',{minimumFractionDigits:d,maximumFractionDigits:d});
+const pct=v=>nf(v)+'%';
+let A=2012,B=2026;
+
+const INFL=[-0.7,-1.5,41.0,3.7,6.1,12.3,9.8,25.7,23.0,15.0,25.1,22.8,25.6,26.6,38.0,26.9,41.0,24.8,47.6,53.8,36.1,50.9,94.8,211.4,117.8,31.5,33.1];
+const INFL1999=-1.8;
+const FIN=[-2.4,-3.2,-1.5,0.4,2.2,1.5,1.4,0.9,1.1,-0.5,0.2,-1.3,-2.0,-1.9,-2.5,-5.1,-5.8,-5.9,-4.9,-3.8,-8.4,-4.5,-4.2,-6.1,0.3,0.2,0.4];
+const PRI=[1.0,0.5,0.7,2.3,3.9,3.7,3.5,2.9,3.1,1.5,1.7,0.2,-0.2,-0.7,-0.9,-3.8,-4.2,-3.8,-2.3,-0.4,-6.4,-3.0,-2.4,-2.9,1.8,1.4,1.4];
+const INT=PRI.map((p,i)=>Math.round((p-FIN[i])*10)/10);
+const DEBT=[
+ {from:2000,to:2001,k:'ok',t:'Al día (hasta dic-2001)',ts:'Al día'},
+ {from:2002,to:2004,k:'def',t:'Default de 2001',ts:'Default'},
+ {from:2005,to:2013,k:'par',t:'Canjes 2005 y 2010 · holdouts impagos · sin crédito externo',ts:'Holdouts impagos'},
+ {from:2014,to:2015,k:'def',t:'Default selectivo (fallo Griesa)',ts:'Default'},
+ {from:2016,to:2018,k:'ok',t:'Al día · acuerdo holdouts · FMI 2018',ts:'Al día'},
+ {from:2019,to:2019,k:'def',t:'Reperfil.',ts:'Rep.'},
+ {from:2020,to:2020,k:'def',t:'Default',ts:'Def.'},
+ {from:2021,to:2026,k:'ok',t:'Al día · acuerdos FMI 2022 y 2025',ts:'Al día'}];
+const DC={ok:'#8fa3b8',par:'#e0a030',def:'#c62828'};
+const N8=Array(8).fill(null);
+
+const CH=[
+{id:'infl',t:'Inflación',s:'IPC, diciembre a diciembre',type:'line',indec:true,table:true,
+ key:'<span><i style="background:var(--ink);height:3px"></i>Inflación (fuentes confiables)</span><span><i style="border-top:2px dotted var(--muted);height:0"></i>Lo que decía el INDEC intervenido</span>',
+ series:[{v:INFL,f:pct,breaks:[2007,2011,2013,2017]},{v:[...Array(7).fill(null),8.5,7.2,7.7,10.9,9.5,10.8,10.9,23.9,...Array(12).fill(null)],f:v=>nf(v),official:true,below:true}],yf:v=>v+'%',
+ foot:['<strong>Fuente:</strong> INDEC (2000–06 y desde 2017). 2007–10: IPC de G. Bevacqua, ex técnica del INDEC; 2011–12: IPC-Congreso; 2013–16: IPC-CABA.','Línea gris punteada: la cifra oficial de esos años, solo para comparar. 2026: interanual a octubre.']},
+{id:'pob',t:'Pobreza e indigencia',s:'% de personas',type:'line',indec:true,
+ key:'<span><i style="background:var(--ink);height:3px"></i>Pobreza</span><span><i style="border-top:2px dashed var(--ink);height:0"></i>Indigencia</span>',
+ series:[{v:[null,38.3,57.5,47.8,40.2,33.8,26.9,25.9,28.2,29.0,26.6,24.7,null,null,null,29.0,30.3,25.7,32.0,35.5,42.0,37.3,39.2,41.7,38.1,28.2,32.3],f:pct,breaks:[2007,2011,2016]},
+         {v:[null,13.6,27.5,20.5,15.0,12.2,8.7,7.4,9.7,10.2,7.7,null,null,null,null,5.3,6.1,4.8,6.7,8.0,10.5,8.2,8.1,11.9,8.2,6.3,7.5],f:v=>nf(v),dash:true,below:true,breaks:[2007,2016]}],
+ yf:v=>v+'%',yMin0:true,
+ foot:['<strong>Fuente:</strong> INDEC, metodología vieja (2001–06: octubre 2001/02, luego 2º semestre); UCA-ODSA (2007–15); INDEC metodología nueva (desde 2016; 2026: 1er semestre).','Son tres mediciones distintas: comparar tendencias, no niveles entre ellas.']},
+{id:'inseg',t:'Inseguridad',s:'% de hogares víctimas de un delito en 12 meses (UTDT)',type:'line',
+ series:[{v:[...N8,27.3,31.8,39.6,30.6,35.3,32.5,33.5,39.0,27.5,30.6,27.2,28.3,null,25.7,32.3,28.0,null,24.1,21.8],f:pct,breaks:[2019]}],
+ yf:v=>v+'%',yMin0:true,
+ foot:['<strong>Fuente:</strong> LICIP – Universidad Di Tella. El índice nacional arranca en 2008.','Hasta 2018: medición de julio; desde 2019: promedios anuales. Sin dato 2020 ni 2024.']},
+{id:'real',t:'Poder de compra del salario',s:'Salario real de todos los asalariados (registrados y en negro)',type:'line',indec:true,rebase:true,
+ series:[{v:[100.1,100.0,75.0,78.7,80.2,86.6,95.5,95.1,101.4,102.3,105.0,114.9,121.9,121.5,123.0,125.8,118.4,119.9,109.8,98.7,97.3,95.7,92.9,80.9,82.0,93.6,98.0],f:v=>nf(v,0),breaks:[2001,2016]}],
+ yf:v=>nf(v,0),
+ foot:['<strong>Cálculo propio:</strong> 64% registrados (RIPTE) + 36% no registrados (índice de salarios INDEC), ajustado por la inflación de arriba. El primer año del período elegido = 100.','2000: solo registrados. Los no registrados se publican con 5 meses de rezago; 2015→16 sin dato.']},
+{id:'sal',t:'Salario en dólares',s:'US$ por mes: salario registrado (RIPTE) ÷ dólar libre, diciembre',type:'line',
+ series:[{v:[885,871,267,355,371,453,547,648,761,794,976,1056,998,874,854,1129,1217,1384,859,636,403,493,561,472,978,1068,1313],f:v=>v.toLocaleString('es-AR')}],
+ yf:v=>v.toLocaleString('es-AR'),yMin0:true,
+ foot:['<strong>Fuente:</strong> RIPTE; dólar oficial hasta 2010 (1 a 1 hasta 2001), blue desde 2011 (hoy cotizan casi igual). 2026: septiembre.','Mide salario vs. tipo de cambio, no poder de compra.']},
+{id:'fis',t:'Balanza fiscal',s:'Resultado del Sector Público Nacional, % del PBI',type:'bars',why:true,
+ key:'<span><i style="background:var(--ink)"></i>Financiero (con intereses)</span><span>◆ Primario (sin intereses)</span>',
+ yf:v=>v+'%',
+ foot:['<strong>Fuente:</strong> IARAF (financiero 2000–14), Ministerio de Economía / Chequeado (desde 2015). 2026: enero–octubre.','Datos 2000–2003, 2010 y 2013–14 del primario: serie oficial de la época, sin verificar.']},
+{id:'debt',t:'Deuda: ¿se pagaba?',s:'Estado de la deuda e intereses pagados (% del PBI)',type:'debt',
+ key:'<span><i style="background:#8fa3b8"></i>Al día</span><span><i style="background:#e0a030"></i>Reestructurada, holdouts impagos</span><span><i style="background:#c62828"></i>Default</span>',
+ yf:v=>v+'%',
+ foot:['<strong>Intereses</strong> = resultado primario − financiero.','Defaults: dic-2001, jul-2014 (fallo Griesa), ago-2019 (reperfilamiento en pesos), may-2020.']}
+];
+
+/* ---------- controles ---------- */
+const ia=document.getElementById('a'),ib=document.getElementById('b');
+const NC=ALL.length,cell=y=>(y-2000)/NC,pos=y=>(y-2000+.5)/NC;
+const segL=g=>cell(g.from),segW=g=>cell(g.to+1)-cell(g.from);
+document.getElementById('track').innerHTML=GOV.map(g=>`<span style="left:${segL(g)*100}%;width:${segW(g)*100}%;background:${g.c}"></span>`).join('');
+const SHORT={'De la Rúa':'DLR','Duhalde':'Duh.','Néstor':'NK','CFK I':'CFK I','CFK II':'CFK II','Macri':'Macri','Alberto':'AF','Milei':'JM'};
+const tl=document.getElementById('tl');
+tl.innerHTML=GOV.map((g,i)=>`<button data-i="${i}" style="--c:${g.c};left:${segL(g)*100}%;width:${segW(g)*100}%" aria-label="${g.n} ${g.r}"><b style="color:${g.c}"></b><small></small></button>`).join('');
+document.getElementById('ticks').innerHTML=[2000,2005,2010,2015,2020,2026].map(y=>`<span style="left:${pos(y)*100}%">${y}</span>`).join('');
+function labels(){tl.querySelectorAll('button').forEach(bt=>{const g=GOV[+bt.dataset.i],w=bt.clientWidth;
+ bt.querySelector('b').textContent=w>g.n.length*7.6?g.n:(w>SHORT[g.n].length*6.4?SHORT[g.n]:'');
+ bt.querySelector('small').textContent=w>g.r.length*6.2?g.r:''})}
+new ResizeObserver(labels).observe(tl);
+tl.addEventListener('click',e=>{const bt=e.target.closest('button');if(!bt)return;const g=GOV[+bt.dataset.i];
+ let a=g.from-1,b=g.to;if(a<2000){a=2000;b=Math.max(b,2002)}setRange(a,b)});
+document.getElementById('all').addEventListener('click',()=>setRange(2000,2026));
+ia.addEventListener('input',()=>{let a=+ia.value;if(a>+ib.value-2){a=+ib.value-2;ia.value=a}setRange(a,+ib.value)});
+ib.addEventListener('input',()=>{let b=+ib.value;if(b<+ia.value+2){b=+ia.value+2;ib.value=b}setRange(+ia.value,b)});
+
+const grid=document.getElementById('grid');
+grid.innerHTML=CH.map(c=>`<article class="card"><header><h2>${c.t}</h2><p id="sub-${c.id}">${c.s}</p></header>
+${c.table?'<div class="tbl"><table id="itab"></table></div>':''}
+<div class="fig${c.type==='debt'?' short':''}"><svg id="s-${c.id}" role="img" aria-label="${c.t}"></svg></div>
+${c.key?`<div class="key">${c.key}</div>`:''}
+${c.why?`<div class="why"><b>Por qué 2000–2014 está rayado: esos resultados se ven mejor de lo que fueron.</b> La serie de la época contaba como ingreso:<ol>
+<li><b>Ganancias del BCRA.</b> Al devaluarse el peso, las reservas en dólares valen más pesos: el BCRA anota una ganancia y se la pasa al Tesoro. Pero esos pesos se emiten. Es gasto pagado con emisión, anotado como ingreso.</li>
+<li><b>Intereses que cobraba la ANSES.</b> El fondo de las ex AFJP tenía bonos del propio Estado: el Tesoro le pagaba intereses y eso se sumaba como ingreso. El Estado pagándose a sí mismo.</li>
+<li><b>Plata de las AFJP.</b> En 2007 los ahorros de quienes pasaron al sistema estatal entraron como ingreso (sin eso, el superávit primario de 2007 baja de ~3% a ~2,4% del PBI).</li></ol>
+Desde 2015 se excluyen. Ejemplo: déficit primario 2015 = 1,8% con esos ingresos, 3,8% sin ellos (el que se muestra).</div>`:''}
+<footer><ul>${c.foot.map(f=>`<li>${f}</li>`).join('')}</ul></footer></article>`).join('');
+
+function table(){
+ const gs=GOV.filter(g=>g.to>=A&&g.from<=B);
+ const rows=gs.map(g=>{const a=g.from===2000?INFL1999:INFL[ALL.indexOf(g.from-1)],b=INFL[ALL.indexOf(g.to)],d=b-a;
+  return `<tr><td class="g"><i style="background:${g.c}"></i>${g.n}</td><td>${pct(a)}</td><td>${pct(b)}${g.n==='Milei'?'*':''}</td><td><span class="${d>0?'up':'dn'}">${d>0?'▲ +':'▼ '}${nf(d)} pp</span></td></tr>`}).join('');
+ document.getElementById('itab').innerHTML=`<thead><tr><th>Gobierno</th><th>Recibió</th><th>Dejó</th><th>Cambio</th></tr></thead><tbody>${rows}</tbody>`;
+}
+
+/* ---------- gráficos ---------- */
+function scale(c,Ys){
+ let lo=Infinity,hi=-Infinity;const off=ALL.indexOf(Ys[0]);
+ const vals=[];
+ if(c.type==='bars')Ys.forEach((y,i)=>vals.push(FIN[i+off],PRI[i+off],0));
+ else if(c.type==='debt')Ys.forEach((y,i)=>vals.push(INT[i+off],0));
+ else c._series.forEach(se=>Ys.forEach((y,i)=>{const v=se.v[i+off];if(v!=null)vals.push(v)}));
+ vals.forEach(v=>{lo=Math.min(lo,v);hi=Math.max(hi,v)});
+ if(c.yMin0||c.type==='debt'||(c.id==='infl'&&lo>=0))lo=Math.min(0,lo);
+ const span=(hi-lo)||1,raw=span/5,mag=10**Math.floor(Math.log10(raw)),step=[1,2,2.5,5,10].map(m=>m*mag).find(s=>s>=raw);
+ const yMin=(lo<0&&-lo<step*.3)?lo-step*.08:Math.floor(lo/step)*step,yMax=Math.ceil((hi+span*.08)/step)*step;
+ return {yMin,yMax,yStep:step};
+}
+
+function frame(c,W,H,Ys){
+ const m={l:W<470?36:46,r:12,t:16,b:30};
+ const {yMin,yMax,yStep}=scale(c,Ys);
+ const x0=m.l,x1=W-m.r,y0=m.t,y1=H-m.b;
+ const step=(x1-x0)/Ys.length;
+ const X=i=>x0+step*(i+.5);
+ const Yp=v=>y1-(v-yMin)/(yMax-yMin)*(y1-y0);
+ let s=`<defs><pattern id="h-${c.id}" width="7" height="7" patternUnits="userSpaceOnUse" patternTransform="rotate(45)"><line x1="0" y1="0" x2="0" y2="7" stroke="currentColor" stroke-opacity=".2" stroke-width="2.4"/></pattern></defs>`;
+ GOV.forEach(g=>{const a=Math.max(g.from,Ys[0]),b=Math.min(g.to,Ys[Ys.length-1]);if(a>b)return;
+  s+=`<rect x="${x0+step*Ys.indexOf(a)}" y="${y0}" width="${step*(b-a+1)}" height="${y1-y0}" fill="${g.bg}"/>`});
+ const hz=c.type==='bars'?[2000,2014]:(c.indec?[2007,2015]:null);
+ if(hz){const a=Math.max(hz[0],Ys[0]),b=Math.min(hz[1],Ys[Ys.length-1]);
+  if(a<=b){const xa=x0+step*Ys.indexOf(a),w=step*(b-a+1);
+   s+=`<rect x="${xa}" y="${y0}" width="${w}" height="${y1-y0}" fill="url(#h-${c.id})" style="color:var(--ink)"/>`;
+   if(c.indec&&w>90)s+=`<text x="${xa+6}" y="${y0+14}" font-size="12" font-weight="700" fill="var(--warnb)">INDEC intervenido</text>`;
+   if(c.type==='bars'&&w>120)s+=`<text x="${xa+6}" y="${y1-8}" font-size="12" font-weight="700" fill="var(--warnb)">Inflado por ingresos no genuinos (ver abajo)</text>`}}
+ for(let v=Math.ceil(yMin/yStep-1e-9)*yStep;v<=yMax+1e-9;v+=yStep){const vv=Math.round(v*1000)/1000||0;
+  s+=`<line x1="${x0}" x2="${x1}" y1="${Yp(vv)}" y2="${Yp(vv)}" stroke="${vv===0&&yMin<0?'var(--muted)':'var(--grid)'}"/>`;
+  s+=`<text x="${x0-6}" y="${Yp(vv)+4}" text-anchor="end" font-size="12" fill="var(--muted)">${c.yf(vv)}</text>`}
+ const short=step<44;
+ Ys.forEach((y,i)=>{const lab=short?("'"+String(y).slice(2)):y;
+  if(step>=26||(Ys.length-1-i)%2===0)s+=`<text x="${X(i)}" y="${y1+18}" text-anchor="middle" font-size="${step<30?11:12}" font-weight="700" fill="${gov(y).c}">${lab}${y===2026?'*':''}</text>`});
+ return {s,X,Yp,step,y0,y1,x0};
+}
+
+function line(c,W,H,Ys){
+ const F=frame(c,W,H,Ys),thin=F.step<40;let s=F.s;const off=ALL.indexOf(Ys[0]);
+ c._series.forEach(se=>{
+  const pts=Ys.map((y,i)=>{const v=se.v[i+off];return v==null?null:[F.X(i),F.Yp(v),v,y]}).filter(Boolean);
+  for(let k=1;k<pts.length;k++){const a=pts[k-1],b=pts[k];
+   const gap=b[3]-a[3]>1||(se.breaks||[]).some(t=>a[3]<t&&b[3]>=t);
+ const dash=se.official?'2 4':(gap?'5 5':(se.dash?'2 4':''));
+   s+=`<line x1="${a[0]}" y1="${a[1]}" x2="${b[0]}" y2="${b[1]}" stroke="${se.official||gap?'var(--muted)':gov(b[3]).c}" stroke-width="${se.dash?2.2:3}" ${dash?`stroke-dasharray="${dash}"`:''} stroke-linecap="round"/>`}
+  pts.forEach((p,k)=>{
+   s+=`<circle cx="${p[0]}" cy="${p[1]}" r="${se.official?3:(thin?4:5)}" fill="${se.official?'var(--muted)':gov(p[3]).c}" stroke="var(--card)" stroke-width="1.5"/>`;
+   const prev=pts[k-1],next=pts[k+1];
+   const ext=prev&&next&&((p[2]>prev[2]&&p[2]>next[2])||(p[2]<prev[2]&&p[2]<next[2]));
+   if(se.official&&F.step<46)return;
+   if(thin&&(pts.length-1-k)%2===1&&!ext)return;
+   let up=!se.below;
+   const hasOff=!se.official&&c._series.some(o=>o.official&&o.v[ALL.indexOf(p[3])]!=null);
+   if(hasOff)up=true;
+   else if(!se.below){if(prev&&next)up=p[2]>=(prev[2]+next[2])/2;else if(next)up=p[2]>=next[2];else if(prev)up=p[2]>=prev[2]}
+   let ty=up?p[1]-11:p[1]+19;if(ty<F.y0+10&&!hasOff)ty=p[1]+19;if(ty>F.y1-4)ty=p[1]-11;
+   s+=`<text x="${p[0]}" y="${ty}" text-anchor="middle" font-size="${thin?10.5:12}" font-weight="700" fill="${se.official?'var(--muted)':'var(--ink)'}" paint-order="stroke" stroke="var(--card)" stroke-width="3">${se.f(p[2])}</text>`})
+ });
+ return s;
+}
+
+function bars(c,W,H,Ys){
+ const F=frame(c,W,H,Ys),thin=F.step<34;let s=F.s;const bw=Math.min(F.step*.6,30),z=F.Yp(0),off=ALL.indexOf(Ys[0]);
+ Ys.forEach((y,i)=>{const v=FIN[i+off],pr=PRI[i+off],x=F.X(i),yy=F.Yp(v),p=F.Yp(pr);
+  s+=`<rect x="${x-bw/2}" y="${Math.min(yy,z)}" width="${bw}" height="${Math.max(1.5,Math.abs(yy-z))}" rx="2" fill="${gov(y).c}" opacity="${y<=2014?.65:1}"/>`;
+  s+=`<path d="M${x} ${p-5}L${x+5} ${p}L${x} ${p+5}L${x-5} ${p}Z" fill="var(--ink)" stroke="var(--card)" stroke-width="1.2"/>`;
+  if(thin&&(Ys.length-1-i)%2===1)return;
+  const ty=v<0?Math.max(yy,p)+15:Math.min(yy,p)-9;
+  s+=`<text x="${x}" y="${ty}" text-anchor="middle" font-size="${thin?10:11.5}" font-weight="700" fill="var(--ink)" paint-order="stroke" stroke="var(--card)" stroke-width="3">${(v>0?'+':'')+nf(v)}</text>`});
+ return s;
+}
+
+function debt(c,W,H,Ys){
+ const sh=30,F=frame(c,W,H-sh-8,Ys);let s=`<g transform="translate(0,${sh+8})">`+F.s;const off=ALL.indexOf(Ys[0]);const bw=Math.min(F.step*.55,26);
+ Ys.forEach((y,i)=>{const v=INT[i+off],x=F.X(i),yy=F.Yp(v);
+  s+=`<rect x="${x-bw/2}" y="${yy}" width="${bw}" height="${F.y1-yy}" rx="2" fill="${gov(y).c}"/>`;
+  if(F.step>=34||(Ys.length-1-i)%2===0)s+=`<text x="${x}" y="${yy-6}" text-anchor="middle" font-size="11.5" font-weight="700" fill="var(--ink)">${nf(v)}</text>`});
+ s+='</g>';
+ DEBT.forEach(d=>{const a=Math.max(d.from,Ys[0]),b=Math.min(d.to,Ys[Ys.length-1]);if(a>b)return;
+  const x=F.x0+F.step*Ys.indexOf(a),w=F.step*(b-a+1);
+  s+=`<rect x="${x+1}" y="0" width="${w-2}" height="${sh}" rx="5" fill="${DC[d.k]}"/>`;
+  const t=w>d.t.length*6.6?d.t:(w>d.ts.length*6.8?d.ts:'');
+  if(t)s+=`<text x="${x+w/2}" y="${sh/2+4}" text-anchor="middle" font-size="11.5" font-weight="700" fill="${d.k==='par'?'#2a1c00':'#fff'}">${t}</text>`});
+ return s;
+}
+
+const draws=[];
+CH.forEach(c=>{const el=document.getElementById('s-'+c.id);
+ const draw=()=>{const W=el.clientWidth,H=el.clientHeight;if(!W)return;const Ys=ALL.filter(y=>y>=A&&y<=B);
+  c._series=c.series;
+  if(c.rebase){const off=ALL.indexOf(Ys[0]);const v=c.series[0].v;let k=off;while(v[k]==null)k++;const base=v[k];
+   c._series=[{...c.series[0],v:v.map(x=>x==null?null:x/base*100)}];
+   document.getElementById('sub-'+c.id).textContent=c.s+`, ${ALL[k]} = 100`}
+  el.innerHTML=c.type==='bars'?bars(c,W,H,Ys):c.type==='debt'?debt(c,W,H,Ys):line(c,W,H,Ys)};
+ const ro=new ResizeObserver(draw);ro.observe(el);draws.push(draw)});
+
+function setRange(a,b){A=a;B=b;ia.value=a;ib.value=b;
+ const sel=document.getElementById('sel');
+ sel.style.left=`${(a-2000)/NC*100}%`;sel.style.width=`${(b-a+1)/NC*100}%`;
+ document.getElementById('rlab').textContent=`${a} – ${b}`;
+ tl.querySelectorAll('button').forEach(bt=>{const g=GOV[+bt.dataset.i];bt.classList.toggle('on',g.from<=b&&g.to>=a&&!(a===2000&&b===2026))});
+ table();draws.forEach(d=>d())}
+setRange(2011,2026);
+
+/* alinear la línea de tiempo con el área de los gráficos */
+const axis=document.getElementById('axis'),ctrl=document.querySelector('.ctrl');
+function align(){const svg=document.querySelector('.fig>svg');if(!svg)return;
+ const r=svg.getBoundingClientRect(),c=ctrl.getBoundingClientRect(),cs=getComputedStyle(ctrl);
+ const x0=r.width<470?36:46;
+ const l=(r.left+x0)-(c.left+parseFloat(cs.paddingLeft)),rr=(c.right-parseFloat(cs.paddingRight))-(r.right-12);
+ axis.style.marginLeft=l+'px';axis.style.marginRight=rr+'px';labels()}
+new ResizeObserver(align).observe(document.body);align();
+
+/* ---------- datos crudos ---------- */
+const esc=t=>String(t).replace(/[&<>"']/g,ch=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[ch]));
+function parseCSV(t){const rows=[];let row=[],f='',q=false;for(let i=0;i<t.length;i++){const ch=t[i];
+ if(q){if(ch=='"'){if(t[i+1]=='"'){f+='"';i++}else q=false}else f+=ch}
+ else if(ch=='"')q=true;else if(ch==','){row.push(f);f=''}else if(ch=='\n'){row.push(f);rows.push(row);row=[];f=''}else if(ch!='\r')f+=ch}
+ if(f||row.length){row.push(f);rows.push(row)}return rows}
+let CSV='';
+fetch('datos.csv').then(r=>r.ok?r.text():Promise.reject()).then(t=>{CSV=t;const rows=parseCSV(t).slice(1);const by={};
+ rows.forEach(r=>{(by[r[0]]=by[r[0]]||[]).push(r)});
+ document.getElementById('dtabs').innerHTML=Object.entries(by).map(([k,rs])=>`<details><summary>${esc(k)} <span style="color:var(--muted);font-weight:500">(${esc(rs[0][3])})</span></summary><div style="overflow-x:auto"><table><thead><tr><th>Año</th><th>Valor</th><th>Fuente</th></tr></thead><tbody>${rs.map(r=>`<tr><td>${esc(r[1])}</td><td>${esc(r[2])}</td><td>${esc(r[4])}</td></tr>`).join('')}</tbody></table></div></details>`).join('')})
+ .catch(()=>{document.getElementById('dtabs').textContent='No se pudo cargar datos.csv.'});
+document.getElementById('copy').addEventListener('click',()=>{if(!CSV)return;navigator.clipboard.writeText(CSV).then(()=>document.getElementById('copied').textContent='Copiado',()=>document.getElementById('copied').textContent='No se pudo copiar')});
+}
+</script>
+</body>
+</html>

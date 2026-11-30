@@ -1,0 +1,340 @@
+indicador,anio,valor,unidad,fuente
+inflacion,2000,-0.7,% dic/dic,"INDEC, IPC-GBA (diciembre a diciembre)"
+inflacion,2001,-1.5,% dic/dic,"INDEC, IPC-GBA (diciembre a diciembre)"
+inflacion,2002,41.0,% dic/dic,"INDEC, IPC-GBA (diciembre a diciembre)"
+inflacion,2003,3.7,% dic/dic,"INDEC, IPC-GBA (diciembre a diciembre)"
+inflacion,2004,6.1,% dic/dic,"INDEC, IPC-GBA (diciembre a diciembre)"
+inflacion,2005,12.3,% dic/dic,"INDEC, IPC-GBA (diciembre a diciembre)"
+inflacion,2006,9.8,% dic/dic,"INDEC, IPC-GBA (diciembre a diciembre)"
+inflacion,2007,25.7,% dic/dic,"IPC ""corregido"" de Graciela Bevacqua (ex técnica del INDEC), compilado en D'Agostino (CPCE Santa Fe, 2022)"
+inflacion,2008,23.0,% dic/dic,"IPC ""corregido"" de Graciela Bevacqua (ex técnica del INDEC), compilado en D'Agostino (CPCE Santa Fe, 2022)"
+inflacion,2009,15.0,% dic/dic,"IPC ""corregido"" de Graciela Bevacqua (ex técnica del INDEC), compilado en D'Agostino (CPCE Santa Fe, 2022)"
+inflacion,2010,25.1,% dic/dic,"IPC ""corregido"" de Graciela Bevacqua (ex técnica del INDEC), compilado en D'Agostino (CPCE Santa Fe, 2022)"
+inflacion,2011,22.8,% dic/dic,IPC-Congreso (promedio de consultoras privadas difundido por diputados)
+inflacion,2012,25.6,% dic/dic,IPC-Congreso (promedio de consultoras privadas difundido por diputados)
+inflacion,2013,26.6,% dic/dic,"IPC-CABA, Dirección General de Estadística y Censos de la Ciudad de Buenos Aires"
+inflacion,2014,38.0,% dic/dic,"IPC-CABA, Dirección General de Estadística y Censos de la Ciudad de Buenos Aires"
+inflacion,2015,26.9,% dic/dic,"IPC-CABA, Dirección General de Estadística y Censos de la Ciudad de Buenos Aires"
+inflacion,2016,41.0,% dic/dic,"IPC-CABA, Dirección General de Estadística y Censos de la Ciudad de Buenos Aires"
+inflacion,2017,24.8,% dic/dic,"INDEC, IPC nacional"
+inflacion,2018,47.6,% dic/dic,"INDEC, IPC nacional"
+inflacion,2019,53.8,% dic/dic,"INDEC, IPC nacional"
+inflacion,2020,36.1,% dic/dic,"INDEC, IPC nacional"
+inflacion,2021,50.9,% dic/dic,"INDEC, IPC nacional"
+inflacion,2022,94.8,% dic/dic,"INDEC, IPC nacional"
+inflacion,2023,211.4,% dic/dic,"INDEC, IPC nacional"
+inflacion,2024,117.8,% dic/dic,"INDEC, IPC nacional"
+inflacion,2025,31.5,% dic/dic,"INDEC, IPC nacional"
+inflacion,2026,33.1,% dic/dic,"INDEC, IPC nacional: variación interanual a octubre de 2026"
+inflacion_indec_intervenido,2007,8.5,% dic/dic,"INDEC durante la intervención (IPC-GBA hasta 2013, IPCNu en 2014). Se muestra solo como referencia: NO es confiable. 2015: el INDEC no completó el año."
+inflacion_indec_intervenido,2008,7.2,% dic/dic,"INDEC durante la intervención (IPC-GBA hasta 2013, IPCNu en 2014). Se muestra solo como referencia: NO es confiable. 2015: el INDEC no completó el año."
+inflacion_indec_intervenido,2009,7.7,% dic/dic,"INDEC durante la intervención (IPC-GBA hasta 2013, IPCNu en 2014). Se muestra solo como referencia: NO es confiable. 2015: el INDEC no completó el año."
+inflacion_indec_intervenido,2010,10.9,% dic/dic,"INDEC durante la intervención (IPC-GBA hasta 2013, IPCNu en 2014). Se muestra solo como referencia: NO es confiable. 2015: el INDEC no completó el año."
+inflacion_indec_intervenido,2011,9.5,% dic/dic,"INDEC durante la intervención (IPC-GBA hasta 2013, IPCNu en 2014). Se muestra solo como referencia: NO es confiable. 2015: el INDEC no completó el año."
+inflacion_indec_intervenido,2012,10.8,% dic/dic,"INDEC durante la intervención (IPC-GBA hasta 2013, IPCNu en 2014). Se muestra solo como referencia: NO es confiable. 2015: el INDEC no completó el año."
+inflacion_indec_intervenido,2013,10.9,% dic/dic,"INDEC durante la intervención (IPC-GBA hasta 2013, IPCNu en 2014). Se muestra solo como referencia: NO es confiable. 2015: el INDEC no completó el año."
+inflacion_indec_intervenido,2014,23.9,% dic/dic,"INDEC durante la intervención (IPC-GBA hasta 2013, IPCNu en 2014). Se muestra solo como referencia: NO es confiable. 2015: el INDEC no completó el año."
+pobreza,2001,38.3,% de personas,"INDEC, EPH puntual, onda octubre (metodología vieja)"
+pobreza,2002,57.5,% de personas,"INDEC, EPH puntual, onda octubre (metodología vieja)"
+pobreza,2003,47.8,% de personas,"INDEC, EPH continua, 2º semestre (metodología vieja)"
+pobreza,2004,40.2,% de personas,"INDEC, EPH continua, 2º semestre (metodología vieja)"
+pobreza,2005,33.8,% de personas,"INDEC, EPH continua, 2º semestre (metodología vieja)"
+pobreza,2006,26.9,% de personas,"INDEC, EPH continua, 2º semestre (metodología vieja)"
+pobreza,2007,25.9,% de personas,"UCA-ODSA, Encuesta de la Deuda Social, con canasta no oficial (""Serie ODSA de tasas de indigencia y pobreza 2006-2011"")"
+pobreza,2008,28.2,% de personas,"UCA-ODSA, Encuesta de la Deuda Social, con canasta no oficial (""Serie ODSA de tasas de indigencia y pobreza 2006-2011"")"
+pobreza,2009,29.0,% de personas,"UCA-ODSA, Encuesta de la Deuda Social, con canasta no oficial (""Serie ODSA de tasas de indigencia y pobreza 2006-2011"")"
+pobreza,2010,26.6,% de personas,"UCA-ODSA, Encuesta de la Deuda Social, con canasta no oficial (""Serie ODSA de tasas de indigencia y pobreza 2006-2011"")"
+pobreza,2011,24.7,% de personas,"UCA-ODSA, serie Bicentenario"
+pobreza,2015,29.0,% de personas,"UCA-ODSA, serie Bicentenario"
+pobreza,2016,30.3,% de personas,"INDEC, EPH, 2º semestre (metodología nueva)"
+pobreza,2017,25.7,% de personas,"INDEC, EPH, 2º semestre (metodología nueva)"
+pobreza,2018,32.0,% de personas,"INDEC, EPH, 2º semestre (metodología nueva)"
+pobreza,2019,35.5,% de personas,"INDEC, EPH, 2º semestre (metodología nueva)"
+pobreza,2020,42.0,% de personas,"INDEC, EPH, 2º semestre (metodología nueva)"
+pobreza,2021,37.3,% de personas,"INDEC, EPH, 2º semestre (metodología nueva)"
+pobreza,2022,39.2,% de personas,"INDEC, EPH, 2º semestre (metodología nueva)"
+pobreza,2023,41.7,% de personas,"INDEC, EPH, 2º semestre (metodología nueva)"
+pobreza,2024,38.1,% de personas,"INDEC, EPH, 2º semestre (metodología nueva)"
+pobreza,2025,28.2,% de personas,"INDEC, EPH, 2º semestre (metodología nueva)"
+pobreza,2026,32.3,% de personas,"INDEC, EPH, 1er semestre de 2026"
+indigencia,2001,13.6,% de personas,"INDEC, EPH puntual, onda octubre (metodología vieja)"
+indigencia,2002,27.5,% de personas,"INDEC, EPH puntual, onda octubre (metodología vieja)"
+indigencia,2003,20.5,% de personas,"INDEC, EPH continua, 2º semestre (metodología vieja)"
+indigencia,2004,15.0,% de personas,"INDEC, EPH continua, 2º semestre (metodología vieja)"
+indigencia,2005,12.2,% de personas,"INDEC, EPH continua, 2º semestre (metodología vieja)"
+indigencia,2006,8.7,% de personas,"INDEC, EPH continua, 2º semestre (metodología vieja)"
+indigencia,2007,7.4,% de personas,"UCA-ODSA, Encuesta de la Deuda Social, con canasta no oficial (""Serie ODSA de tasas de indigencia y pobreza 2006-2011"")"
+indigencia,2008,9.7,% de personas,"UCA-ODSA, Encuesta de la Deuda Social, con canasta no oficial (""Serie ODSA de tasas de indigencia y pobreza 2006-2011"")"
+indigencia,2009,10.2,% de personas,"UCA-ODSA, Encuesta de la Deuda Social, con canasta no oficial (""Serie ODSA de tasas de indigencia y pobreza 2006-2011"")"
+indigencia,2010,7.7,% de personas,"UCA-ODSA, Encuesta de la Deuda Social, con canasta no oficial (""Serie ODSA de tasas de indigencia y pobreza 2006-2011"")"
+indigencia,2015,5.3,% de personas,"UCA-ODSA, serie Bicentenario"
+indigencia,2016,6.1,% de personas,"INDEC, EPH, 2º semestre (metodología nueva)"
+indigencia,2017,4.8,% de personas,"INDEC, EPH, 2º semestre (metodología nueva)"
+indigencia,2018,6.7,% de personas,"INDEC, EPH, 2º semestre (metodología nueva)"
+indigencia,2019,8.0,% de personas,"INDEC, EPH, 2º semestre (metodología nueva)"
+indigencia,2020,10.5,% de personas,"INDEC, EPH, 2º semestre (metodología nueva)"
+indigencia,2021,8.2,% de personas,"INDEC, EPH, 2º semestre (metodología nueva)"
+indigencia,2022,8.1,% de personas,"INDEC, EPH, 2º semestre (metodología nueva)"
+indigencia,2023,11.9,% de personas,"INDEC, EPH, 2º semestre (metodología nueva)"
+indigencia,2024,8.2,% de personas,"INDEC, EPH, 2º semestre (metodología nueva)"
+indigencia,2025,6.3,% de personas,"INDEC, EPH, 2º semestre (metodología nueva)"
+indigencia,2026,7.5,% de personas,"INDEC, EPH, 1er semestre de 2026"
+victimizacion,2008,27.3,% de hogares,"LICIP-UTDT, Índice de Victimización, medición de julio (leída del Gráfico 1 de RedNIE-UNC, DT 164)"
+victimizacion,2009,31.8,% de hogares,"LICIP-UTDT, Índice de Victimización, medición de julio (leída del Gráfico 1 de RedNIE-UNC, DT 164)"
+victimizacion,2010,39.6,% de hogares,"LICIP-UTDT, Índice de Victimización, medición de julio (leída del Gráfico 1 de RedNIE-UNC, DT 164)"
+victimizacion,2011,30.6,% de hogares,"LICIP-UTDT, Índice de Victimización, medición de julio (leída del Gráfico 1 de RedNIE-UNC, DT 164)"
+victimizacion,2012,35.3,% de hogares,"LICIP-UTDT, Índice de Victimización, medición de julio (leída del Gráfico 1 de RedNIE-UNC, DT 164)"
+victimizacion,2013,32.5,% de hogares,"LICIP-UTDT, Índice de Victimización, medición de julio (leída del Gráfico 1 de RedNIE-UNC, DT 164)"
+victimizacion,2014,33.5,% de hogares,"LICIP-UTDT, Índice de Victimización, medición de julio (leída del Gráfico 1 de RedNIE-UNC, DT 164)"
+victimizacion,2015,39.0,% de hogares,"LICIP-UTDT, Índice de Victimización, medición de julio (leída del Gráfico 1 de RedNIE-UNC, DT 164)"
+victimizacion,2016,27.5,% de hogares,"LICIP-UTDT, Índice de Victimización, medición de julio (leída del Gráfico 1 de RedNIE-UNC, DT 164)"
+victimizacion,2017,30.6,% de hogares,"LICIP-UTDT, Índice de Victimización, medición de julio (leída del Gráfico 1 de RedNIE-UNC, DT 164)"
+victimizacion,2018,27.2,% de hogares,"LICIP-UTDT, Índice de Victimización, medición de julio (leída del Gráfico 1 de RedNIE-UNC, DT 164)"
+victimizacion,2019,28.3,% de hogares,"LICIP-UTDT, valores del gráfico difundido en redes que motivó esta página (promedio anual; 2026 a octubre). Sin dato 2020 ni 2024."
+victimizacion,2021,25.7,% de hogares,"LICIP-UTDT, valores del gráfico difundido en redes que motivó esta página (promedio anual; 2026 a octubre). Sin dato 2020 ni 2024."
+victimizacion,2022,32.3,% de hogares,"LICIP-UTDT, valores del gráfico difundido en redes que motivó esta página (promedio anual; 2026 a octubre). Sin dato 2020 ni 2024."
+victimizacion,2023,28.0,% de hogares,"LICIP-UTDT, valores del gráfico difundido en redes que motivó esta página (promedio anual; 2026 a octubre). Sin dato 2020 ni 2024."
+victimizacion,2025,24.1,% de hogares,"LICIP-UTDT, valores del gráfico difundido en redes que motivó esta página (promedio anual; 2026 a octubre). Sin dato 2020 ni 2024."
+victimizacion,2026,21.8,% de hogares,"LICIP-UTDT, valores del gráfico difundido en redes que motivó esta página (promedio anual; 2026 a octubre). Sin dato 2020 ni 2024."
+ripte_dic,2000,884.83,$ por mes,"Secretaría de Seguridad Social vía datos.gob.ar, serie 158.1_REPTE_0_0_5 (diciembre; 2026: julio)"
+ripte_dic,2001,870.52,$ por mes,"Secretaría de Seguridad Social vía datos.gob.ar, serie 158.1_REPTE_0_0_5 (diciembre; 2026: julio)"
+ripte_dic,2002,900.69,$ por mes,"Secretaría de Seguridad Social vía datos.gob.ar, serie 158.1_REPTE_0_0_5 (diciembre; 2026: julio)"
+ripte_dic,2003,1040.73,$ por mes,"Secretaría de Seguridad Social vía datos.gob.ar, serie 158.1_REPTE_0_0_5 (diciembre; 2026: julio)"
+ripte_dic,2004,1102.69,$ por mes,"Secretaría de Seguridad Social vía datos.gob.ar, serie 158.1_REPTE_0_0_5 (diciembre; 2026: julio)"
+ripte_dic,2005,1371.54,$ por mes,"Secretaría de Seguridad Social vía datos.gob.ar, serie 158.1_REPTE_0_0_5 (diciembre; 2026: julio)"
+ripte_dic,2006,1672.88,$ por mes,"Secretaría de Seguridad Social vía datos.gob.ar, serie 158.1_REPTE_0_0_5 (diciembre; 2026: julio)"
+ripte_dic,2007,2042.46,$ por mes,"Secretaría de Seguridad Social vía datos.gob.ar, serie 158.1_REPTE_0_0_5 (diciembre; 2026: julio)"
+ripte_dic,2008,2625.44,$ por mes,"Secretaría de Seguridad Social vía datos.gob.ar, serie 158.1_REPTE_0_0_5 (diciembre; 2026: julio)"
+ripte_dic,2009,3015.95,$ por mes,"Secretaría de Seguridad Social vía datos.gob.ar, serie 158.1_REPTE_0_0_5 (diciembre; 2026: julio)"
+ripte_dic,2010,3885.52,$ por mes,"Secretaría de Seguridad Social vía datos.gob.ar, serie 158.1_REPTE_0_0_5 (diciembre; 2026: julio)"
+ripte_dic,2011,5280.28,$ por mes,"Secretaría de Seguridad Social vía datos.gob.ar, serie 158.1_REPTE_0_0_5 (diciembre; 2026: julio)"
+ripte_dic,2012,6985.82,$ por mes,"Secretaría de Seguridad Social vía datos.gob.ar, serie 158.1_REPTE_0_0_5 (diciembre; 2026: julio)"
+ripte_dic,2013,8743.73,$ por mes,"Secretaría de Seguridad Social vía datos.gob.ar, serie 158.1_REPTE_0_0_5 (diciembre; 2026: julio)"
+ripte_dic,2014,11953.5,$ por mes,"Secretaría de Seguridad Social vía datos.gob.ar, serie 158.1_REPTE_0_0_5 (diciembre; 2026: julio)"
+ripte_dic,2015,15800.97,$ por mes,"Secretaría de Seguridad Social vía datos.gob.ar, serie 158.1_REPTE_0_0_5 (diciembre; 2026: julio)"
+ripte_dic,2016,20690.14,$ por mes,"Secretaría de Seguridad Social vía datos.gob.ar, serie 158.1_REPTE_0_0_5 (diciembre; 2026: julio)"
+ripte_dic,2017,26301.42,$ por mes,"Secretaría de Seguridad Social vía datos.gob.ar, serie 158.1_REPTE_0_0_5 (diciembre; 2026: julio)"
+ripte_dic,2018,34339.61,$ por mes,"Secretaría de Seguridad Social vía datos.gob.ar, serie 158.1_REPTE_0_0_5 (diciembre; 2026: julio)"
+ripte_dic,2019,49574.33,$ por mes,"Secretaría de Seguridad Social vía datos.gob.ar, serie 158.1_REPTE_0_0_5 (diciembre; 2026: julio)"
+ripte_dic,2020,66869.88,$ por mes,"Secretaría de Seguridad Social vía datos.gob.ar, serie 158.1_REPTE_0_0_5 (diciembre; 2026: julio)"
+ripte_dic,2021,102589.87,$ por mes,"Secretaría de Seguridad Social vía datos.gob.ar, serie 158.1_REPTE_0_0_5 (diciembre; 2026: julio)"
+ripte_dic,2022,194175.11,$ por mes,"Secretaría de Seguridad Social vía datos.gob.ar, serie 158.1_REPTE_0_0_5 (diciembre; 2026: julio)"
+ripte_dic,2023,484298.4,$ por mes,"Secretaría de Seguridad Social vía datos.gob.ar, serie 158.1_REPTE_0_0_5 (diciembre; 2026: julio)"
+ripte_dic,2024,1202927.89,$ por mes,"Secretaría de Seguridad Social vía datos.gob.ar, serie 158.1_REPTE_0_0_5 (diciembre; 2026: julio)"
+ripte_dic,2025,1633547.0,$ por mes,"Secretaría de Seguridad Social vía datos.gob.ar, serie 158.1_REPTE_0_0_5 (diciembre; 2026: julio)"
+ripte_dic,2026,1946028.12,$ por mes,"Secretaría de Seguridad Social vía datos.gob.ar, serie 158.1_REPTE_0_0_5 (diciembre; 2026: julio)"
+salario_no_registrado_indice_dic,2001,16.94,índice (base de cada serie),"INDEC, índice de salarios, sector privado no registrado (datos.gob.ar 56.2_SPNRMD_2012_M_32). 2015 = octubre (última publicación)."
+salario_no_registrado_indice_dic,2002,16.01,índice (base de cada serie),"INDEC, índice de salarios, sector privado no registrado (datos.gob.ar 56.2_SPNRMD_2012_M_32). 2015 = octubre (última publicación)."
+salario_no_registrado_indice_dic,2003,17.73,índice (base de cada serie),"INDEC, índice de salarios, sector privado no registrado (datos.gob.ar 56.2_SPNRMD_2012_M_32). 2015 = octubre (última publicación)."
+salario_no_registrado_indice_dic,2004,19.78,índice (base de cada serie),"INDEC, índice de salarios, sector privado no registrado (datos.gob.ar 56.2_SPNRMD_2012_M_32). 2015 = octubre (última publicación)."
+salario_no_registrado_indice_dic,2005,22.26,índice (base de cada serie),"INDEC, índice de salarios, sector privado no registrado (datos.gob.ar 56.2_SPNRMD_2012_M_32). 2015 = octubre (última publicación)."
+salario_no_registrado_indice_dic,2006,26.86,índice (base de cada serie),"INDEC, índice de salarios, sector privado no registrado (datos.gob.ar 56.2_SPNRMD_2012_M_32). 2015 = octubre (última publicación)."
+salario_no_registrado_indice_dic,2007,33.34,índice (base de cada serie),"INDEC, índice de salarios, sector privado no registrado (datos.gob.ar 56.2_SPNRMD_2012_M_32). 2015 = octubre (última publicación)."
+salario_no_registrado_indice_dic,2008,45.85,índice (base de cada serie),"INDEC, índice de salarios, sector privado no registrado (datos.gob.ar 56.2_SPNRMD_2012_M_32). 2015 = octubre (última publicación)."
+salario_no_registrado_indice_dic,2009,55.72,índice (base de cada serie),"INDEC, índice de salarios, sector privado no registrado (datos.gob.ar 56.2_SPNRMD_2012_M_32). 2015 = octubre (última publicación)."
+salario_no_registrado_indice_dic,2010,68.65,índice (base de cada serie),"INDEC, índice de salarios, sector privado no registrado (datos.gob.ar 56.2_SPNRMD_2012_M_32). 2015 = octubre (última publicación)."
+salario_no_registrado_indice_dic,2011,91.15,índice (base de cada serie),"INDEC, índice de salarios, sector privado no registrado (datos.gob.ar 56.2_SPNRMD_2012_M_32). 2015 = octubre (última publicación)."
+salario_no_registrado_indice_dic,2012,121.68,índice (base de cada serie),"INDEC, índice de salarios, sector privado no registrado (datos.gob.ar 56.2_SPNRMD_2012_M_32). 2015 = octubre (última publicación)."
+salario_no_registrado_indice_dic,2013,155.35,índice (base de cada serie),"INDEC, índice de salarios, sector privado no registrado (datos.gob.ar 56.2_SPNRMD_2012_M_32). 2015 = octubre (última publicación)."
+salario_no_registrado_indice_dic,2014,217.52,índice (base de cada serie),"INDEC, índice de salarios, sector privado no registrado (datos.gob.ar 56.2_SPNRMD_2012_M_32). 2015 = octubre (última publicación)."
+salario_no_registrado_indice_dic,2015,272.41,índice (base de cada serie),"INDEC, índice de salarios, sector privado no registrado (datos.gob.ar 56.2_SPNRMD_2012_M_32). 2015 = octubre (última publicación)."
+salario_no_registrado_indice_dic,2016,103.2,índice (base de cada serie),"INDEC, índice de salarios, sector privado no registrado, base oct-2016=100 (datos.gob.ar 149.1_SOR_PRIADO_OCTU_0_28). 2026 = agosto."
+salario_no_registrado_indice_dic,2017,135.71,índice (base de cada serie),"INDEC, índice de salarios, sector privado no registrado, base oct-2016=100 (datos.gob.ar 149.1_SOR_PRIADO_OCTU_0_28). 2026 = agosto."
+salario_no_registrado_indice_dic,2018,172.61,índice (base de cada serie),"INDEC, índice de salarios, sector privado no registrado, base oct-2016=100 (datos.gob.ar 149.1_SOR_PRIADO_OCTU_0_28). 2026 = agosto."
+salario_no_registrado_indice_dic,2019,223.54,índice (base de cada serie),"INDEC, índice de salarios, sector privado no registrado, base oct-2016=100 (datos.gob.ar 149.1_SOR_PRIADO_OCTU_0_28). 2026 = agosto."
+salario_no_registrado_indice_dic,2020,310.78,índice (base de cada serie),"INDEC, índice de salarios, sector privado no registrado, base oct-2016=100 (datos.gob.ar 149.1_SOR_PRIADO_OCTU_0_28). 2026 = agosto."
+salario_no_registrado_indice_dic,2021,436.8,índice (base de cada serie),"INDEC, índice de salarios, sector privado no registrado, base oct-2016=100 (datos.gob.ar 149.1_SOR_PRIADO_OCTU_0_28). 2026 = agosto."
+salario_no_registrado_indice_dic,2022,722.55,índice (base de cada serie),"INDEC, índice de salarios, sector privado no registrado, base oct-2016=100 (datos.gob.ar 149.1_SOR_PRIADO_OCTU_0_28). 2026 = agosto."
+salario_no_registrado_indice_dic,2023,1555.65,índice (base de cada serie),"INDEC, índice de salarios, sector privado no registrado, base oct-2016=100 (datos.gob.ar 149.1_SOR_PRIADO_OCTU_0_28). 2026 = agosto."
+salario_no_registrado_indice_dic,2024,4615.04,índice (base de cada serie),"INDEC, índice de salarios, sector privado no registrado, base oct-2016=100 (datos.gob.ar 149.1_SOR_PRIADO_OCTU_0_28). 2026 = agosto."
+salario_no_registrado_indice_dic,2025,8672.31,índice (base de cada serie),"INDEC, índice de salarios, sector privado no registrado, base oct-2016=100 (datos.gob.ar 149.1_SOR_PRIADO_OCTU_0_28). 2026 = agosto."
+salario_no_registrado_indice_dic,2026,12005.54,índice (base de cada serie),"INDEC, índice de salarios, sector privado no registrado, base oct-2016=100 (datos.gob.ar 149.1_SOR_PRIADO_OCTU_0_28). 2026 = agosto."
+salario_real_combinado,2000,100.1,"índice, 2001=100",Cálculo propio: 64% RIPTE real + 36% salario no registrado real (ver FUENTES.md)
+salario_real_combinado,2001,100.0,"índice, 2001=100",Cálculo propio: 64% RIPTE real + 36% salario no registrado real (ver FUENTES.md)
+salario_real_combinado,2002,75.0,"índice, 2001=100",Cálculo propio: 64% RIPTE real + 36% salario no registrado real (ver FUENTES.md)
+salario_real_combinado,2003,78.7,"índice, 2001=100",Cálculo propio: 64% RIPTE real + 36% salario no registrado real (ver FUENTES.md)
+salario_real_combinado,2004,80.2,"índice, 2001=100",Cálculo propio: 64% RIPTE real + 36% salario no registrado real (ver FUENTES.md)
+salario_real_combinado,2005,86.6,"índice, 2001=100",Cálculo propio: 64% RIPTE real + 36% salario no registrado real (ver FUENTES.md)
+salario_real_combinado,2006,95.5,"índice, 2001=100",Cálculo propio: 64% RIPTE real + 36% salario no registrado real (ver FUENTES.md)
+salario_real_combinado,2007,95.1,"índice, 2001=100",Cálculo propio: 64% RIPTE real + 36% salario no registrado real (ver FUENTES.md)
+salario_real_combinado,2008,101.4,"índice, 2001=100",Cálculo propio: 64% RIPTE real + 36% salario no registrado real (ver FUENTES.md)
+salario_real_combinado,2009,102.3,"índice, 2001=100",Cálculo propio: 64% RIPTE real + 36% salario no registrado real (ver FUENTES.md)
+salario_real_combinado,2010,105.0,"índice, 2001=100",Cálculo propio: 64% RIPTE real + 36% salario no registrado real (ver FUENTES.md)
+salario_real_combinado,2011,114.9,"índice, 2001=100",Cálculo propio: 64% RIPTE real + 36% salario no registrado real (ver FUENTES.md)
+salario_real_combinado,2012,121.9,"índice, 2001=100",Cálculo propio: 64% RIPTE real + 36% salario no registrado real (ver FUENTES.md)
+salario_real_combinado,2013,121.5,"índice, 2001=100",Cálculo propio: 64% RIPTE real + 36% salario no registrado real (ver FUENTES.md)
+salario_real_combinado,2014,123.0,"índice, 2001=100",Cálculo propio: 64% RIPTE real + 36% salario no registrado real (ver FUENTES.md)
+salario_real_combinado,2015,125.8,"índice, 2001=100",Cálculo propio: 64% RIPTE real + 36% salario no registrado real (ver FUENTES.md)
+salario_real_combinado,2016,118.4,"índice, 2001=100",Cálculo propio: 64% RIPTE real + 36% salario no registrado real (ver FUENTES.md)
+salario_real_combinado,2017,119.9,"índice, 2001=100",Cálculo propio: 64% RIPTE real + 36% salario no registrado real (ver FUENTES.md)
+salario_real_combinado,2018,109.8,"índice, 2001=100",Cálculo propio: 64% RIPTE real + 36% salario no registrado real (ver FUENTES.md)
+salario_real_combinado,2019,98.7,"índice, 2001=100",Cálculo propio: 64% RIPTE real + 36% salario no registrado real (ver FUENTES.md)
+salario_real_combinado,2020,97.3,"índice, 2001=100",Cálculo propio: 64% RIPTE real + 36% salario no registrado real (ver FUENTES.md)
+salario_real_combinado,2021,95.7,"índice, 2001=100",Cálculo propio: 64% RIPTE real + 36% salario no registrado real (ver FUENTES.md)
+salario_real_combinado,2022,92.9,"índice, 2001=100",Cálculo propio: 64% RIPTE real + 36% salario no registrado real (ver FUENTES.md)
+salario_real_combinado,2023,80.9,"índice, 2001=100",Cálculo propio: 64% RIPTE real + 36% salario no registrado real (ver FUENTES.md)
+salario_real_combinado,2024,82.0,"índice, 2001=100",Cálculo propio: 64% RIPTE real + 36% salario no registrado real (ver FUENTES.md)
+salario_real_combinado,2025,93.6,"índice, 2001=100",Cálculo propio: 64% RIPTE real + 36% salario no registrado real (ver FUENTES.md)
+salario_real_combinado,2026,98.0,"índice, 2001=100",Cálculo propio: 64% RIPTE real + 36% salario no registrado real (ver FUENTES.md)
+dolar_libre_dic,2000,1,$ por US$,"Dólar oficial, cierre de diciembre (1 a 1 hasta 2001; sin brecha relevante hasta 2010)"
+dolar_libre_dic,2001,1,$ por US$,"Dólar oficial, cierre de diciembre (1 a 1 hasta 2001; sin brecha relevante hasta 2010)"
+dolar_libre_dic,2002,3.37,$ por US$,"Dólar oficial, cierre de diciembre (1 a 1 hasta 2001; sin brecha relevante hasta 2010)"
+dolar_libre_dic,2003,2.93,$ por US$,"Dólar oficial, cierre de diciembre (1 a 1 hasta 2001; sin brecha relevante hasta 2010)"
+dolar_libre_dic,2004,2.97,$ por US$,"Dólar oficial, cierre de diciembre (1 a 1 hasta 2001; sin brecha relevante hasta 2010)"
+dolar_libre_dic,2005,3.03,$ por US$,"Dólar oficial, cierre de diciembre (1 a 1 hasta 2001; sin brecha relevante hasta 2010)"
+dolar_libre_dic,2006,3.06,$ por US$,"Dólar oficial, cierre de diciembre (1 a 1 hasta 2001; sin brecha relevante hasta 2010)"
+dolar_libre_dic,2007,3.15,$ por US$,"Dólar oficial, cierre de diciembre (1 a 1 hasta 2001; sin brecha relevante hasta 2010)"
+dolar_libre_dic,2008,3.45,$ por US$,"Dólar oficial, cierre de diciembre (1 a 1 hasta 2001; sin brecha relevante hasta 2010)"
+dolar_libre_dic,2009,3.8,$ por US$,"Dólar oficial, cierre de diciembre (1 a 1 hasta 2001; sin brecha relevante hasta 2010)"
+dolar_libre_dic,2010,3.98,$ por US$,"Dólar oficial, cierre de diciembre (1 a 1 hasta 2001; sin brecha relevante hasta 2010)"
+dolar_libre_dic,2011,5,$ por US$,"Dólar blue venta, cierre de diciembre (valordolarblue.ar / ArgentinaDatos; 2011–2022 en pesos enteros)"
+dolar_libre_dic,2012,7,$ por US$,"Dólar blue venta, cierre de diciembre (valordolarblue.ar / ArgentinaDatos; 2011–2022 en pesos enteros)"
+dolar_libre_dic,2013,10,$ por US$,"Dólar blue venta, cierre de diciembre (valordolarblue.ar / ArgentinaDatos; 2011–2022 en pesos enteros)"
+dolar_libre_dic,2014,14,$ por US$,"Dólar blue venta, cierre de diciembre (valordolarblue.ar / ArgentinaDatos; 2011–2022 en pesos enteros)"
+dolar_libre_dic,2015,14,$ por US$,"Dólar blue venta, cierre de diciembre (valordolarblue.ar / ArgentinaDatos; 2011–2022 en pesos enteros)"
+dolar_libre_dic,2016,17,$ por US$,"Dólar blue venta, cierre de diciembre (valordolarblue.ar / ArgentinaDatos; 2011–2022 en pesos enteros)"
+dolar_libre_dic,2017,19,$ por US$,"Dólar blue venta, cierre de diciembre (valordolarblue.ar / ArgentinaDatos; 2011–2022 en pesos enteros)"
+dolar_libre_dic,2018,40,$ por US$,"Dólar blue venta, cierre de diciembre (valordolarblue.ar / ArgentinaDatos; 2011–2022 en pesos enteros)"
+dolar_libre_dic,2019,78,$ por US$,"Dólar blue venta, cierre de diciembre (valordolarblue.ar / ArgentinaDatos; 2011–2022 en pesos enteros)"
+dolar_libre_dic,2020,166,$ por US$,"Dólar blue venta, cierre de diciembre (valordolarblue.ar / ArgentinaDatos; 2011–2022 en pesos enteros)"
+dolar_libre_dic,2021,208,$ por US$,"Dólar blue venta, cierre de diciembre (valordolarblue.ar / ArgentinaDatos; 2011–2022 en pesos enteros)"
+dolar_libre_dic,2022,346,$ por US$,"Dólar blue venta, cierre de diciembre (valordolarblue.ar / ArgentinaDatos; 2011–2022 en pesos enteros)"
+dolar_libre_dic,2023,1025,$ por US$,"Dólar blue venta, cierre de diciembre (valordolarblue.ar / ArgentinaDatos; 2011–2022 en pesos enteros)"
+dolar_libre_dic,2024,1230,$ por US$,"Dólar blue venta, cierre de diciembre (valordolarblue.ar / ArgentinaDatos; 2011–2022 en pesos enteros)"
+dolar_libre_dic,2025,1530,$ por US$,"Dólar blue venta, cierre de diciembre (valordolarblue.ar / ArgentinaDatos; 2011–2022 en pesos enteros)"
+dolar_libre_dic,2026,1540,$ por US$,"Dólar blue, septiembre 2026"
+salario_usd,2000,885,US$ por mes,Cálculo propio: RIPTE de diciembre ÷ dólar libre de diciembre (2026: RIPTE sep $2.022.244 ÷ $1.540)
+salario_usd,2001,871,US$ por mes,Cálculo propio: RIPTE de diciembre ÷ dólar libre de diciembre (2026: RIPTE sep $2.022.244 ÷ $1.540)
+salario_usd,2002,267,US$ por mes,Cálculo propio: RIPTE de diciembre ÷ dólar libre de diciembre (2026: RIPTE sep $2.022.244 ÷ $1.540)
+salario_usd,2003,355,US$ por mes,Cálculo propio: RIPTE de diciembre ÷ dólar libre de diciembre (2026: RIPTE sep $2.022.244 ÷ $1.540)
+salario_usd,2004,371,US$ por mes,Cálculo propio: RIPTE de diciembre ÷ dólar libre de diciembre (2026: RIPTE sep $2.022.244 ÷ $1.540)
+salario_usd,2005,453,US$ por mes,Cálculo propio: RIPTE de diciembre ÷ dólar libre de diciembre (2026: RIPTE sep $2.022.244 ÷ $1.540)
+salario_usd,2006,547,US$ por mes,Cálculo propio: RIPTE de diciembre ÷ dólar libre de diciembre (2026: RIPTE sep $2.022.244 ÷ $1.540)
+salario_usd,2007,648,US$ por mes,Cálculo propio: RIPTE de diciembre ÷ dólar libre de diciembre (2026: RIPTE sep $2.022.244 ÷ $1.540)
+salario_usd,2008,761,US$ por mes,Cálculo propio: RIPTE de diciembre ÷ dólar libre de diciembre (2026: RIPTE sep $2.022.244 ÷ $1.540)
+salario_usd,2009,794,US$ por mes,Cálculo propio: RIPTE de diciembre ÷ dólar libre de diciembre (2026: RIPTE sep $2.022.244 ÷ $1.540)
+salario_usd,2010,976,US$ por mes,Cálculo propio: RIPTE de diciembre ÷ dólar libre de diciembre (2026: RIPTE sep $2.022.244 ÷ $1.540)
+salario_usd,2011,1056,US$ por mes,Cálculo propio: RIPTE de diciembre ÷ dólar libre de diciembre (2026: RIPTE sep $2.022.244 ÷ $1.540)
+salario_usd,2012,998,US$ por mes,Cálculo propio: RIPTE de diciembre ÷ dólar libre de diciembre (2026: RIPTE sep $2.022.244 ÷ $1.540)
+salario_usd,2013,874,US$ por mes,Cálculo propio: RIPTE de diciembre ÷ dólar libre de diciembre (2026: RIPTE sep $2.022.244 ÷ $1.540)
+salario_usd,2014,854,US$ por mes,Cálculo propio: RIPTE de diciembre ÷ dólar libre de diciembre (2026: RIPTE sep $2.022.244 ÷ $1.540)
+salario_usd,2015,1129,US$ por mes,Cálculo propio: RIPTE de diciembre ÷ dólar libre de diciembre (2026: RIPTE sep $2.022.244 ÷ $1.540)
+salario_usd,2016,1217,US$ por mes,Cálculo propio: RIPTE de diciembre ÷ dólar libre de diciembre (2026: RIPTE sep $2.022.244 ÷ $1.540)
+salario_usd,2017,1384,US$ por mes,Cálculo propio: RIPTE de diciembre ÷ dólar libre de diciembre (2026: RIPTE sep $2.022.244 ÷ $1.540)
+salario_usd,2018,859,US$ por mes,Cálculo propio: RIPTE de diciembre ÷ dólar libre de diciembre (2026: RIPTE sep $2.022.244 ÷ $1.540)
+salario_usd,2019,636,US$ por mes,Cálculo propio: RIPTE de diciembre ÷ dólar libre de diciembre (2026: RIPTE sep $2.022.244 ÷ $1.540)
+salario_usd,2020,403,US$ por mes,Cálculo propio: RIPTE de diciembre ÷ dólar libre de diciembre (2026: RIPTE sep $2.022.244 ÷ $1.540)
+salario_usd,2021,493,US$ por mes,Cálculo propio: RIPTE de diciembre ÷ dólar libre de diciembre (2026: RIPTE sep $2.022.244 ÷ $1.540)
+salario_usd,2022,561,US$ por mes,Cálculo propio: RIPTE de diciembre ÷ dólar libre de diciembre (2026: RIPTE sep $2.022.244 ÷ $1.540)
+salario_usd,2023,472,US$ por mes,Cálculo propio: RIPTE de diciembre ÷ dólar libre de diciembre (2026: RIPTE sep $2.022.244 ÷ $1.540)
+salario_usd,2024,978,US$ por mes,Cálculo propio: RIPTE de diciembre ÷ dólar libre de diciembre (2026: RIPTE sep $2.022.244 ÷ $1.540)
+salario_usd,2025,1068,US$ por mes,Cálculo propio: RIPTE de diciembre ÷ dólar libre de diciembre (2026: RIPTE sep $2.022.244 ÷ $1.540)
+salario_usd,2026,1313,US$ por mes,Cálculo propio: RIPTE de diciembre ÷ dólar libre de diciembre (2026: RIPTE sep $2.022.244 ÷ $1.540)
+resultado_financiero,2000,-2.4,% del PBI,"IARAF, Sector Público Nacional no Financiero (INCLUYE rentas del BCRA y del FGS-ANSES)"
+resultado_financiero,2001,-3.2,% del PBI,"IARAF, Sector Público Nacional no Financiero (INCLUYE rentas del BCRA y del FGS-ANSES)"
+resultado_financiero,2002,-1.5,% del PBI,"IARAF, Sector Público Nacional no Financiero (INCLUYE rentas del BCRA y del FGS-ANSES)"
+resultado_financiero,2003,0.4,% del PBI,"IARAF, Sector Público Nacional no Financiero (INCLUYE rentas del BCRA y del FGS-ANSES)"
+resultado_financiero,2004,2.2,% del PBI,"IARAF, Sector Público Nacional no Financiero (INCLUYE rentas del BCRA y del FGS-ANSES)"
+resultado_financiero,2005,1.5,% del PBI,"IARAF, Sector Público Nacional no Financiero (INCLUYE rentas del BCRA y del FGS-ANSES)"
+resultado_financiero,2006,1.4,% del PBI,"IARAF, Sector Público Nacional no Financiero (INCLUYE rentas del BCRA y del FGS-ANSES)"
+resultado_financiero,2007,0.9,% del PBI,"IARAF, Sector Público Nacional no Financiero (INCLUYE rentas del BCRA y del FGS-ANSES)"
+resultado_financiero,2008,1.1,% del PBI,"IARAF, Sector Público Nacional no Financiero (INCLUYE rentas del BCRA y del FGS-ANSES)"
+resultado_financiero,2009,-0.5,% del PBI,"IARAF, Sector Público Nacional no Financiero (INCLUYE rentas del BCRA y del FGS-ANSES)"
+resultado_financiero,2010,0.2,% del PBI,"IARAF, Sector Público Nacional no Financiero (INCLUYE rentas del BCRA y del FGS-ANSES)"
+resultado_financiero,2011,-1.3,% del PBI,"IARAF, Sector Público Nacional no Financiero (INCLUYE rentas del BCRA y del FGS-ANSES)"
+resultado_financiero,2012,-2.0,% del PBI,"IARAF, Sector Público Nacional no Financiero (INCLUYE rentas del BCRA y del FGS-ANSES)"
+resultado_financiero,2013,-1.9,% del PBI,"IARAF, Sector Público Nacional no Financiero (INCLUYE rentas del BCRA y del FGS-ANSES)"
+resultado_financiero,2014,-2.5,% del PBI,"IARAF, Sector Público Nacional no Financiero (INCLUYE rentas del BCRA y del FGS-ANSES)"
+resultado_financiero,2015,-5.1,% del PBI,"Ministerio de Economía, compilado por Chequeado (SIN esas rentas)"
+resultado_financiero,2016,-5.8,% del PBI,"Ministerio de Economía, compilado por Chequeado (SIN esas rentas)"
+resultado_financiero,2017,-5.9,% del PBI,"Ministerio de Economía, compilado por Chequeado (SIN esas rentas)"
+resultado_financiero,2018,-4.9,% del PBI,"Ministerio de Economía, compilado por Chequeado (SIN esas rentas)"
+resultado_financiero,2019,-3.8,% del PBI,"Ministerio de Economía, compilado por Chequeado (SIN esas rentas)"
+resultado_financiero,2020,-8.4,% del PBI,"Ministerio de Economía, compilado por Chequeado (SIN esas rentas)"
+resultado_financiero,2021,-4.5,% del PBI,"Ministerio de Economía, compilado por Chequeado (SIN esas rentas)"
+resultado_financiero,2022,-4.2,% del PBI,"Ministerio de Economía, compilado por Chequeado (SIN esas rentas)"
+resultado_financiero,2023,-6.1,% del PBI,"Ministerio de Economía, compilado por Chequeado (SIN esas rentas)"
+resultado_financiero,2024,0.3,% del PBI,"Ministerio de Economía, cierre anual"
+resultado_financiero,2025,0.2,% del PBI,"Ministerio de Economía, cierre anual"
+resultado_financiero,2026,0.4,% del PBI,"Ministerio de Economía, acumulado enero–octubre 2026"
+resultado_primario,2000,1.0,% del PBI,Serie oficial de la época (Ministerio de Economía). No verificado en esta compilación.
+resultado_primario,2001,0.5,% del PBI,Serie oficial de la época (Ministerio de Economía). No verificado en esta compilación.
+resultado_primario,2002,0.7,% del PBI,Serie oficial de la época (Ministerio de Economía). No verificado en esta compilación.
+resultado_primario,2003,2.3,% del PBI,Serie oficial de la época (Ministerio de Economía). No verificado en esta compilación.
+resultado_primario,2004,3.9,% del PBI,"BCRA, Informe al Congreso 2006"
+resultado_primario,2005,3.7,% del PBI,"BCRA, Informe al Congreso 2006"
+resultado_primario,2006,3.5,% del PBI,"BCRA, Informe al Congreso 2006"
+resultado_primario,2007,2.9,% del PBI,Chequeado (incluye rentas BCRA/ANSES)
+resultado_primario,2008,3.1,% del PBI,Serie oficial de la época (base PBI 1993). 2010 no verificado.
+resultado_primario,2009,1.5,% del PBI,Serie oficial de la época (base PBI 1993). 2010 no verificado.
+resultado_primario,2010,1.7,% del PBI,Serie oficial de la época (base PBI 1993). 2010 no verificado.
+resultado_primario,2011,0.2,% del PBI,Chequeado (serie oficial de la época)
+resultado_primario,2012,-0.2,% del PBI,Chequeado (serie oficial de la época)
+resultado_primario,2013,-0.7,% del PBI,Serie oficial de la época. No verificado en esta compilación.
+resultado_primario,2014,-0.9,% del PBI,Serie oficial de la época. No verificado en esta compilación.
+resultado_primario,2015,-3.8,% del PBI,Chequeado / Ministerio de Economía (sin rentas BCRA/ANSES)
+resultado_primario,2016,-4.2,% del PBI,Chequeado / Ministerio de Economía (sin rentas BCRA/ANSES)
+resultado_primario,2017,-3.8,% del PBI,Chequeado / Ministerio de Economía (sin rentas BCRA/ANSES)
+resultado_primario,2018,-2.3,% del PBI,Chequeado / Ministerio de Economía (sin rentas BCRA/ANSES)
+resultado_primario,2019,-0.4,% del PBI,Chequeado / Ministerio de Economía (sin rentas BCRA/ANSES)
+resultado_primario,2020,-6.4,% del PBI,Chequeado / Ministerio de Economía (sin rentas BCRA/ANSES)
+resultado_primario,2021,-3.0,% del PBI,Chequeado / Ministerio de Economía (sin rentas BCRA/ANSES)
+resultado_primario,2022,-2.4,% del PBI,Chequeado / Ministerio de Economía (sin rentas BCRA/ANSES)
+resultado_primario,2023,-2.9,% del PBI,Chequeado / Ministerio de Economía (sin rentas BCRA/ANSES)
+resultado_primario,2024,1.8,% del PBI,Ministerio de Economía (2026: enero–octubre)
+resultado_primario,2025,1.4,% del PBI,Ministerio de Economía (2026: enero–octubre)
+resultado_primario,2026,1.4,% del PBI,Ministerio de Economía (2026: enero–octubre)
+intereses,2000,3.4,% del PBI,Cálculo: resultado primario − resultado financiero
+intereses,2001,3.7,% del PBI,Cálculo: resultado primario − resultado financiero
+intereses,2002,2.2,% del PBI,Cálculo: resultado primario − resultado financiero
+intereses,2003,1.9,% del PBI,Cálculo: resultado primario − resultado financiero
+intereses,2004,1.7,% del PBI,Cálculo: resultado primario − resultado financiero
+intereses,2005,2.2,% del PBI,Cálculo: resultado primario − resultado financiero
+intereses,2006,2.1,% del PBI,Cálculo: resultado primario − resultado financiero
+intereses,2007,2.0,% del PBI,Cálculo: resultado primario − resultado financiero
+intereses,2008,2.0,% del PBI,Cálculo: resultado primario − resultado financiero
+intereses,2009,2.0,% del PBI,Cálculo: resultado primario − resultado financiero
+intereses,2010,1.5,% del PBI,Cálculo: resultado primario − resultado financiero
+intereses,2011,1.5,% del PBI,Cálculo: resultado primario − resultado financiero
+intereses,2012,1.8,% del PBI,Cálculo: resultado primario − resultado financiero
+intereses,2013,1.2,% del PBI,Cálculo: resultado primario − resultado financiero
+intereses,2014,1.6,% del PBI,Cálculo: resultado primario − resultado financiero
+intereses,2015,1.3,% del PBI,Cálculo: resultado primario − resultado financiero
+intereses,2016,1.6,% del PBI,Cálculo: resultado primario − resultado financiero
+intereses,2017,2.1,% del PBI,Cálculo: resultado primario − resultado financiero
+intereses,2018,2.6,% del PBI,Cálculo: resultado primario − resultado financiero
+intereses,2019,3.4,% del PBI,Cálculo: resultado primario − resultado financiero
+intereses,2020,2.0,% del PBI,Cálculo: resultado primario − resultado financiero
+intereses,2021,1.5,% del PBI,Cálculo: resultado primario − resultado financiero
+intereses,2022,1.8,% del PBI,Cálculo: resultado primario − resultado financiero
+intereses,2023,3.2,% del PBI,Cálculo: resultado primario − resultado financiero
+intereses,2024,1.5,% del PBI,Cálculo: resultado primario − resultado financiero
+intereses,2025,1.2,% del PBI,Cálculo: resultado primario − resultado financiero
+intereses,2026,1.0,% del PBI,Cálculo: resultado primario − resultado financiero
+estado_deuda,2000,al día,categoría,"Cronología: defaults dic-2001, jul-2014, ago-2019, may-2020"
+estado_deuda,2001,al día,categoría,"Cronología: defaults dic-2001, jul-2014, ago-2019, may-2020"
+estado_deuda,2002,default (dic-2001),categoría,"Cronología: defaults dic-2001, jul-2014, ago-2019, may-2020"
+estado_deuda,2003,default (dic-2001),categoría,"Cronología: defaults dic-2001, jul-2014, ago-2019, may-2020"
+estado_deuda,2004,default (dic-2001),categoría,"Cronología: defaults dic-2001, jul-2014, ago-2019, may-2020"
+estado_deuda,2005,reestructurada; holdouts impagos; sin crédito externo,categoría,"Cronología: defaults dic-2001, jul-2014, ago-2019, may-2020"
+estado_deuda,2006,reestructurada; holdouts impagos; sin crédito externo,categoría,"Cronología: defaults dic-2001, jul-2014, ago-2019, may-2020"
+estado_deuda,2007,reestructurada; holdouts impagos; sin crédito externo,categoría,"Cronología: defaults dic-2001, jul-2014, ago-2019, may-2020"
+estado_deuda,2008,reestructurada; holdouts impagos; sin crédito externo,categoría,"Cronología: defaults dic-2001, jul-2014, ago-2019, may-2020"
+estado_deuda,2009,reestructurada; holdouts impagos; sin crédito externo,categoría,"Cronología: defaults dic-2001, jul-2014, ago-2019, may-2020"
+estado_deuda,2010,reestructurada; holdouts impagos; sin crédito externo,categoría,"Cronología: defaults dic-2001, jul-2014, ago-2019, may-2020"
+estado_deuda,2011,reestructurada; holdouts impagos; sin crédito externo,categoría,"Cronología: defaults dic-2001, jul-2014, ago-2019, may-2020"
+estado_deuda,2012,reestructurada; holdouts impagos; sin crédito externo,categoría,"Cronología: defaults dic-2001, jul-2014, ago-2019, may-2020"
+estado_deuda,2013,reestructurada; holdouts impagos; sin crédito externo,categoría,"Cronología: defaults dic-2001, jul-2014, ago-2019, may-2020"
+estado_deuda,2014,"default selectivo (fallo Griesa, jul-2014)",categoría,"Cronología: defaults dic-2001, jul-2014, ago-2019, may-2020"
+estado_deuda,2015,"default selectivo (fallo Griesa, jul-2014)",categoría,"Cronología: defaults dic-2001, jul-2014, ago-2019, may-2020"
+estado_deuda,2016,"al día (acuerdo con holdouts, abr-2016)",categoría,"Cronología: defaults dic-2001, jul-2014, ago-2019, may-2020"
+estado_deuda,2017,al día,categoría,"Cronología: defaults dic-2001, jul-2014, ago-2019, may-2020"
+estado_deuda,2018,al día (préstamo FMI),categoría,"Cronología: defaults dic-2001, jul-2014, ago-2019, may-2020"
+estado_deuda,2019,"default selectivo (reperfilamiento deuda en pesos, ago-2019)",categoría,"Cronología: defaults dic-2001, jul-2014, ago-2019, may-2020"
+estado_deuda,2020,default (may-2020) y reestructuración,categoría,"Cronología: defaults dic-2001, jul-2014, ago-2019, may-2020"
+estado_deuda,2021,al día,categoría,"Cronología: defaults dic-2001, jul-2014, ago-2019, may-2020"
+estado_deuda,2022,al día,categoría,"Cronología: defaults dic-2001, jul-2014, ago-2019, may-2020"
+estado_deuda,2023,al día,categoría,"Cronología: defaults dic-2001, jul-2014, ago-2019, may-2020"
+estado_deuda,2024,al día,categoría,"Cronología: defaults dic-2001, jul-2014, ago-2019, may-2020"
+estado_deuda,2025,al día,categoría,"Cronología: defaults dic-2001, jul-2014, ago-2019, may-2020"
+estado_deuda,2026,al día,categoría,"Cronología: defaults dic-2001, jul-2014, ago-2019, may-2020"
