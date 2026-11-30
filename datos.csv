@@ -571,11 +571,13 @@ brecha_cambiaria,2023,99.0,% promedio anual,Cálculo propio: promedio anual blue
 brecha_cambiaria,2024,27.1,% promedio anual,Cálculo propio: promedio anual blue ÷ promedio anual oficial − 1 (valordolarblue.ar / ArgentinaDatos)
 brecha_cambiaria,2025,4.0,% promedio anual,Cálculo propio: promedio anual blue ÷ promedio anual oficial − 1 (valordolarblue.ar / ArgentinaDatos)
 brecha_cambiaria,2026,1.0,% promedio anual,Cálculo propio: promedio anual blue ÷ promedio anual oficial − 1 (valordolarblue.ar / ArgentinaDatos)
+gasto_publico_consolidado,2001,35.6,% del PBI,"Ministerio de Economía, serie GPC (vía Chequeado)"
 gasto_publico_consolidado,2004,27,% del PBI,Argendata (aprox.)
 gasto_publico_consolidado,2008,34.3,% del PBI,"Ministerio de Economía, Informe GPC 2009–2024"
 gasto_publico_consolidado,2016,47,% del PBI,Argendata (aprox.)
 gasto_publico_consolidado,2019,43.5,% del PBI,"Ministerio de Economía, Informes GPC"
 gasto_publico_consolidado,2020,47.4,% del PBI,"Ministerio de Economía, Informes GPC"
+gasto_publico_consolidado,2021,42.8,% del PBI,"Ministerio de Economía, serie GPC (vía Chequeado)"
 gasto_publico_consolidado,2022,42.3,% del PBI,"Ministerio de Economía, Informes GPC"
 gasto_publico_consolidado,2023,41.6,% del PBI,"Ministerio de Economía, Informes GPC"
 gasto_publico_consolidado,2024,35.6,% del PBI,"Ministerio de Economía, Informe GPC 2009–2024"
@@ -585,11 +587,6 @@ presion_tributaria,2002,20.0,% del PBI,IARAF
 presion_tributaria,2006,25.6,% del PBI,IARAF
 presion_tributaria,2015,32.6,% del PBI,IARAF
 presion_tributaria,2019,29.2,% del PBI,IARAF
-presion_tributaria,2020,29,% del PBI,"IARAF (""en torno al 29%"")"
-presion_tributaria,2021,29,% del PBI,"IARAF (""en torno al 29%"")"
-presion_tributaria,2022,29,% del PBI,"IARAF (""en torno al 29%"")"
-presion_tributaria,2023,29,% del PBI,"IARAF (""en torno al 29%"")"
-presion_tributaria,2024,29,% del PBI,"IARAF (""en torno al 29%"")"
 presion_tributaria,2025,27.6,% del PBI,IARAF
 presion_tributaria,2026,26.7,% del PBI,"IARAF, proyección"
 informalidad_asalariados,2004,48.9,% de asalariados,INDEC EPH 4º trim. (vía Dialnet)

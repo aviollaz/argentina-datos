@@ -233,10 +233,10 @@ const CH=[
  series:[{v:[34.2,15.2,10.5,14.1,19.6,28.1,32.0,46.2,46.4,48.0,52.1,46.4,43.3,30.6,31.4,25.6,39.3,55.1,65.8,44.8,39.4,39.7,44.6,23.1,29.6,41.2,48.8],f:v=>nf(v,1)}],yf:v=>v,yMin0:true,
  foot:['<strong>Fuente:</strong> BCRA vía Wikipedia (2000–19), prensa con datos del BCRA (2022, 2023, 2025, 2026: 24-nov). 2020, 2021 y 2024 sin verificar.','Brutas: incluyen préstamos, swaps y encajes que no son del BCRA. Las netas son mucho menores.']},
 {id:'tam',b:'estado',t:'Tamaño del Estado',s:'% del PBI',type:'line',
- key:'<span><i style="background:var(--ink);height:3px"></i>Gasto público consolidado</span><span><i style="border-top:2px dashed var(--ink);height:0"></i>Presión tributaria</span>',
- series:[{v:[null,null,null,null,27,null,null,null,34.3,null,null,null,null,null,null,null,47,null,null,43.5,47.4,null,42.3,41.6,35.6,null,null],f:v=>nf(v,1)+'%'},
-         {v:[23,23,20.0,null,null,null,25.6,null,null,null,null,null,null,null,null,32.6,null,null,null,29.2,29,29,29,29,29,27.6,26.7],f:v=>nf(v,1)+'%',dash:true,below:true}],yf:v=>v+'%',yMin0:true,
- foot:['<strong>Fuente:</strong> gasto: Ministerio de Economía y Argendata (nación + provincias + municipios); presión tributaria: IARAF (recaudación de los tres niveles).','Solo años con dato publicado; las líneas grises unen años sin dato. 2020–24 presión ≈ 29% ("en torno a"). 2026: proyección.']},
+ key:'<span><i style="background:var(--ink);height:4px"></i><b>Gasto público</b> (lo que gasta el Estado)</span><span><i style="background:#ff6b6b;height:4px"></i><b style="color:#ff6b6b">Impuestos</b> (presión tributaria)</span>',
+ series:[{v:[null,35.6,null,null,27,null,null,null,34.3,null,null,null,null,null,null,null,47,null,null,43.5,47.4,42.8,42.3,41.6,35.6,null,null],f:v=>nf(v,1)+'%',col:'var(--ink)'},
+         {v:[23,23,20.0,null,null,null,25.6,null,null,null,null,null,null,null,null,32.6,null,null,null,29.2,null,null,null,null,null,27.6,26.7],f:v=>nf(v,1)+'%',col:'#ff6b6b',below:true}],yf:v=>v+'%',yMin0:true,
+ foot:['<strong>Fuente:</strong> gasto: Ministerio de Economía y Argendata (nación + provincias + municipios); presión tributaria: IARAF (recaudación de los tres niveles).','La distancia entre las dos líneas es lo que el Estado gasta por encima de lo que cobra en impuestos. Solo años con dato publicado; las líneas punteadas unen años sin dato. 2026: proyección.']},
 
 {id:'infl',b:'precios',def:1,t:'Inflación',s:'IPC, diciembre a diciembre',type:'line',indec:true,table:true,
  key:'<span><i style="background:var(--ink);height:3px"></i>Inflación (fuentes confiables)</span><span><i style="border-top:2px dotted var(--muted);height:0"></i>Lo que decía el INDEC intervenido</span>',
@@ -416,9 +416,10 @@ function line(c,W,H,Ys){
   for(let k=1;k<pts.length;k++){const a=pts[k-1],b=pts[k];
    const gap=b[3]-a[3]>1||(se.breaks||[]).some(t=>a[3]<t&&b[3]>=t);
  const dash=se.official?'2 4':(gap?'5 5':(se.dash?'2 4':''));
-   s+=`<line x1="${a[0]}" y1="${a[1]}" x2="${b[0]}" y2="${b[1]}" stroke="${se.official||gap?'var(--muted)':gov(b[3]).c}" stroke-width="${se.dash?2.2:3}" ${dash?`stroke-dasharray="${dash}"`:''} stroke-linecap="round"/>`}
+   const stc=se.official?'var(--muted)':(se.col||(gap?'var(--muted)':gov(b[3]).c));
+   s+=`<line x1="${a[0]}" y1="${a[1]}" x2="${b[0]}" y2="${b[1]}" stroke="${stc}" stroke-width="${se.col?3.5:(se.dash?2.2:3)}" ${se.col&&gap?'opacity=".6"':''} ${dash?`stroke-dasharray="${dash}"`:''} stroke-linecap="round"/>`}
   pts.forEach((p,k)=>{
-   s+=`<circle cx="${p[0]}" cy="${p[1]}" r="${se.official?3:(thin?4:5)}" fill="${se.official?'var(--muted)':gov(p[3]).c}" stroke="var(--card)" stroke-width="1.5"/>`;
+   s+=`<circle cx="${p[0]}" cy="${p[1]}" r="${se.official?3:(thin?4:5)}" fill="${se.official?'var(--muted)':(se.col||gov(p[3]).c)}" stroke="var(--card)" stroke-width="1.5"/>`;
    const prev=pts[k-1],next=pts[k+1];
    const ext=prev&&next&&((p[2]>prev[2]&&p[2]>next[2])||(p[2]<prev[2]&&p[2]<next[2]));
    if(se.official&&F.step<46)return;
@@ -428,7 +429,7 @@ function line(c,W,H,Ys){
    if(hasOff)up=true;
    else if(!se.below){if(prev&&next)up=p[2]>=(prev[2]+next[2])/2;else if(next)up=p[2]>=next[2];else if(prev)up=p[2]>=prev[2]}
    let ty=up?p[1]-11:p[1]+19;if(ty<F.y0+10&&!hasOff)ty=p[1]+19;if(ty>F.y1-4)ty=p[1]-11;
-   s+=`<text x="${p[0]}" y="${ty}" text-anchor="middle" font-size="${thin?10.5:12}" font-weight="700" fill="${se.official?'var(--muted)':'var(--ink)'}" paint-order="stroke" stroke="var(--card)" stroke-width="3">${se.f(p[2])}</text>`})
+   s+=`<text x="${p[0]}" y="${ty}" text-anchor="middle" font-size="${thin?10.5:12}" font-weight="700" fill="${se.official?'var(--muted)':(se.col||'var(--ink)')}" paint-order="stroke" stroke="var(--card)" stroke-width="3">${se.f(p[2])}</text>`})
  });
  return s;
 }
