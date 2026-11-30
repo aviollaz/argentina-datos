@@ -11,8 +11,7 @@ Compilado el 30 de noviembre de 2026. Los datos de 2026 son parciales.
 | De la Rúa | 2000–2001 | dic-1999 a dic-2001 |
 | Duhalde | 2002 | ene-2002 a may-2003 |
 | Néstor Kirchner | 2003–2007 | may-2003 a dic-2007 |
-| CFK I | 2008–2011 | dic-2007 a dic-2011 |
-| CFK II | 2012–2015 | dic-2011 a dic-2015 |
+| CFK (dos mandatos) | 2008–2015 | dic-2007 a dic-2015 (reelecta en 2011; en los gráficos, línea punteada en 2012) |
 | Macri | 2016–2019 | dic-2015 a dic-2019 |
 | Alberto Fernández | 2020–2023 | dic-2019 a dic-2023 |
 | Milei | 2024–2026 | dic-2023 a la fecha |

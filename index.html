@@ -19,9 +19,11 @@ body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.5 Archivo,system
 .band{padding:clamp(18px,3vw,40px) max(4vw,14px);max-width:1180px;margin:0 auto}
 h1{font-size:clamp(28px,4.4vw,44px);line-height:1.05;margin:0 0 6px;font-weight:800;text-wrap:balance}
 
-.theme{position:fixed;right:14px;bottom:14px;z-index:20;width:44px;height:44px;border-radius:50%;border:1px solid var(--grid);background:var(--card);color:var(--ink);box-shadow:0 2px 10px #0003;display:grid;place-items:center;cursor:pointer;padding:0}
+.theme{position:fixed;right:12px;top:12px;z-index:20;width:44px;height:44px;border-radius:50%;border:1px solid var(--grid);background:var(--card);color:var(--ink);box-shadow:0 2px 10px #0003;display:grid;place-items:center;cursor:pointer;padding:0}
 .theme:hover{transform:scale(1.06)}.theme:focus-visible{outline:2px solid var(--warnb);outline-offset:2px}
 .theme .sun{display:none}:root[data-theme=dark] .theme .sun{display:block}:root[data-theme=dark] .theme .moon{display:none}
+.theme+.x{}
+@media(max-width:700px){.ctrl-top{padding-right:46px}h1{padding-right:48px}}
 .lede{color:var(--muted);margin:0 0 14px}
 .ctrl{position:sticky;top:0;z-index:5;background:var(--card);border-radius:14px;padding:12px 16px 14px;box-shadow:0 2px 10px #0002;margin:0 0 18px}
 .ctrl-top{display:flex;justify-content:space-between;align-items:baseline;gap:10px;flex-wrap:wrap}
@@ -37,8 +39,8 @@ h1{font-size:clamp(28px,4.4vw,44px);line-height:1.05;margin:0 0 6px;font-weight:
 .slider input:focus-visible::-webkit-slider-thumb{outline:3px solid var(--warnb)}
 .track{position:absolute;left:0;right:0;top:19px;height:6px}
 .track span{position:absolute;top:0;height:100%}
-.tl{position:relative;height:44px;margin:0}
-.tl button{position:absolute;top:0;height:44px;border:0;border-left:1px solid var(--grid);background:none;color:var(--ink);font:inherit;padding:2px 0 0;cursor:pointer;overflow:hidden;text-align:center;line-height:1.15}
+.tl{position:relative;height:30px;margin:0}
+.tl button{position:absolute;top:0;height:30px;border:0;border-left:1px solid var(--grid);background:none;color:var(--ink);font:inherit;padding:2px 0 0;cursor:pointer;overflow:hidden;text-align:center;line-height:1.15}
 .tl button:first-child{border-left:0}
 .tl button b{display:block;font-size:13px;font-weight:800;white-space:nowrap}
 .tl button small{display:block;font-size:11px;color:var(--muted);white-space:nowrap}
@@ -70,7 +72,7 @@ h1{font-size:clamp(28px,4.4vw,44px);line-height:1.05;margin:0 0 6px;font-weight:
 .card h2{margin:0;font-size:26px;line-height:1.1;font-weight:800}
 .card header p{margin:2px 0 0;font-size:14px;opacity:.88}
 .fig{position:relative;min-height:320px;margin:10px 8px 0}
-.fig.short{min-height:240px}
+.fig.short{min-height:210px}
 .fig>svg{position:absolute;inset:0;width:100%;height:100%;overflow:visible}
 .tbl{padding:12px 14px 0;overflow-x:auto}
 table{border-collapse:collapse;width:100%;max-width:640px;margin:0 auto;font-size:15px}
@@ -93,12 +95,11 @@ svg text{font-family:Archivo,system-ui,sans-serif}
 </head>
 <body>
 <main class="band">
-<h1>Argentina 2000–2026, gobierno por gobierno</h1>
+<h1>Argentina en datos</h1>
 <button class="theme" id="theme" aria-label="Cambiar a modo oscuro" title="Modo claro / oscuro">
  <svg class="moon" viewBox="0 0 24 24" width="20" height="20" aria-hidden="true"><path d="M20 14.5A8 8 0 0 1 9.5 4a8 8 0 1 0 10.5 10.5z" fill="currentColor"/></svg>
  <svg class="sun" viewBox="0 0 24 24" width="20" height="20" aria-hidden="true"><circle cx="12" cy="12" r="4.5" fill="currentColor"/><g stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M12 2v2.5M12 19.5V22M2 12h2.5M19.5 12H22M4.9 4.9l1.8 1.8M17.3 17.3l1.8 1.8M4.9 19.1l1.8-1.8M17.3 6.7l1.8-1.8"/></g></svg>
 </button>
-<p class="lede">Elegí el período: los siete gráficos se ajustan. Datos crudos y fuentes al final.</p>
 <div class="ctrl">
  <div class="ctrl-top"><span class="range-lab" id="rlab"></span><span><small>Arrastrá los extremos o tocá un gobierno&nbsp;</small><button class="all" id="all">Ver todo</button></span></div>
  <div id="axis"><div class="slider"><div class="track" id="track"></div><div class="sel" id="sel"></div>
@@ -136,8 +137,7 @@ const GOV=[
  {n:'De la Rúa',r:'2000–01',c:'#a0522d',bg:'rgba(160,82,45,.18)',from:2000,to:2001},
  {n:'Duhalde',r:'2002',c:'#d9607a',bg:'rgba(217,96,122,.2)',from:2002,to:2002},
  {n:'Néstor',r:'2003–07',c:'#5f6f86',bg:'rgba(95,111,134,.2)',from:2003,to:2007},
- {n:'CFK I',r:'2008–11',c:'#11908f',bg:'rgba(17,144,143,.19)',from:2008,to:2011},
- {n:'CFK II',r:'2012–15',c:'#3c9a3f',bg:'rgba(60,154,63,.2)',from:2012,to:2015},
+ {n:'CFK',r:'2008–15',c:'#11908f',bg:'rgba(17,144,143,.19)',from:2008,to:2015,re:2012},
  {n:'Macri',r:'2016–19',c:'#d4ac0d',bg:'rgba(212,172,13,.24)',from:2016,to:2019},
  {n:'Alberto',r:'2020–23',c:'#1f78d1',bg:'rgba(31,120,209,.18)',from:2020,to:2023},
  {n:'Milei',r:'2024–26',c:'#7d3cc1',bg:'rgba(125,60,193,.19)',from:2024,to:2026}];
@@ -160,7 +160,10 @@ const DEBT=[
  {from:2019,to:2019,k:'def',t:'Reperfil.',ts:'Rep.'},
  {from:2020,to:2020,k:'def',t:'Default',ts:'Def.'},
  {from:2021,to:2026,k:'ok',t:'Al día · acuerdos FMI 2022 y 2025',ts:'Al día'}];
-const DC={ok:'#8fa3b8',par:'#e0a030',def:'#c62828'};
+const DC={ok:'#2e9e5b',par:'#e0a030',def:'#c62828'};
+const DST=[...Array(2).fill('ok'),...Array(3).fill('def'),...Array(9).fill('par'),'def','def','ok','ok','ok','def','def',...Array(6).fill('ok')];
+const DLAB={ok:['Al día','OK'],par:['Holdouts sin cobrar','Holdouts'],def:['Default','Def.']};
+const EV=[[2001,'Default'],[2005,'Canje'],[2006,'Paga al FMI'],[2010,'2º canje'],[2014,'Fallo Griesa'],[2016,'Paga a holdouts'],[2018,'Préstamo FMI'],[2019,'Reperfilamiento'],[2020,'Default y canje'],[2022,'Acuerdo FMI'],[2025,'Acuerdo FMI']];
 const N8=Array(8).fill(null);
 
 const CH=[
@@ -190,10 +193,10 @@ const CH=[
  key:'<span><i style="background:var(--ink)"></i>Financiero (con intereses)</span><span>◆ Primario (sin intereses)</span>',
  yf:v=>v+'%',
  foot:['<strong>Fuente:</strong> IARAF (financiero 2000–14), Ministerio de Economía / Chequeado (desde 2015). 2026: enero–octubre.','Datos 2000–2003, 2010 y 2013–14 del primario: serie oficial de la época, sin verificar.']},
-{id:'debt',t:'Deuda: ¿se pagaba?',s:'Estado de la deuda e intereses pagados (% del PBI)',type:'debt',
- key:'<span><i style="background:#8fa3b8"></i>Al día</span><span><i style="background:#e0a030"></i>Reestructurada, holdouts impagos</span><span><i style="background:#c62828"></i>Default</span>',
- yf:v=>v+'%',
- foot:['<strong>Intereses</strong> = resultado primario − financiero.','Defaults: dic-2001, jul-2014 (fallo Griesa), ago-2019 (reperfilamiento en pesos), may-2020.']}
+{id:'debt',t:'Deuda: ¿se pagaba?',s:'Estado de la deuda, año por año',type:'debt',noY:true,
+ key:'<span><i style="background:#2e9e5b"></i>Al día</span><span><i style="background:#e0a030"></i>Reestructurada, pero ~7% de bonistas (holdouts) sin cobrar</span><span><i style="background:#c62828"></i>Default</span>',
+ yf:v=>v,
+ foot:['<strong>Fuente:</strong> cronología de canjes y defaults (detalle en FUENTES.md).']}
 ];
 
 /* ---------- tema claro / oscuro ---------- */
@@ -208,13 +211,12 @@ const ia=document.getElementById('a'),ib=document.getElementById('b');
 const NC=ALL.length,cell=y=>(y-2000)/NC,pos=y=>(y-2000+.5)/NC;
 const segL=g=>cell(g.from),segW=g=>cell(g.to+1)-cell(g.from);
 document.getElementById('track').innerHTML=GOV.map(g=>`<span style="left:${segL(g)*100}%;width:${segW(g)*100}%;background:${g.c}"></span>`).join('');
-const SHORT={'De la Rúa':'DLR','Duhalde':'Duh.','Néstor':'NK','CFK I':'CFK I','CFK II':'CFK II','Macri':'Macri','Alberto':'AF','Milei':'JM'};
+const SHORT={'De la Rúa':'DLR','Duhalde':'Duh.','Néstor':'NK','CFK':'CFK','Macri':'Macri','Alberto':'AF','Milei':'JM'};
 const tl=document.getElementById('tl');
-tl.innerHTML=GOV.map((g,i)=>`<button data-i="${i}" style="--c:${g.c};left:${segL(g)*100}%;width:${segW(g)*100}%" aria-label="${g.n} ${g.r}"><b style="color:${g.c}"></b><small></small></button>`).join('');
+tl.innerHTML=GOV.map((g,i)=>`<button data-i="${i}" style="--c:${g.c};left:${segL(g)*100}%;width:${segW(g)*100}%" aria-label="${g.n} ${g.r}"><b style="color:${g.c}"></b></button>`).join('');
 document.getElementById('ticks').innerHTML=[2000,2005,2010,2015,2020,2026].map(y=>`<span style="left:${pos(y)*100}%">${y}</span>`).join('');
 function labels(){tl.querySelectorAll('button').forEach(bt=>{const g=GOV[+bt.dataset.i],w=bt.clientWidth;
- bt.querySelector('b').textContent=w>g.n.length*7.6?g.n:(w>SHORT[g.n].length*6.4?SHORT[g.n]:'');
- bt.querySelector('small').textContent=w>g.r.length*6.2?g.r:''})}
+ bt.querySelector('b').textContent=w>g.n.length*7.6?g.n:(w>SHORT[g.n].length*6.4?SHORT[g.n]:'');})}
 new ResizeObserver(labels).observe(tl);
 tl.addEventListener('click',e=>{const bt=e.target.closest('button');if(!bt)return;const g=GOV[+bt.dataset.i];
  let a=g.from-1,b=g.to;if(a<2000){a=2000;b=Math.max(b,2002)}setRange(a,b)});
@@ -257,33 +259,36 @@ function scale(c,Ys){
 
 function frame(c,W,H,Ys){
  const m={l:W<470?36:46,r:12,t:16,b:30};
- const {yMin,yMax,yStep}=scale(c,Ys);
+ const {yMin,yMax,yStep}=c.noY?{yMin:0,yMax:1,yStep:1}:scale(c,Ys);
  const SH=20,x0=m.l,x1=W-m.r,ys=m.t-8,y0=m.t+SH-2,y1=H-m.b;
  const step=(x1-x0)/Ys.length;
  const X=i=>x0+step*(i+.5);
  const Yp=v=>y1-(v-yMin)/(yMax-yMin)*(y1-y0);
  let s=`<defs><pattern id="h-${c.id}" width="7" height="7" patternUnits="userSpaceOnUse" patternTransform="rotate(45)"><line x1="0" y1="0" x2="0" y2="7" stroke="currentColor" stroke-opacity=".2" stroke-width="2.4"/></pattern></defs>`;
- const bands=[];
+ const bands=[],reel=[];
  GOV.forEach(g=>{const a=Math.max(g.from,Ys[0]),b=Math.min(g.to,Ys[Ys.length-1]);if(a>b)return;
   const xa=x0+step*Ys.indexOf(a),w=step*(b-a+1);bands.push(xa);
   s+=`<rect x="${xa}" y="${y0}" width="${w}" height="${y1-y0}" fill="${g.bg}"/>`;
   s+=`<rect x="${xa+1}" y="${ys}" width="${w-2}" height="${SH}" rx="4" fill="${g.c}"/>`;
   const nm=w>g.n.length*7.4+8?g.n:(w>SHORT[g.n].length*7+6?SHORT[g.n]:'');
-  if(nm)s+=`<text x="${xa+w/2}" y="${ys+14}" text-anchor="middle" font-size="12" font-weight="800" fill="${g.n==='Macri'?'#2a2000':'#fff'}">${nm}</text>`});
+  if(nm)s+=`<text x="${xa+w/2}" y="${ys+14}" text-anchor="middle" font-size="12" font-weight="800" fill="${g.n==='Macri'?'#2a2000':'#fff'}">${nm}</text>`;
+  if(g.re&&g.re>Ys[0]&&g.re<=b)reel.push(x0+step*Ys.indexOf(g.re))});
  const hz=c.type==='bars'?[2000,2014]:(c.indec?[2007,2015]:null);
  if(hz){const a=Math.max(hz[0],Ys[0]),b=Math.min(hz[1],Ys[Ys.length-1]);
   if(a<=b){const xa=x0+step*Ys.indexOf(a),w=step*(b-a+1);
    s+=`<rect x="${xa}" y="${y0}" width="${w}" height="${y1-y0}" fill="url(#h-${c.id})" style="color:var(--ink)"/>`;
    if(c.indec&&w>90)s+=`<text x="${xa+6}" y="${y0+14}" font-size="12" font-weight="700" fill="var(--warnb)">INDEC intervenido</text>`;
    if(c.type==='bars'&&w>120)s+=`<text x="${xa+6}" y="${y1-8}" font-size="12" font-weight="700" fill="var(--warnb)">Inflado por ingresos no genuinos (ver abajo)</text>`}}
- for(let v=Math.ceil(yMin/yStep-1e-9)*yStep;v<=yMax+1e-9;v+=yStep){const vv=Math.round(v*1000)/1000||0;
+ if(!c.noY)for(let v=Math.ceil(yMin/yStep-1e-9)*yStep;v<=yMax+1e-9;v+=yStep){const vv=Math.round(v*1000)/1000||0;
   s+=`<line x1="${x0}" x2="${x1}" y1="${Yp(vv)}" y2="${Yp(vv)}" stroke="${vv===0&&yMin<0?'var(--muted)':'var(--grid)'}"/>`;
   s+=`<text x="${x0-6}" y="${Yp(vv)+4}" text-anchor="end" font-size="12" fill="var(--muted)">${c.yf(vv)}</text>`}
  bands.slice(1).forEach(x=>{s+=`<line x1="${x}" x2="${x}" y1="${ys}" y2="${y1+4}" stroke="var(--ink)" stroke-opacity=".5" stroke-width="1.5"/>`});
+ reel.forEach(x=>{s+=`<line x1="${x}" x2="${x}" y1="${y0}" y2="${y1+4}" stroke="var(--ink)" stroke-opacity=".35" stroke-width="1.2" stroke-dasharray="4 4"/>`;
+  if(!c.noY)s+=`<text x="${x+5}" y="${y1-6}" font-size="11" fill="var(--muted)">reelección</text>`});
  const short=step<44;
  Ys.forEach((y,i)=>{const lab=short?("'"+String(y).slice(2)):y;
   if(step>=26||(Ys.length-1-i)%2===0)s+=`<text x="${X(i)}" y="${y1+18}" text-anchor="middle" font-size="${step<30?11:12}" font-weight="700" fill="${gov(y).c}">${lab}${y===2026?'*':''}</text>`});
- return {s,X,Yp,step,y0,y1,x0};
+ return {s,X,Yp,step,y0,y1,x0,x1};
 }
 
 function line(c,W,H,Ys){
@@ -322,16 +327,23 @@ function bars(c,W,H,Ys){
 }
 
 function debt(c,W,H,Ys){
- const sh=30,F=frame(c,W,H-sh-8,Ys);let s=`<g transform="translate(0,${sh+8})">`+F.s;const off=ALL.indexOf(Ys[0]);const bw=Math.min(F.step*.55,26);
- Ys.forEach((y,i)=>{const v=INT[i+off],x=F.X(i),yy=F.Yp(v);
-  s+=`<rect x="${x-bw/2}" y="${yy}" width="${bw}" height="${F.y1-yy}" rx="2" fill="${gov(y).c}"/>`;
-  if(F.step>=34||(Ys.length-1-i)%2===0)s+=`<text x="${x}" y="${yy-6}" text-anchor="middle" font-size="11.5" font-weight="700" fill="var(--ink)">${nf(v)}</text>`});
- s+='</g>';
- DEBT.forEach(d=>{const a=Math.max(d.from,Ys[0]),b=Math.min(d.to,Ys[Ys.length-1]);if(a>b)return;
-  const x=F.x0+F.step*Ys.indexOf(a),w=F.step*(b-a+1);
-  s+=`<rect x="${x+1}" y="0" width="${w-2}" height="${sh}" rx="5" fill="${DC[d.k]}"/>`;
-  const t=w>d.t.length*6.6?d.t:(w>d.ts.length*6.8?d.ts:'');
-  if(t)s+=`<text x="${x+w/2}" y="${sh/2+4}" text-anchor="middle" font-size="11.5" font-weight="700" fill="${d.k==='par'?'#2a1c00':'#fff'}">${t}</text>`});
+ const F=frame(c,W,H,Ys);let s=F.s;const off=ALL.indexOf(Ys[0]);
+ const bt=F.y0+6,bh=46,bb=bt+bh;
+ let i=0;while(i<Ys.length){const k=DST[i+off];let j=i;while(j+1<Ys.length&&DST[j+1+off]===k)j++;
+  const x=F.x0+F.step*i,w=F.step*(j-i+1);
+  s+=`<rect x="${x+1}" y="${bt}" width="${w-2}" height="${bh}" rx="6" fill="${DC[k]}"/>`;
+  const t=w>DLAB[k][0].length*7.2+10?DLAB[k][0]:(w>DLAB[k][1].length*7+6?DLAB[k][1]:'');
+  if(t)s+=`<text x="${x+w/2}" y="${bt+bh/2+5}" text-anchor="middle" font-size="13.5" font-weight="800" fill="${k==='par'?'#2a1c00':'#fff'}">${t}</text>`;
+  i=j+1}
+ const rows=[[],[],[]],rh=18;
+ EV.filter(e=>e[0]>=Ys[0]&&e[0]<=Ys[Ys.length-1]).forEach(([y,t])=>{
+  const x=F.X(Ys.indexOf(y)),tw=t.length*6.6+8;let tx=Math.min(Math.max(x,F.x0+tw/2),F.x1-tw/2);
+  let r=rows.findIndex(R=>R.every(([a,b])=>tx+tw/2<a||tx-tw/2>b));
+  s+=`<path d="M${x-5} ${bb+2}L${x+5} ${bb+2}L${x} ${bb+9}Z" fill="var(--ink)"/>`;
+  if(r<0)return;rows[r].push([tx-tw/2,tx+tw/2]);
+  const ty=bb+26+r*rh;
+  s+=`<line x1="${x}" y1="${bb+9}" x2="${x}" y2="${ty-11}" stroke="var(--ink)" stroke-opacity=".45"/>`;
+  s+=`<text x="${tx}" y="${ty}" text-anchor="middle" font-size="12" font-weight="700" fill="var(--ink)" paint-order="stroke" stroke="var(--card)" stroke-width="3">${t}</text>`});
  return s;
 }
 
@@ -351,7 +363,7 @@ function setRange(a,b){A=a;B=b;ia.value=a;ib.value=b;
  document.getElementById('rlab').textContent=`${a} – ${b}`;
  tl.querySelectorAll('button').forEach(bt=>{const g=GOV[+bt.dataset.i];bt.classList.toggle('on',g.from<=b&&g.to>=a&&!(a===2000&&b===2026))});
  table();draws.forEach(d=>d())}
-setRange(2011,2026);
+setRange(2007,2026);
 
 /* alinear la línea de tiempo con el área de los gráficos */
 const axis=document.getElementById('axis'),ctrl=document.querySelector('.ctrl');
