@@ -125,6 +125,7 @@ td .up{color:#c62828;font-weight:700}td .dn{color:#2e7d32;font-weight:700}
 svg text{font-family:Archivo,system-ui,sans-serif}
 @media(max-width:600px){.range-lab{font-size:19px}.tl button b{font-size:11.5px}.tl button small{font-size:10px}table{font-size:13.5px}td,th{padding:5px 5px}td.g i{margin-right:4px}.ctrl small{display:none}}
 </style>
+<script data-goatcounter="https://andreviollaz.goatcounter.com/count" async src="//gc.zgo.at/count.js"></script>
 </head>
 <body>
 <div class="wrap">
@@ -159,7 +160,7 @@ svg text{font-family:Archivo,system-ui,sans-serif}
 <section class="data" id="datos">
  <h2>Datos crudos y fuentes</h2>
  <p>Cada valor de la página, con su fuente año por año. La metodología completa está en FUENTES.md.</p>
- <div class="acts"><a href="datos.csv">datos.csv</a><a href="FUENTES.md">FUENTES.md</a><button id="copy">Copiar CSV</button><span id="copied" style="align-self:center;color:var(--muted);font-size:13px"></span></div>
+ <div class="acts"><a href="datos.csv" id="dl-csv">datos.csv</a><a href="FUENTES.md" id="dl-md">FUENTES.md</a><button id="copy">Copiar CSV</button><span id="copied" style="align-self:center;color:var(--muted);font-size:13px"></span></div>
  <div id="dtabs"></div>
 </section>
 <section class="notes">
@@ -280,12 +281,15 @@ const CH=[
  foot:['<strong>Fuente:</strong> INDEC, índice de términos del intercambio. 2025: enero–noviembre.','Incluye soja, maíz, petróleo, etc.: mide si el mundo pagaba bien lo que vende Argentina. Más alto = viento a favor.']}
 ];
 
+/* ---------- eventos de analítica (GoatCounter) ---------- */
+const track=(path,title)=>{try{if(window.goatcounter&&window.goatcounter.count)window.goatcounter.count({path,title,event:true})}catch(e){}};
+
 /* ---------- tema claro / oscuro ---------- */
 const root=document.documentElement,themeBtn=document.getElementById('theme');
 function applyTheme(t,save){root.dataset.theme=t;themeBtn.setAttribute('aria-label',t==='dark'?'Cambiar a modo claro':'Cambiar a modo oscuro');if(save)try{localStorage.setItem('tema',t)}catch(e){}}
 let saved=null;try{saved=localStorage.getItem('tema')}catch(e){}
 applyTheme(saved||root.dataset.theme||(matchMedia('(prefers-color-scheme: dark)').matches?'dark':'light'));
-themeBtn.addEventListener('click',()=>applyTheme(root.dataset.theme==='dark'?'light':'dark',true));
+themeBtn.addEventListener('click',()=>{const t=root.dataset.theme==='dark'?'light':'dark';applyTheme(t,true);track('tema-'+t,'Cambió a modo '+(t==='dark'?'oscuro':'claro'))});
 
 /* ---------- controles ---------- */
 const ia=document.getElementById('a'),ib=document.getElementById('b');
@@ -306,9 +310,9 @@ new ResizeObserver(tickFit).observe(ticksEl);
 function labels(){tl.querySelectorAll('button').forEach(bt=>{const g=GOV[+bt.dataset.i],w=bt.clientWidth;
  bt.querySelector('b').textContent=w>g.n.length*7.6?g.n:(w>SHORT[g.n].length*6.4?SHORT[g.n]:'');})}
 new ResizeObserver(labels).observe(tl);
-tl.addEventListener('click',e=>{const bt=e.target.closest('button');if(!bt)return;const g=GOV[+bt.dataset.i];
+tl.addEventListener('click',e=>{const bt=e.target.closest('button');if(!bt)return;const g=GOV[+bt.dataset.i];track('gobierno-'+g.n.toLowerCase().replace(/[^a-z]+/g,'-'),'Tocó '+g.n);
  let a=g.from-1,b=g.to;if(a<2000){a=2000;b=Math.max(b,2002)}setRange(a,b)});
-document.getElementById('all').addEventListener('click',()=>setRange(2000,2026));
+document.getElementById('all').addEventListener('click',()=>{setRange(2000,2026);track('ver-todo','Ver todo')});
 ia.addEventListener('input',()=>{let a=+ia.value;if(a>+ib.value-2){a=+ib.value-2;ia.value=a}setRange(a,+ib.value)});
 ib.addEventListener('input',()=>{let b=+ib.value;if(b<+ia.value+2){b=+ia.value+2;ib.value=b}setRange(+ia.value,b)});
 
@@ -338,7 +342,7 @@ function applyVis(save){
  document.getElementById('cnt').textContent='('+ON.length+')';
  opts.querySelectorAll('h3 a').forEach(a=>a.classList.toggle('off',!CH.some(c=>c.b===a.dataset.b&&ON.includes(c.id))));
  if(save)try{localStorage.setItem('graficos',JSON.stringify(ON))}catch(e){}}
-opts.addEventListener('change',e=>{const v=e.target.value;ON=e.target.checked?[...ON,v]:ON.filter(x=>x!==v);applyVis(true)});
+opts.addEventListener('change',e=>{const v=e.target.value,on=e.target.checked;ON=on?[...ON,v]:ON.filter(x=>x!==v);applyVis(true);const c=CH.find(x=>x.id===v);track((on?'prendio-':'apago-')+v,(on?'Prendió ':'Apagó ')+c.t)});
 document.getElementById('reset').addEventListener('click',()=>{ON=[...DEF];applyVis(true)});
 const side=document.getElementById('side'),scrim=document.getElementById('scrim');
 const openSide=o=>{side.classList.toggle('open',o);scrim.classList.toggle('open',o)};
@@ -510,7 +514,9 @@ fetch('datos.csv').then(r=>r.ok?r.text():Promise.reject()).then(t=>{CSV=t;const 
  rows.forEach(r=>{(by[r[0]]=by[r[0]]||[]).push(r)});
  document.getElementById('dtabs').innerHTML=Object.entries(by).map(([k,rs])=>`<details><summary>${esc(k)} <span style="color:var(--muted);font-weight:500">(${esc(rs[0][3])})</span></summary><div style="overflow-x:auto"><table><thead><tr><th>Año</th><th>Valor</th><th>Fuente</th></tr></thead><tbody>${rs.map(r=>`<tr><td>${esc(r[1])}</td><td>${esc(r[2])}</td><td>${esc(r[4])}</td></tr>`).join('')}</tbody></table></div></details>`).join('')})
  .catch(()=>{document.getElementById('dtabs').textContent='No se pudo cargar datos.csv.'});
-document.getElementById('copy').addEventListener('click',()=>{if(!CSV)return;navigator.clipboard.writeText(CSV).then(()=>document.getElementById('copied').textContent='Copiado',()=>document.getElementById('copied').textContent='No se pudo copiar')});
+document.getElementById('dl-csv').addEventListener('click',()=>track('descarga-datos-csv','Abrió datos.csv'));
+document.getElementById('dl-md').addEventListener('click',()=>track('abrio-fuentes','Abrió FUENTES.md'));
+document.getElementById('copy').addEventListener('click',()=>{if(!CSV)return;track('copio-csv','Copió el CSV');navigator.clipboard.writeText(CSV).then(()=>document.getElementById('copied').textContent='Copiado',()=>document.getElementById('copied').textContent='No se pudo copiar')});
 }
 </script>
 </body>
