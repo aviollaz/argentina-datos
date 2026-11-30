@@ -2,7 +2,7 @@
 
 Todos los valores de la página están en `datos.csv` (formato largo: `indicador, anio, valor, unidad, fuente`). Este archivo explica de dónde sale cada serie, cómo se calculó y qué limitaciones tiene.
 
-Compilado el 30 de noviembre de 2026. Los datos de 2026 son parciales.
+Compilado el 30 de noviembre de 2026. Los datos de 2026 son parciales. Los valores sin verificar están marcados como tales en la columna `fuente` de `datos.csv`.
 
 ## Asignación de años a gobiernos
 
@@ -94,6 +94,23 @@ Fuentes: IARAF (financiero 2000–2014), Ministerio de Economía y Chequeado (de
 - ago-2019: "reperfilamiento" de deuda en pesos, considerado default selectivo.
 - may-2020: default y reestructuración (ago-sep 2020).
 - 2022 y 2025: nuevos acuerdos con el FMI.
+
+
+## Series agregadas (dic-2026)
+
+En la página, los gráficos se agrupan en bloques. Por defecto se muestran: balanza fiscal, deuda (¿se pagaba?), inflación, poder de compra del salario, PBI por persona, desempleo, pobreza e indigencia, y homicidios. El resto se activa desde el panel "Gráficos".
+
+- **PBI por persona (`pbi_por_persona`, `pbi_crecimiento`):** crecimiento real del PBI menos crecimiento de la población, encadenado. 2023–2025 de INDEC; 2000–2022 vía FMI; 2026 es proyección del FMI. En la página se rebasa al primer año del período elegido.
+- **Desempleo (`desempleo`):** INDEC, EPH. 2000–2002 corresponde a la onda de octubre (EPH puntual) y desde 2003 al 4º trimestre (EPH continua): hay corte de serie. En 2002–2003 los beneficiarios del plan Jefes de Hogar cuentan como ocupados. Varios años sin verificar (ver la columna fuente).
+- **Homicidios (`homicidios`):** víctimas de homicidio doloso cada 100.000 habitantes, SNIC. Es un registro administrativo y existe para todo el período (salvo 2001 en esta compilación). Reemplaza como indicador principal a la encuesta de victimización, que tiene cortes de serie.
+- **Emisión para financiar al Tesoro (`emision_al_tesoro`):** adelantos transitorios más transferencia de utilidades del BCRA al Tesoro, % del PBI. Fuentes distintas según el año (Cohen/IAE, Ecolatina, BCRA). 2008–2011 es un promedio del período, no un dato por año. Sin dato 2002–2007, 2013 y 2017.
+- **Deuda pública (`deuda_publica`):** deuda bruta de la Administración Central, % del PBI. Muchos años sin verificar en esta compilación. Los saltos de 2002 y 2023 reflejan sobre todo devaluaciones.
+- **Reservas del BCRA (`reservas_bcra`):** reservas brutas al cierre del año. Incluyen swaps, préstamos y encajes; las reservas netas son mucho menores.
+- **Riesgo país (`riesgo_pais`):** EMBI de JP Morgan, cierre anual.
+- **Brecha cambiaria (`brecha_cambiaria`):** promedio anual del blue sobre el oficial. Usar promedios esconde picos dentro de cada año.
+- **Tamaño del Estado (`gasto_publico_consolidado`, `presion_tributaria`):** solo años con dato publicado. El gasto es consolidado (Nación + provincias + municipios) y la presión tributaria es la recaudación de los tres niveles (IARAF). 2020–2024 de presión tributaria figura "en torno al 29%".
+- **Informalidad (`informalidad_asalariados`):** % de asalariados sin descuento jubilatorio (EPH). Solo años verificados; el gráfico une con líneas grises los años sin dato.
+- **Términos de intercambio (`terminos_de_intercambio`):** precios de exportación sobre precios de importación (INDEC, 2004=100). Se eligió en lugar del precio de la soja porque incluye todo lo que exporta Argentina (granos, petróleo, minería), así que sigue siendo relevante si cambia la canasta exportadora.
 
 ## Datos tomados de memoria (a verificar)
 

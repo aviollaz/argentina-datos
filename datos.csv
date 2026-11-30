@@ -338,3 +338,289 @@ estado_deuda,2023,al día,categoría,"Cronología: defaults dic-2001, jul-2014, 
 estado_deuda,2024,al día,categoría,"Cronología: defaults dic-2001, jul-2014, ago-2019, may-2020"
 estado_deuda,2025,al día,categoría,"Cronología: defaults dic-2001, jul-2014, ago-2019, may-2020"
 estado_deuda,2026,al día,categoría,"Cronología: defaults dic-2001, jul-2014, ago-2019, may-2020"
+pbi_por_persona,2000,98.1,"índice, 1999=100","Cálculo propio: crecimiento del PBI real (INDEC; 2000–02 FMI vía worldometers; 2026 proyección FMI +2,1%) menos crecimiento poblacional (FMI vía worldometers)"
+pbi_por_persona,2001,92.7,"índice, 1999=100","Cálculo propio: crecimiento del PBI real (INDEC; 2000–02 FMI vía worldometers; 2026 proyección FMI +2,1%) menos crecimiento poblacional (FMI vía worldometers)"
+pbi_por_persona,2002,81.8,"índice, 1999=100","Cálculo propio: crecimiento del PBI real (INDEC; 2000–02 FMI vía worldometers; 2026 proyección FMI +2,1%) menos crecimiento poblacional (FMI vía worldometers)"
+pbi_por_persona,2003,88.0,"índice, 1999=100","Cálculo propio: crecimiento del PBI real (INDEC; 2000–02 FMI vía worldometers; 2026 proyección FMI +2,1%) menos crecimiento poblacional (FMI vía worldometers)"
+pbi_por_persona,2004,95.0,"índice, 1999=100","Cálculo propio: crecimiento del PBI real (INDEC; 2000–02 FMI vía worldometers; 2026 proyección FMI +2,1%) menos crecimiento poblacional (FMI vía worldometers)"
+pbi_por_persona,2005,102.4,"índice, 1999=100","Cálculo propio: crecimiento del PBI real (INDEC; 2000–02 FMI vía worldometers; 2026 proyección FMI +2,1%) menos crecimiento poblacional (FMI vía worldometers)"
+pbi_por_persona,2006,109.4,"índice, 1999=100","Cálculo propio: crecimiento del PBI real (INDEC; 2000–02 FMI vía worldometers; 2026 proyección FMI +2,1%) menos crecimiento poblacional (FMI vía worldometers)"
+pbi_por_persona,2007,118.1,"índice, 1999=100","Cálculo propio: crecimiento del PBI real (INDEC; 2000–02 FMI vía worldometers; 2026 proyección FMI +2,1%) menos crecimiento poblacional (FMI vía worldometers)"
+pbi_por_persona,2008,121.7,"índice, 1999=100","Cálculo propio: crecimiento del PBI real (INDEC; 2000–02 FMI vía worldometers; 2026 proyección FMI +2,1%) menos crecimiento poblacional (FMI vía worldometers)"
+pbi_por_persona,2009,113.3,"índice, 1999=100","Cálculo propio: crecimiento del PBI real (INDEC; 2000–02 FMI vía worldometers; 2026 proyección FMI +2,1%) menos crecimiento poblacional (FMI vía worldometers)"
+pbi_por_persona,2010,123.5,"índice, 1999=100","Cálculo propio: crecimiento del PBI real (INDEC; 2000–02 FMI vía worldometers; 2026 proyección FMI +2,1%) menos crecimiento poblacional (FMI vía worldometers)"
+pbi_por_persona,2011,129.5,"índice, 1999=100","Cálculo propio: crecimiento del PBI real (INDEC; 2000–02 FMI vía worldometers; 2026 proyección FMI +2,1%) menos crecimiento poblacional (FMI vía worldometers)"
+pbi_por_persona,2012,126.9,"índice, 1999=100","Cálculo propio: crecimiento del PBI real (INDEC; 2000–02 FMI vía worldometers; 2026 proyección FMI +2,1%) menos crecimiento poblacional (FMI vía worldometers)"
+pbi_por_persona,2013,128.6,"índice, 1999=100","Cálculo propio: crecimiento del PBI real (INDEC; 2000–02 FMI vía worldometers; 2026 proyección FMI +2,1%) menos crecimiento poblacional (FMI vía worldometers)"
+pbi_por_persona,2014,124.1,"índice, 1999=100","Cálculo propio: crecimiento del PBI real (INDEC; 2000–02 FMI vía worldometers; 2026 proyección FMI +2,1%) menos crecimiento poblacional (FMI vía worldometers)"
+pbi_por_persona,2015,126.2,"índice, 1999=100","Cálculo propio: crecimiento del PBI real (INDEC; 2000–02 FMI vía worldometers; 2026 proyección FMI +2,1%) menos crecimiento poblacional (FMI vía worldometers)"
+pbi_por_persona,2016,122.3,"índice, 1999=100","Cálculo propio: crecimiento del PBI real (INDEC; 2000–02 FMI vía worldometers; 2026 proyección FMI +2,1%) menos crecimiento poblacional (FMI vía worldometers)"
+pbi_por_persona,2017,124.6,"índice, 1999=100","Cálculo propio: crecimiento del PBI real (INDEC; 2000–02 FMI vía worldometers; 2026 proyección FMI +2,1%) menos crecimiento poblacional (FMI vía worldometers)"
+pbi_por_persona,2018,120.4,"índice, 1999=100","Cálculo propio: crecimiento del PBI real (INDEC; 2000–02 FMI vía worldometers; 2026 proyección FMI +2,1%) menos crecimiento poblacional (FMI vía worldometers)"
+pbi_por_persona,2019,117.2,"índice, 1999=100","Cálculo propio: crecimiento del PBI real (INDEC; 2000–02 FMI vía worldometers; 2026 proyección FMI +2,1%) menos crecimiento poblacional (FMI vía worldometers)"
+pbi_por_persona,2020,105.0,"índice, 1999=100","Cálculo propio: crecimiento del PBI real (INDEC; 2000–02 FMI vía worldometers; 2026 proyección FMI +2,1%) menos crecimiento poblacional (FMI vía worldometers)"
+pbi_por_persona,2021,115.7,"índice, 1999=100","Cálculo propio: crecimiento del PBI real (INDEC; 2000–02 FMI vía worldometers; 2026 proyección FMI +2,1%) menos crecimiento poblacional (FMI vía worldometers)"
+pbi_por_persona,2022,122.3,"índice, 1999=100","Cálculo propio: crecimiento del PBI real (INDEC; 2000–02 FMI vía worldometers; 2026 proyección FMI +2,1%) menos crecimiento poblacional (FMI vía worldometers)"
+pbi_por_persona,2023,120.0,"índice, 1999=100","Cálculo propio: crecimiento del PBI real (INDEC; 2000–02 FMI vía worldometers; 2026 proyección FMI +2,1%) menos crecimiento poblacional (FMI vía worldometers)"
+pbi_por_persona,2024,118.1,"índice, 1999=100","Cálculo propio: crecimiento del PBI real (INDEC; 2000–02 FMI vía worldometers; 2026 proyección FMI +2,1%) menos crecimiento poblacional (FMI vía worldometers)"
+pbi_por_persona,2025,122.8,"índice, 1999=100","Cálculo propio: crecimiento del PBI real (INDEC; 2000–02 FMI vía worldometers; 2026 proyección FMI +2,1%) menos crecimiento poblacional (FMI vía worldometers)"
+pbi_por_persona,2026,125.0,"índice, 1999=100","Cálculo propio: crecimiento del PBI real (INDEC; 2000–02 FMI vía worldometers; 2026 proyección FMI +2,1%) menos crecimiento poblacional (FMI vía worldometers)"
+pbi_crecimiento,2000,-0.8,% anual,FMI / INDEC (worldometers.info)
+pbi_crecimiento,2001,-4.4,% anual,FMI / INDEC (worldometers.info)
+pbi_crecimiento,2002,-10.9,% anual,FMI / INDEC (worldometers.info)
+pbi_crecimiento,2003,8.8,% anual,FMI / INDEC (worldometers.info)
+pbi_crecimiento,2004,9.0,% anual,FMI / INDEC (worldometers.info)
+pbi_crecimiento,2005,8.9,% anual,FMI / INDEC (worldometers.info)
+pbi_crecimiento,2006,8.0,% anual,FMI / INDEC (worldometers.info)
+pbi_crecimiento,2007,9.0,% anual,FMI / INDEC (worldometers.info)
+pbi_crecimiento,2008,4.1,% anual,FMI / INDEC (worldometers.info)
+pbi_crecimiento,2009,-5.9,% anual,FMI / INDEC (worldometers.info)
+pbi_crecimiento,2010,10.1,% anual,FMI / INDEC (worldometers.info)
+pbi_crecimiento,2011,6.0,% anual,FMI / INDEC (worldometers.info)
+pbi_crecimiento,2012,-1.0,% anual,FMI / INDEC (worldometers.info)
+pbi_crecimiento,2013,2.4,% anual,FMI / INDEC (worldometers.info)
+pbi_crecimiento,2014,-2.5,% anual,FMI / INDEC (worldometers.info)
+pbi_crecimiento,2015,2.7,% anual,FMI / INDEC (worldometers.info)
+pbi_crecimiento,2016,-2.1,% anual,FMI / INDEC (worldometers.info)
+pbi_crecimiento,2017,2.8,% anual,FMI / INDEC (worldometers.info)
+pbi_crecimiento,2018,-2.6,% anual,FMI / INDEC (worldometers.info)
+pbi_crecimiento,2019,-2.0,% anual,FMI / INDEC (worldometers.info)
+pbi_crecimiento,2020,-9.9,% anual,FMI / INDEC (worldometers.info)
+pbi_crecimiento,2021,10.4,% anual,FMI / INDEC (worldometers.info)
+pbi_crecimiento,2022,6.0,% anual,FMI / INDEC (worldometers.info)
+pbi_crecimiento,2023,-1.6,% anual,"INDEC, Informe de avance del nivel de actividad"
+pbi_crecimiento,2024,-1.3,% anual,"INDEC, Informe de avance del nivel de actividad"
+pbi_crecimiento,2025,4.4,% anual,"INDEC, Informe de avance del nivel de actividad"
+pbi_crecimiento,2026,2.1,% anual,Proyección FMI
+desempleo,2000,14.7,% de la PEA,"INDEC, EPH puntual onda octubre"
+desempleo,2001,18.3,% de la PEA,"INDEC, EPH puntual onda octubre"
+desempleo,2002,17.8,% de la PEA,"INDEC, EPH puntual onda octubre"
+desempleo,2003,14.5,% de la PEA,"INDEC, EPH 4º trim."
+desempleo,2004,12.1,% de la PEA,"INDEC, EPH 4º trim."
+desempleo,2005,10.1,% de la PEA,"INDEC, EPH 4º trim."
+desempleo,2006,8.7,% de la PEA,"INDEC, EPH 4º trim. (sin verificar)"
+desempleo,2007,7.5,% de la PEA,"INDEC, EPH 4º trim. (sin verificar)"
+desempleo,2008,7.3,% de la PEA,"INDEC, EPH 4º trim. (sin verificar)"
+desempleo,2009,8.4,% de la PEA,"INDEC, EPH 4º trim."
+desempleo,2010,7.3,% de la PEA,"INDEC, EPH 4º trim."
+desempleo,2011,6.7,% de la PEA,"INDEC, EPH 4º trim. (sin verificar)"
+desempleo,2012,6.9,% de la PEA,"INDEC, EPH 4º trim. (sin verificar)"
+desempleo,2013,6.4,% de la PEA,"INDEC, EPH 4º trim. (sin verificar)"
+desempleo,2014,6.9,% de la PEA,"INDEC, EPH 4º trim. (sin verificar)"
+desempleo,2015,5.9,% de la PEA,"INDEC, EPH 3º trim. (no se publicó el 4º)"
+desempleo,2016,7.6,% de la PEA,"INDEC, EPH 4º trim. (sin verificar)"
+desempleo,2017,7.2,% de la PEA,"INDEC, EPH 4º trim. (sin verificar)"
+desempleo,2018,9.1,% de la PEA,"INDEC, EPH 4º trim. (sin verificar)"
+desempleo,2019,8.9,% de la PEA,"INDEC, EPH 4º trim."
+desempleo,2020,11.0,% de la PEA,"INDEC, EPH 4º trim."
+desempleo,2021,7.0,% de la PEA,"INDEC, EPH 4º trim. (sin verificar)"
+desempleo,2022,6.3,% de la PEA,"INDEC, EPH 4º trim."
+desempleo,2023,5.7,% de la PEA,"INDEC, EPH 4º trim."
+desempleo,2024,6.4,% de la PEA,"INDEC, EPH 4º trim."
+desempleo,2025,7.5,% de la PEA,"INDEC, EPH 4º trim."
+desempleo,2026,7.9,% de la PEA,"INDEC, EPH 2º trim. 2026"
+homicidios,2000,7.6,cada 100.000 hab.,"SNIC – Ministerio de Seguridad (tabla en Oyhandy y Cabral, UNLP 2025; 2000 y 2002 vía Observatorio de Seguridad Ciudadana)"
+homicidios,2002,9.5,cada 100.000 hab.,"SNIC – Ministerio de Seguridad (tabla en Oyhandy y Cabral, UNLP 2025; 2000 y 2002 vía Observatorio de Seguridad Ciudadana)"
+homicidios,2003,7.8,cada 100.000 hab.,"SNIC – Ministerio de Seguridad (tabla en Oyhandy y Cabral, UNLP 2025; 2000 y 2002 vía Observatorio de Seguridad Ciudadana)"
+homicidios,2004,6.1,cada 100.000 hab.,"SNIC – Ministerio de Seguridad (tabla en Oyhandy y Cabral, UNLP 2025; 2000 y 2002 vía Observatorio de Seguridad Ciudadana)"
+homicidios,2005,5.7,cada 100.000 hab.,"SNIC – Ministerio de Seguridad (tabla en Oyhandy y Cabral, UNLP 2025; 2000 y 2002 vía Observatorio de Seguridad Ciudadana)"
+homicidios,2006,5.4,cada 100.000 hab.,"SNIC – Ministerio de Seguridad (tabla en Oyhandy y Cabral, UNLP 2025; 2000 y 2002 vía Observatorio de Seguridad Ciudadana)"
+homicidios,2007,5.4,cada 100.000 hab.,"SNIC – Ministerio de Seguridad (tabla en Oyhandy y Cabral, UNLP 2025; 2000 y 2002 vía Observatorio de Seguridad Ciudadana)"
+homicidios,2008,5.9,cada 100.000 hab.,"SNIC – Ministerio de Seguridad (tabla en Oyhandy y Cabral, UNLP 2025; 2000 y 2002 vía Observatorio de Seguridad Ciudadana)"
+homicidios,2009,6.5,cada 100.000 hab.,"SNIC – Ministerio de Seguridad (tabla en Oyhandy y Cabral, UNLP 2025; 2000 y 2002 vía Observatorio de Seguridad Ciudadana)"
+homicidios,2010,5.9,cada 100.000 hab.,"SNIC – Ministerio de Seguridad (tabla en Oyhandy y Cabral, UNLP 2025; 2000 y 2002 vía Observatorio de Seguridad Ciudadana)"
+homicidios,2011,6.1,cada 100.000 hab.,"SNIC – Ministerio de Seguridad (tabla en Oyhandy y Cabral, UNLP 2025; 2000 y 2002 vía Observatorio de Seguridad Ciudadana)"
+homicidios,2012,6.4,cada 100.000 hab.,"SNIC – Ministerio de Seguridad (tabla en Oyhandy y Cabral, UNLP 2025; 2000 y 2002 vía Observatorio de Seguridad Ciudadana)"
+homicidios,2013,7.5,cada 100.000 hab.,"SNIC – Ministerio de Seguridad (tabla en Oyhandy y Cabral, UNLP 2025; 2000 y 2002 vía Observatorio de Seguridad Ciudadana)"
+homicidios,2014,7.6,cada 100.000 hab.,"SNIC – Ministerio de Seguridad (tabla en Oyhandy y Cabral, UNLP 2025; 2000 y 2002 vía Observatorio de Seguridad Ciudadana)"
+homicidios,2015,6.6,cada 100.000 hab.,"SNIC – Ministerio de Seguridad (tabla en Oyhandy y Cabral, UNLP 2025; 2000 y 2002 vía Observatorio de Seguridad Ciudadana)"
+homicidios,2016,6.0,cada 100.000 hab.,"SNIC – Ministerio de Seguridad (tabla en Oyhandy y Cabral, UNLP 2025; 2000 y 2002 vía Observatorio de Seguridad Ciudadana)"
+homicidios,2017,5.3,cada 100.000 hab.,"SNIC – Ministerio de Seguridad (tabla en Oyhandy y Cabral, UNLP 2025; 2000 y 2002 vía Observatorio de Seguridad Ciudadana)"
+homicidios,2018,5.4,cada 100.000 hab.,"SNIC – Ministerio de Seguridad (tabla en Oyhandy y Cabral, UNLP 2025; 2000 y 2002 vía Observatorio de Seguridad Ciudadana)"
+homicidios,2019,5.1,cada 100.000 hab.,"SNIC – Ministerio de Seguridad (tabla en Oyhandy y Cabral, UNLP 2025; 2000 y 2002 vía Observatorio de Seguridad Ciudadana)"
+homicidios,2020,5.3,cada 100.000 hab.,"SNIC – Ministerio de Seguridad (tabla en Oyhandy y Cabral, UNLP 2025; 2000 y 2002 vía Observatorio de Seguridad Ciudadana)"
+homicidios,2021,4.6,cada 100.000 hab.,"SNIC – Ministerio de Seguridad (tabla en Oyhandy y Cabral, UNLP 2025; 2000 y 2002 vía Observatorio de Seguridad Ciudadana)"
+homicidios,2022,4.2,cada 100.000 hab.,"SNIC – Ministerio de Seguridad (tabla en Oyhandy y Cabral, UNLP 2025; 2000 y 2002 vía Observatorio de Seguridad Ciudadana)"
+homicidios,2023,4.4,cada 100.000 hab.,"SNIC – Ministerio de Seguridad (tabla en Oyhandy y Cabral, UNLP 2025; 2000 y 2002 vía Observatorio de Seguridad Ciudadana)"
+homicidios,2024,3.8,cada 100.000 hab.,"SNIC, informes anuales 2024 y 2025"
+homicidios,2025,3.6,cada 100.000 hab.,"SNIC, informes anuales 2024 y 2025"
+emision_al_tesoro,2000,0,% del PBI,Prohibido por la Ley de Convertibilidad
+emision_al_tesoro,2001,0,% del PBI,Prohibido por la Ley de Convertibilidad
+emision_al_tesoro,2008,1.2,% del PBI,Cohen/IAE: promedio anual 2008–2011 (no hay dato por año)
+emision_al_tesoro,2009,1.2,% del PBI,Cohen/IAE: promedio anual 2008–2011 (no hay dato por año)
+emision_al_tesoro,2010,1.2,% del PBI,Cohen/IAE: promedio anual 2008–2011 (no hay dato por año)
+emision_al_tesoro,2011,1.2,% del PBI,Cohen/IAE: promedio anual 2008–2011 (no hay dato por año)
+emision_al_tesoro,2012,2.3,% del PBI,Cohen/IAE
+emision_al_tesoro,2014,3.2,% del PBI,Ecolatina
+emision_al_tesoro,2015,3.0,% del PBI,Cohen/IAE
+emision_al_tesoro,2016,1.8,% del PBI,Cohen/IAE
+emision_al_tesoro,2018,0.1,% del PBI,Cohen/IAE
+emision_al_tesoro,2019,2.4,% del PBI,Cohen/IAE
+emision_al_tesoro,2020,7.4,% del PBI,Ecolatina (sin uso de DEG)
+emision_al_tesoro,2021,4.6,% del PBI,Ecolatina (sin uso de DEG)
+emision_al_tesoro,2022,1.1,% del PBI,Ecolatina (sin uso de DEG)
+emision_al_tesoro,2023,0.9,% del PBI,"BCRA, Informe al Congreso 2023"
+emision_al_tesoro,2024,0,% del PBI,Sin adelantos ni utilidades al Tesoro
+emision_al_tesoro,2025,0,% del PBI,Sin adelantos ni utilidades al Tesoro
+emision_al_tesoro,2026,0,% del PBI,Sin adelantos ni utilidades al Tesoro
+deuda_publica,2000,45.0,% del PBI,Secretaría de Finanzas (sin verificar)
+deuda_publica,2001,53.7,% del PBI,Secretaría de Finanzas vía Rodríguez (BCSF)
+deuda_publica,2002,166.4,% del PBI,Secretaría de Finanzas (sin verificar)
+deuda_publica,2003,138.2,% del PBI,Secretaría de Finanzas (sin verificar)
+deuda_publica,2004,118.1,% del PBI,Secretaría de Finanzas (sin verificar)
+deuda_publica,2005,80.5,% del PBI,Secretaría de Finanzas (sin verificar)
+deuda_publica,2006,70.0,% del PBI,Secretaría de Finanzas (sin verificar)
+deuda_publica,2007,62.0,% del PBI,Secretaría de Finanzas (sin verificar)
+deuda_publica,2008,53.8,% del PBI,Secretaría de Finanzas (sin verificar)
+deuda_publica,2009,55.4,% del PBI,Secretaría de Finanzas (sin verificar)
+deuda_publica,2010,43.5,% del PBI,Secretaría de Finanzas (sin verificar)
+deuda_publica,2011,38.9,% del PBI,Secretaría de Finanzas (sin verificar)
+deuda_publica,2012,40.4,% del PBI,Secretaría de Finanzas (sin verificar)
+deuda_publica,2013,43.5,% del PBI,Secretaría de Finanzas (sin verificar)
+deuda_publica,2014,44.7,% del PBI,Secretaría de Finanzas (sin verificar)
+deuda_publica,2015,52.6,% del PBI,Secretaría de Finanzas (sin verificar)
+deuda_publica,2016,53.1,% del PBI,Secretaría de Finanzas (sin verificar)
+deuda_publica,2017,57.0,% del PBI,Secretaría de Finanzas (sin verificar)
+deuda_publica,2018,85.2,% del PBI,Secretaría de Finanzas (sin verificar)
+deuda_publica,2019,88.8,% del PBI,Secretaría de Finanzas vía Rodríguez (BCSF)
+deuda_publica,2020,102.8,% del PBI,Secretaría de Finanzas (sin verificar)
+deuda_publica,2021,80.6,% del PBI,Secretaría de Finanzas (sin verificar)
+deuda_publica,2022,84.5,% del PBI,Secretaría de Finanzas (sin verificar)
+deuda_publica,2023,155.0,% del PBI,"FMI WEO (máximo de la serie, vía datopuro.com.ar)"
+deuda_publica,2024,83.2,% del PBI,Secretaría de Finanzas (sin verificar)
+deuda_publica,2025,80.1,% del PBI,FMI WEO vía datopuro.com.ar
+deuda_publica,2026,73.4,% del PBI,"Administración Central, ago-2026 (servidos.ar)"
+reservas_bcra,2000,34.2,miles de millones de US$,BCRA vía Wikipedia (tabla de reservas al cierre del año)
+reservas_bcra,2001,15.2,miles de millones de US$,BCRA vía Wikipedia (tabla de reservas al cierre del año)
+reservas_bcra,2002,10.5,miles de millones de US$,BCRA vía Wikipedia (tabla de reservas al cierre del año)
+reservas_bcra,2003,14.1,miles de millones de US$,BCRA vía Wikipedia (tabla de reservas al cierre del año)
+reservas_bcra,2004,19.6,miles de millones de US$,BCRA vía Wikipedia (tabla de reservas al cierre del año)
+reservas_bcra,2005,28.1,miles de millones de US$,BCRA vía Wikipedia (tabla de reservas al cierre del año)
+reservas_bcra,2006,32.0,miles de millones de US$,BCRA vía Wikipedia (tabla de reservas al cierre del año)
+reservas_bcra,2007,46.2,miles de millones de US$,BCRA vía Wikipedia (tabla de reservas al cierre del año)
+reservas_bcra,2008,46.4,miles de millones de US$,BCRA vía Wikipedia (tabla de reservas al cierre del año)
+reservas_bcra,2009,48.0,miles de millones de US$,BCRA vía Wikipedia (tabla de reservas al cierre del año)
+reservas_bcra,2010,52.1,miles de millones de US$,BCRA vía Wikipedia (tabla de reservas al cierre del año)
+reservas_bcra,2011,46.4,miles de millones de US$,BCRA vía Wikipedia (tabla de reservas al cierre del año)
+reservas_bcra,2012,43.3,miles de millones de US$,BCRA vía Wikipedia (tabla de reservas al cierre del año)
+reservas_bcra,2013,30.6,miles de millones de US$,BCRA vía Wikipedia (tabla de reservas al cierre del año)
+reservas_bcra,2014,31.4,miles de millones de US$,BCRA vía Wikipedia (tabla de reservas al cierre del año)
+reservas_bcra,2015,25.6,miles de millones de US$,BCRA vía Wikipedia (tabla de reservas al cierre del año)
+reservas_bcra,2016,39.3,miles de millones de US$,BCRA vía Wikipedia (tabla de reservas al cierre del año)
+reservas_bcra,2017,55.1,miles de millones de US$,BCRA vía Wikipedia (tabla de reservas al cierre del año)
+reservas_bcra,2018,65.8,miles de millones de US$,BCRA vía Wikipedia (tabla de reservas al cierre del año)
+reservas_bcra,2019,44.8,miles de millones de US$,BCRA vía Wikipedia (tabla de reservas al cierre del año)
+reservas_bcra,2020,39.4,miles de millones de US$,BCRA (sin verificar)
+reservas_bcra,2021,39.7,miles de millones de US$,BCRA (sin verificar)
+reservas_bcra,2022,44.6,miles de millones de US$,BCRA vía urgente24
+reservas_bcra,2023,23.1,miles de millones de US$,BCRA vía urgente24
+reservas_bcra,2024,29.6,miles de millones de US$,BCRA (sin verificar)
+reservas_bcra,2025,41.2,miles de millones de US$,"BCRA, Informe Monetario Mensual (vía Criteria)"
+reservas_bcra,2026,48.8,miles de millones de US$,BCRA al 24-nov-2026 (dolarito.ar)
+riesgo_pais,2000,766,"puntos básicos, cierre","EMBI de JP Morgan, cierre anual (tasometro.com.ar). 2026: último dato disponible"
+riesgo_pais,2001,4404,"puntos básicos, cierre","EMBI de JP Morgan, cierre anual (tasometro.com.ar). 2026: último dato disponible"
+riesgo_pais,2002,6303,"puntos básicos, cierre","EMBI de JP Morgan, cierre anual (tasometro.com.ar). 2026: último dato disponible"
+riesgo_pais,2003,5631,"puntos básicos, cierre","EMBI de JP Morgan, cierre anual (tasometro.com.ar). 2026: último dato disponible"
+riesgo_pais,2004,4702,"puntos básicos, cierre","EMBI de JP Morgan, cierre anual (tasometro.com.ar). 2026: último dato disponible"
+riesgo_pais,2005,503,"puntos básicos, cierre","EMBI de JP Morgan, cierre anual (tasometro.com.ar). 2026: último dato disponible"
+riesgo_pais,2006,215,"puntos básicos, cierre","EMBI de JP Morgan, cierre anual (tasometro.com.ar). 2026: último dato disponible"
+riesgo_pais,2007,410,"puntos básicos, cierre","EMBI de JP Morgan, cierre anual (tasometro.com.ar). 2026: último dato disponible"
+riesgo_pais,2008,1704,"puntos básicos, cierre","EMBI de JP Morgan, cierre anual (tasometro.com.ar). 2026: último dato disponible"
+riesgo_pais,2009,660,"puntos básicos, cierre","EMBI de JP Morgan, cierre anual (tasometro.com.ar). 2026: último dato disponible"
+riesgo_pais,2010,496,"puntos básicos, cierre","EMBI de JP Morgan, cierre anual (tasometro.com.ar). 2026: último dato disponible"
+riesgo_pais,2011,925,"puntos básicos, cierre","EMBI de JP Morgan, cierre anual (tasometro.com.ar). 2026: último dato disponible"
+riesgo_pais,2012,991,"puntos básicos, cierre","EMBI de JP Morgan, cierre anual (tasometro.com.ar). 2026: último dato disponible"
+riesgo_pais,2013,808,"puntos básicos, cierre","EMBI de JP Morgan, cierre anual (tasometro.com.ar). 2026: último dato disponible"
+riesgo_pais,2014,719,"puntos básicos, cierre","EMBI de JP Morgan, cierre anual (tasometro.com.ar). 2026: último dato disponible"
+riesgo_pais,2015,438,"puntos básicos, cierre","EMBI de JP Morgan, cierre anual (tasometro.com.ar). 2026: último dato disponible"
+riesgo_pais,2016,455,"puntos básicos, cierre","EMBI de JP Morgan, cierre anual (tasometro.com.ar). 2026: último dato disponible"
+riesgo_pais,2017,351,"puntos básicos, cierre","EMBI de JP Morgan, cierre anual (tasometro.com.ar). 2026: último dato disponible"
+riesgo_pais,2018,817,"puntos básicos, cierre","EMBI de JP Morgan, cierre anual (tasometro.com.ar). 2026: último dato disponible"
+riesgo_pais,2019,1744,"puntos básicos, cierre","EMBI de JP Morgan, cierre anual (tasometro.com.ar). 2026: último dato disponible"
+riesgo_pais,2020,1368,"puntos básicos, cierre","EMBI de JP Morgan, cierre anual (tasometro.com.ar). 2026: último dato disponible"
+riesgo_pais,2021,1688,"puntos básicos, cierre","EMBI de JP Morgan, cierre anual (tasometro.com.ar). 2026: último dato disponible"
+riesgo_pais,2022,2213,"puntos básicos, cierre","EMBI de JP Morgan, cierre anual (tasometro.com.ar). 2026: último dato disponible"
+riesgo_pais,2023,1906,"puntos básicos, cierre","EMBI de JP Morgan, cierre anual (tasometro.com.ar). 2026: último dato disponible"
+riesgo_pais,2024,635,"puntos básicos, cierre","EMBI de JP Morgan, cierre anual (tasometro.com.ar). 2026: último dato disponible"
+riesgo_pais,2025,571,"puntos básicos, cierre","EMBI de JP Morgan, cierre anual (tasometro.com.ar). 2026: último dato disponible"
+riesgo_pais,2026,960,"puntos básicos, cierre","EMBI de JP Morgan, cierre anual (tasometro.com.ar). 2026: último dato disponible"
+brecha_cambiaria,2000,0,% promedio anual,Sin cepo: brecha despreciable
+brecha_cambiaria,2001,0,% promedio anual,Sin cepo: brecha despreciable
+brecha_cambiaria,2002,0,% promedio anual,Sin cepo: brecha despreciable
+brecha_cambiaria,2003,0,% promedio anual,Sin cepo: brecha despreciable
+brecha_cambiaria,2004,0,% promedio anual,Sin cepo: brecha despreciable
+brecha_cambiaria,2005,0,% promedio anual,Sin cepo: brecha despreciable
+brecha_cambiaria,2006,0,% promedio anual,Sin cepo: brecha despreciable
+brecha_cambiaria,2007,0,% promedio anual,Sin cepo: brecha despreciable
+brecha_cambiaria,2008,0,% promedio anual,Sin cepo: brecha despreciable
+brecha_cambiaria,2009,0,% promedio anual,Sin cepo: brecha despreciable
+brecha_cambiaria,2010,0,% promedio anual,Sin cepo: brecha despreciable
+brecha_cambiaria,2011,4.2,% promedio anual,Cálculo propio: promedio anual blue ÷ promedio anual oficial − 1 (valordolarblue.ar / ArgentinaDatos)
+brecha_cambiaria,2012,28.1,% promedio anual,Cálculo propio: promedio anual blue ÷ promedio anual oficial − 1 (valordolarblue.ar / ArgentinaDatos)
+brecha_cambiaria,2013,62.9,% promedio anual,Cálculo propio: promedio anual blue ÷ promedio anual oficial − 1 (valordolarblue.ar / ArgentinaDatos)
+brecha_cambiaria,2014,54.1,% promedio anual,Cálculo propio: promedio anual blue ÷ promedio anual oficial − 1 (valordolarblue.ar / ArgentinaDatos)
+brecha_cambiaria,2015,51.6,% promedio anual,Cálculo propio: promedio anual blue ÷ promedio anual oficial − 1 (valordolarblue.ar / ArgentinaDatos)
+brecha_cambiaria,2016,1.7,% promedio anual,Cálculo propio: promedio anual blue ÷ promedio anual oficial − 1 (valordolarblue.ar / ArgentinaDatos)
+brecha_cambiaria,2017,1.1,% promedio anual,Cálculo propio: promedio anual blue ÷ promedio anual oficial − 1 (valordolarblue.ar / ArgentinaDatos)
+brecha_cambiaria,2018,0,% promedio anual,Cálculo propio: promedio anual blue ÷ promedio anual oficial − 1 (valordolarblue.ar / ArgentinaDatos)
+brecha_cambiaria,2019,3.3,% promedio anual,Cálculo propio: promedio anual blue ÷ promedio anual oficial − 1 (valordolarblue.ar / ArgentinaDatos)
+brecha_cambiaria,2020,65.8,% promedio anual,Cálculo propio: promedio anual blue ÷ promedio anual oficial − 1 (valordolarblue.ar / ArgentinaDatos)
+brecha_cambiaria,2021,69.5,% promedio anual,Cálculo propio: promedio anual blue ÷ promedio anual oficial − 1 (valordolarblue.ar / ArgentinaDatos)
+brecha_cambiaria,2022,84.5,% promedio anual,Cálculo propio: promedio anual blue ÷ promedio anual oficial − 1 (valordolarblue.ar / ArgentinaDatos)
+brecha_cambiaria,2023,99.0,% promedio anual,Cálculo propio: promedio anual blue ÷ promedio anual oficial − 1 (valordolarblue.ar / ArgentinaDatos)
+brecha_cambiaria,2024,27.1,% promedio anual,Cálculo propio: promedio anual blue ÷ promedio anual oficial − 1 (valordolarblue.ar / ArgentinaDatos)
+brecha_cambiaria,2025,4.0,% promedio anual,Cálculo propio: promedio anual blue ÷ promedio anual oficial − 1 (valordolarblue.ar / ArgentinaDatos)
+brecha_cambiaria,2026,1.0,% promedio anual,Cálculo propio: promedio anual blue ÷ promedio anual oficial − 1 (valordolarblue.ar / ArgentinaDatos)
+gasto_publico_consolidado,2004,27,% del PBI,Argendata (aprox.)
+gasto_publico_consolidado,2008,34.3,% del PBI,"Ministerio de Economía, Informe GPC 2009–2024"
+gasto_publico_consolidado,2016,47,% del PBI,Argendata (aprox.)
+gasto_publico_consolidado,2019,43.5,% del PBI,"Ministerio de Economía, Informes GPC"
+gasto_publico_consolidado,2020,47.4,% del PBI,"Ministerio de Economía, Informes GPC"
+gasto_publico_consolidado,2022,42.3,% del PBI,"Ministerio de Economía, Informes GPC"
+gasto_publico_consolidado,2023,41.6,% del PBI,"Ministerio de Economía, Informes GPC"
+gasto_publico_consolidado,2024,35.6,% del PBI,"Ministerio de Economía, Informe GPC 2009–2024"
+presion_tributaria,2000,23,% del PBI,"IARAF (""relativamente estable en 23% hasta 2001"")"
+presion_tributaria,2001,23,% del PBI,"IARAF (""relativamente estable en 23% hasta 2001"")"
+presion_tributaria,2002,20.0,% del PBI,IARAF
+presion_tributaria,2006,25.6,% del PBI,IARAF
+presion_tributaria,2015,32.6,% del PBI,IARAF
+presion_tributaria,2019,29.2,% del PBI,IARAF
+presion_tributaria,2020,29,% del PBI,"IARAF (""en torno al 29%"")"
+presion_tributaria,2021,29,% del PBI,"IARAF (""en torno al 29%"")"
+presion_tributaria,2022,29,% del PBI,"IARAF (""en torno al 29%"")"
+presion_tributaria,2023,29,% del PBI,"IARAF (""en torno al 29%"")"
+presion_tributaria,2024,29,% del PBI,"IARAF (""en torno al 29%"")"
+presion_tributaria,2025,27.6,% del PBI,IARAF
+presion_tributaria,2026,26.7,% del PBI,"IARAF, proyección"
+informalidad_asalariados,2004,48.9,% de asalariados,INDEC EPH 4º trim. (vía Dialnet)
+informalidad_asalariados,2008,37.7,% de asalariados,"IIEP-UBA en base a EPH, 4º trim."
+informalidad_asalariados,2015,33.1,% de asalariados,INDEC EPH 2º trim.
+informalidad_asalariados,2019,35.9,% de asalariados,INDEC EPH 4º trim. (sin verificar)
+informalidad_asalariados,2020,32.7,% de asalariados,INDEC EPH 4º trim.
+informalidad_asalariados,2021,33.3,% de asalariados,Cálculo con datos INDEC 4º trim. (vía Chequeado)
+informalidad_asalariados,2022,35.6,% de asalariados,Cálculo con datos INDEC 4º trim. (vía Chequeado)
+informalidad_asalariados,2024,36.1,% de asalariados,INDEC EPH 4º trim.
+informalidad_asalariados,2025,37.7,% de asalariados,INDEC EPH 2º trim.
+informalidad_asalariados,2026,35.7,% de asalariados,INDEC EPH 2º trim.
+terminos_de_intercambio,2004,100,"índice, 2004=100","INDEC, Índices de precios y cantidades del comercio exterior (2021–24 provisorios)"
+terminos_de_intercambio,2005,97.0,"índice, 2004=100","INDEC, Índices de precios y cantidades del comercio exterior (2021–24 provisorios)"
+terminos_de_intercambio,2006,101.3,"índice, 2004=100","INDEC, Índices de precios y cantidades del comercio exterior (2021–24 provisorios)"
+terminos_de_intercambio,2007,107.6,"índice, 2004=100","INDEC, Índices de precios y cantidades del comercio exterior (2021–24 provisorios)"
+terminos_de_intercambio,2008,120.6,"índice, 2004=100","INDEC, Índices de precios y cantidades del comercio exterior (2021–24 provisorios)"
+terminos_de_intercambio,2009,121.6,"índice, 2004=100","INDEC, Índices de precios y cantidades del comercio exterior (2021–24 provisorios)"
+terminos_de_intercambio,2010,125.1,"índice, 2004=100","INDEC, Índices de precios y cantidades del comercio exterior (2021–24 provisorios)"
+terminos_de_intercambio,2011,138.8,"índice, 2004=100","INDEC, Índices de precios y cantidades del comercio exterior (2021–24 provisorios)"
+terminos_de_intercambio,2012,144.7,"índice, 2004=100","INDEC, Índices de precios y cantidades del comercio exterior (2021–24 provisorios)"
+terminos_de_intercambio,2013,135.2,"índice, 2004=100","INDEC, Índices de precios y cantidades del comercio exterior (2021–24 provisorios)"
+terminos_de_intercambio,2014,132.6,"índice, 2004=100","INDEC, Índices de precios y cantidades del comercio exterior (2021–24 provisorios)"
+terminos_de_intercambio,2015,126.3,"índice, 2004=100","INDEC, Índices de precios y cantidades del comercio exterior (2021–24 provisorios)"
+terminos_de_intercambio,2016,134.2,"índice, 2004=100","INDEC, Índices de precios y cantidades del comercio exterior (2021–24 provisorios)"
+terminos_de_intercambio,2017,130.2,"índice, 2004=100","INDEC, Índices de precios y cantidades del comercio exterior (2021–24 provisorios)"
+terminos_de_intercambio,2018,131.4,"índice, 2004=100","INDEC, Índices de precios y cantidades del comercio exterior (2021–24 provisorios)"
+terminos_de_intercambio,2019,130.5,"índice, 2004=100","INDEC, Índices de precios y cantidades del comercio exterior (2021–24 provisorios)"
+terminos_de_intercambio,2020,131.3,"índice, 2004=100","INDEC, Índices de precios y cantidades del comercio exterior (2021–24 provisorios)"
+terminos_de_intercambio,2021,144.0,"índice, 2004=100","INDEC, Índices de precios y cantidades del comercio exterior (2021–24 provisorios)"
+terminos_de_intercambio,2022,143.9,"índice, 2004=100","INDEC, Índices de precios y cantidades del comercio exterior (2021–24 provisorios)"
+terminos_de_intercambio,2023,138.0,"índice, 2004=100","INDEC, Índices de precios y cantidades del comercio exterior (2021–24 provisorios)"
+terminos_de_intercambio,2024,135.4,"índice, 2004=100","INDEC, Índices de precios y cantidades del comercio exterior (2021–24 provisorios)"
+terminos_de_intercambio,2025,140.5,"índice, 2004=100","INDEC, acumulado enero–noviembre 2025"

@@ -16,7 +16,35 @@
 :root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
 *{box-sizing:border-box;min-width:0}
 body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.5 Archivo,system-ui,sans-serif;overflow-x:clip}
-.band{padding:clamp(18px,3vw,40px) max(4vw,14px);max-width:1180px;margin:0 auto}
+.wrap{display:grid;grid-template-columns:220px minmax(0,1fr);gap:0 28px;max-width:1500px;margin:0 auto;padding:0 max(2vw,14px)}
+.band{padding:clamp(18px,3vw,40px) 0;min-width:0}
+.side{position:sticky;top:0;align-self:start;max-height:100vh;overflow:auto;padding:30px 4px 24px 0}
+.side h2{font-size:19px;margin:0 0 2px}
+.side .hint{font-size:13px;color:var(--muted);margin:0 0 14px}
+.grp{margin:0 0 14px}
+.grp h3{font-size:12.5px;color:var(--muted);font-weight:700;margin:0 0 2px;padding-bottom:5px;border-bottom:1px solid var(--grid)}
+.opt{position:relative;display:flex;align-items:center;gap:10px;padding:6px 6px;border-radius:8px;cursor:pointer;font-size:14.5px;min-height:36px;line-height:1.2}
+.opt:hover{background:color-mix(in srgb,var(--grid) 60%,transparent)}
+.opt input{position:absolute;opacity:0;pointer-events:none}
+.opt .box{width:18px;height:18px;border-radius:5px;border:2px solid var(--muted);flex:none;display:grid;place-items:center}
+.opt input:checked+.box{background:var(--navy);border-color:var(--navy)}
+:root[data-theme=dark] .opt input:checked+.box{background:#5b8def;border-color:#5b8def}
+.opt input:checked+.box::after{content:'';width:5px;height:9px;border:solid #fff;border-width:0 2px 2px 0;transform:translate(0,-1px) rotate(45deg)}
+.opt input:focus-visible+.box{outline:2px solid var(--warnb);outline-offset:2px}
+.side .reset{font:600 13px Archivo,sans-serif;background:none;border:0;color:var(--muted);text-decoration:underline;cursor:pointer;padding:6px}
+.side .close,.sidebtn,.scrim{display:none}
+.sec{font-size:15px;font-weight:800;color:var(--muted);margin:16px 0 -4px;display:flex;align-items:center;gap:12px}
+.sec::after{content:'';flex:1;height:1px;background:var(--grid)}
+.sec[hidden],.card[hidden]{display:none}
+@media(max-width:1000px){
+ .wrap{grid-template-columns:minmax(0,1fr)}
+ .side{position:fixed;left:0;top:0;bottom:0;max-height:none;width:min(300px,86vw);z-index:40;background:var(--card);box-shadow:4px 0 24px #0004;padding:20px 16px;transform:translateX(-105%);transition:transform .2s}
+ .side.open{transform:none}
+ .side .close{display:block;position:absolute;right:10px;top:12px;font:700 22px Archivo,sans-serif;background:none;border:0;color:var(--ink);width:40px;height:40px;cursor:pointer}
+ .scrim.open{display:block;position:fixed;inset:0;background:#0006;z-index:35}
+ .sidebtn{display:flex;align-items:center;gap:8px;position:fixed;left:12px;bottom:14px;z-index:20;font:700 14px Archivo,sans-serif;background:var(--navy);color:#fff;border:0;border-radius:22px;padding:11px 16px;box-shadow:0 2px 10px #0004;cursor:pointer}
+}
+@media(prefers-reduced-motion:reduce){.side{transition:none}}
 h1{font-size:clamp(28px,4.4vw,44px);line-height:1.05;margin:0 0 6px;font-weight:800;text-wrap:balance}
 
 .theme{position:fixed;right:12px;top:12px;z-index:20;width:44px;height:44px;border-radius:50%;border:1px solid var(--grid);background:var(--card);color:var(--ink);box-shadow:0 2px 10px #0003;display:grid;place-items:center;cursor:pointer;padding:0}
@@ -95,6 +123,14 @@ svg text{font-family:Archivo,system-ui,sans-serif}
 </style>
 </head>
 <body>
+<div class="wrap">
+<aside class="side" id="side" aria-label="Elegir gráficos">
+ <button class="close" id="sideclose" aria-label="Cerrar">×</button>
+ <h2>Gráficos</h2>
+ <p class="hint">Elegí qué mostrar.</p>
+ <div id="opts"></div>
+ <button class="reset" id="reset">Volver a los de por defecto</button>
+</aside>
 <main class="band">
 <h1>Argentina en datos</h1>
 <button class="theme" id="theme" aria-label="Cambiar a modo oscuro" title="Modo claro / oscuro">
@@ -131,6 +167,9 @@ svg text{font-family:Archivo,system-ui,sans-serif}
  </ul>
 </section>
 </main>
+</div>
+<div class="scrim" id="scrim"></div>
+<button class="sidebtn" id="sidebtn" aria-controls="side">☰ Gráficos <span id="cnt"></span></button>
 <script>
 {
 const ALL=[];for(let y=2000;y<=2026;y++)ALL.push(y);
@@ -167,37 +206,75 @@ const DLAB={ok:['Al día','OK'],par:['Holdouts sin cobrar','Holdouts'],def:['Def
 const EV=[[2001,'Default'],[2005,'Canje'],[2006,'Paga al FMI'],[2010,'2º canje'],[2014,'Fallo Griesa'],[2016,'Paga a holdouts'],[2018,'Préstamo FMI'],[2019,'Reperfilamiento'],[2020,'Default y canje'],[2022,'Acuerdo FMI'],[2025,'Acuerdo FMI']];
 const N8=Array(8).fill(null);
 
+const N=n=>Array(n).fill(null);
+const BLOCKS=[['estado','Cuentas del Estado'],['precios','Precios y salarios'],['actividad','Actividad y empleo'],['social','Resultados sociales'],['contexto','Contexto externo']];
 const CH=[
-{id:'infl',t:'Inflación',s:'IPC, diciembre a diciembre',type:'line',indec:true,table:true,
+{id:'fis',b:'estado',def:1,t:'Balanza fiscal',s:'Resultado del Sector Público Nacional, % del PBI',type:'bars',why:true,
+ key:'<span><i style="background:var(--ink)"></i>Financiero (con intereses)</span><span>◆ Primario (sin intereses)</span>',
+ yf:v=>v+'%',
+ foot:['<strong>Fuente:</strong> IARAF (financiero 2000–14), Ministerio de Economía / Chequeado (desde 2015). 2026: enero–octubre.','Primario 2000–2003, 2010 y 2013–14: serie oficial de la época, sin verificar.']},
+{id:'emi',b:'estado',t:'Emisión para financiar al Tesoro',s:'Adelantos transitorios + utilidades del BCRA al Tesoro, % del PBI',type:'vbars',
+ series:[{v:[0,0,null,null,null,null,null,null,1.2,1.2,1.2,1.2,2.3,null,3.2,3.0,1.8,null,0.1,2.4,7.4,4.6,1.1,0.9,0,0,0],f:v=>nf(v)}],yf:v=>v+'%',yMin0:true,
+ foot:['<strong>Fuente:</strong> Cohen/IAE (2008–12, 2015–19), Ecolatina (2014, 2020–22), BCRA (2023). 2008–11: promedio anual del período.','2000–01: prohibido por la convertibilidad. Sin dato 2002–07, 2013 y 2017. Desde 2024 el BCRA no financia al Tesoro.']},
+{id:'deu',b:'estado',t:'Deuda pública',s:'Deuda bruta del Estado nacional, % del PBI',type:'line',
+ series:[{v:[45.0,53.7,166.4,138.2,118.1,80.5,70.0,62.0,53.8,55.4,43.5,38.9,40.4,43.5,44.7,52.6,53.1,57.0,85.2,88.8,102.8,80.6,84.5,155.0,83.2,80.1,73.4],f:v=>nf(v,0)+'%'}],yf:v=>v+'%',yMin0:true,
+ foot:['<strong>Fuente:</strong> Secretaría de Finanzas y FMI. Verificados: 2001, 2019, 2023, 2025 y 2026 (agosto); el resto, serie oficial sin verificar.','Los saltos de 2002 y 2023 son en buena parte por devaluación: la deuda en dólares pasa a pesar más frente a un PBI en pesos.']},
+{id:'debt',b:'estado',def:1,t:'Deuda: ¿se pagaba?',s:'Estado de la deuda, año por año',type:'debt',noY:true,
+ key:'<span><i style="background:#2e9e5b"></i>Al día</span><span><i style="background:#e0a030"></i>Reestructurada, pero ~7% de bonistas (holdouts) sin cobrar</span><span><i style="background:#c62828"></i>Default</span>',
+ yf:v=>v,foot:['<strong>Fuente:</strong> cronología de canjes y defaults (detalle en FUENTES.md).']},
+{id:'rp',b:'estado',t:'Riesgo país',s:'Puntos básicos al cierre del año (EMBI)',type:'line',
+ series:[{v:[766,4404,6303,5631,4702,503,215,410,1704,660,496,925,991,808,719,438,455,351,817,1744,1368,1688,2213,1906,635,571,960],f:v=>v.toLocaleString('es-AR')}],yf:v=>v.toLocaleString('es-AR'),yMin0:true,
+ foot:['<strong>Fuente:</strong> JP Morgan EMBI, cierres anuales (tasometro.com.ar). 2026: último dato de noviembre.','Más alto = el mercado le cobra más interés a Argentina por miedo a que no pague.']},
+{id:'res',b:'estado',t:'Reservas del BCRA',s:'Reservas brutas al cierre del año, miles de millones de US$',type:'line',
+ series:[{v:[34.2,15.2,10.5,14.1,19.6,28.1,32.0,46.2,46.4,48.0,52.1,46.4,43.3,30.6,31.4,25.6,39.3,55.1,65.8,44.8,39.4,39.7,44.6,23.1,29.6,41.2,48.8],f:v=>nf(v,1)}],yf:v=>v,yMin0:true,
+ foot:['<strong>Fuente:</strong> BCRA vía Wikipedia (2000–19), prensa con datos del BCRA (2022, 2023, 2025, 2026: 24-nov). 2020, 2021 y 2024 sin verificar.','Brutas: incluyen préstamos, swaps y encajes que no son del BCRA. Las netas son mucho menores.']},
+{id:'tam',b:'estado',t:'Tamaño del Estado',s:'% del PBI',type:'line',
+ key:'<span><i style="background:var(--ink);height:3px"></i>Gasto público consolidado</span><span><i style="border-top:2px dashed var(--ink);height:0"></i>Presión tributaria</span>',
+ series:[{v:[null,null,null,null,27,null,null,null,34.3,null,null,null,null,null,null,null,47,null,null,43.5,47.4,null,42.3,41.6,35.6,null,null],f:v=>nf(v,1)+'%'},
+         {v:[23,23,20.0,null,null,null,25.6,null,null,null,null,null,null,null,null,32.6,null,null,null,29.2,29,29,29,29,29,27.6,26.7],f:v=>nf(v,1)+'%',dash:true,below:true}],yf:v=>v+'%',yMin0:true,
+ foot:['<strong>Fuente:</strong> gasto: Ministerio de Economía y Argendata (nación + provincias + municipios); presión tributaria: IARAF (recaudación de los tres niveles).','Solo años con dato publicado; las líneas grises unen años sin dato. 2020–24 presión ≈ 29% ("en torno a"). 2026: proyección.']},
+
+{id:'infl',b:'precios',def:1,t:'Inflación',s:'IPC, diciembre a diciembre',type:'line',indec:true,table:true,
  key:'<span><i style="background:var(--ink);height:3px"></i>Inflación (fuentes confiables)</span><span><i style="border-top:2px dotted var(--muted);height:0"></i>Lo que decía el INDEC intervenido</span>',
- series:[{v:INFL,f:pct,breaks:[2007,2011,2013,2017]},{v:[...Array(7).fill(null),8.5,7.2,7.7,10.9,9.5,10.8,10.9,23.9,...Array(12).fill(null)],f:v=>nf(v),official:true,below:true}],yf:v=>v+'%',
+ series:[{v:INFL,f:pct,breaks:[2007,2011,2013,2017]},{v:[...N(7),8.5,7.2,7.7,10.9,9.5,10.8,10.9,23.9,...N(12)],f:v=>nf(v),official:true,below:true}],yf:v=>v+'%',
  foot:['<strong>Fuente:</strong> INDEC (2000–06 y desde 2017). 2007–10: IPC de G. Bevacqua, ex técnica del INDEC; 2011–12: IPC-Congreso; 2013–16: IPC-CABA.','Línea gris punteada: la cifra oficial de esos años, solo para comparar. 2026: interanual a octubre.']},
-{id:'pob',t:'Pobreza e indigencia',s:'% de personas',type:'line',indec:true,
+{id:'bre',b:'precios',t:'Brecha cambiaria',s:'Cuánto más caro estaba el dólar blue que el oficial, promedio anual',type:'line',
+ series:[{v:[...N(11),4.2,28.1,62.9,54.1,51.6,1.7,1.1,0,3.3,65.8,69.5,84.5,99.0,27.1,4.0,1.0],f:v=>nf(v,0)+'%'}],yf:v=>v+'%',yMin0:true,
+ foot:['<strong>Fuente:</strong> cálculo propio con promedios anuales de blue y oficial (valordolarblue.ar / ArgentinaDatos).','Hasta 2010 no había cepo ni brecha relevante. Una brecha alta = cepo.']},
+{id:'real',b:'precios',def:1,t:'Poder de compra del salario',s:'Salario real de todos los asalariados (registrados y en negro)',type:'line',indec:true,rebase:true,
+ series:[{v:[100.1,100.0,75.0,78.7,80.2,86.6,95.5,95.1,101.4,102.3,105.0,114.9,121.9,121.5,123.0,125.8,118.4,119.9,109.8,98.7,97.3,95.7,92.9,80.9,82.0,93.6,98.0],f:v=>nf(v,0),breaks:[2001,2016]}],yf:v=>nf(v,0),
+ foot:['<strong>Cálculo propio:</strong> 64% registrados (RIPTE) + 36% no registrados (índice de salarios INDEC), ajustado por la inflación. El primer año del período elegido = 100.','2000: solo registrados. Los no registrados se publican con 5 meses de rezago; 2015→16 sin dato.']},
+{id:'sal',b:'precios',t:'Salario en dólares',s:'US$ por mes: salario registrado (RIPTE) ÷ dólar libre, diciembre',type:'line',
+ series:[{v:[885,871,267,355,371,453,547,648,761,794,976,1056,998,874,854,1129,1217,1384,859,636,403,493,561,472,978,1068,1313],f:v=>v.toLocaleString('es-AR')}],yf:v=>v.toLocaleString('es-AR'),yMin0:true,
+ foot:['<strong>Fuente:</strong> RIPTE; dólar oficial hasta 2010 (1 a 1 hasta 2001), blue desde 2011. 2026: septiembre.','Mide salario vs. tipo de cambio, no poder de compra.']},
+
+{id:'pbi',b:'actividad',def:1,t:'PBI por persona',s:'Producción por habitante, a precios constantes',type:'line',rebase:true,
+ series:[{v:[98.1,92.7,81.8,88.0,95.0,102.4,109.4,118.1,121.7,113.3,123.5,129.5,126.9,128.6,124.1,126.2,122.3,124.6,120.4,117.2,105.0,115.7,122.3,120.0,118.1,122.8,125.0],f:v=>nf(v,0)}],yf:v=>nf(v,0),
+ foot:['<strong>Cálculo propio:</strong> crecimiento del PBI (INDEC; 2000–02 y 2026: FMI) menos crecimiento de la población. El primer año del período elegido = 100.','2026: proyección del FMI (+2,1%).']},
+{id:'des',b:'actividad',def:1,t:'Desempleo',s:'% de la población activa',type:'line',
+ series:[{v:[14.7,18.3,17.8,14.5,12.1,10.1,8.7,7.5,7.3,8.4,7.3,6.7,6.9,6.4,6.9,5.9,7.6,7.2,9.1,8.9,11.0,7.0,6.3,5.7,6.4,7.5,7.9],f:v=>nf(v,1)+'%',breaks:[2003]}],yf:v=>v+'%',yMin0:true,
+ foot:['<strong>Fuente:</strong> INDEC, EPH. 2000–02: onda octubre; desde 2003: 4º trimestre (2015: 3º; 2026: 2º).','2002–03 cuentan como ocupados a quienes cobraban planes Jefes de Hogar. 2006–08, 2011–14, 2016–18 y 2021: sin verificar en esta compilación.']},
+{id:'inf',b:'actividad',t:'Informalidad laboral',s:'% de asalariados sin aportes jubilatorios',type:'line',
+ series:[{v:[...N(4),48.9,...N(3),37.7,...N(6),33.1,...N(3),35.9,32.7,33.3,35.6,null,36.1,37.7,35.7],f:v=>nf(v,1)+'%'}],yf:v=>v+'%',yMin0:true,
+ foot:['<strong>Fuente:</strong> INDEC, EPH (4º trimestre; 2015, 2025 y 2026: 2º). Solo años con dato verificado; las líneas grises unen años sin dato.','2019: sin verificar.']},
+
+{id:'pob',b:'social',def:1,t:'Pobreza e indigencia',s:'% de personas',type:'line',indec:true,
  key:'<span><i style="background:var(--ink);height:3px"></i>Pobreza</span><span><i style="border-top:2px dashed var(--ink);height:0"></i>Indigencia</span>',
  series:[{v:[null,38.3,57.5,47.8,40.2,33.8,26.9,25.9,28.2,29.0,26.6,24.7,null,null,null,29.0,30.3,25.7,32.0,35.5,42.0,37.3,39.2,41.7,38.1,28.2,32.3],f:pct,breaks:[2007,2011,2016]},
          {v:[null,13.6,27.5,20.5,15.0,12.2,8.7,7.4,9.7,10.2,7.7,null,null,null,null,5.3,6.1,4.8,6.7,8.0,10.5,8.2,8.1,11.9,8.2,6.3,7.5],f:v=>nf(v),dash:true,below:true,breaks:[2007,2016]}],
  yf:v=>v+'%',yMin0:true,
- foot:['<strong>Fuente:</strong> INDEC, metodología vieja (2001–06: octubre 2001/02, luego 2º semestre); UCA-ODSA (2007–15); INDEC metodología nueva (desde 2016; 2026: 1er semestre).','Son tres mediciones distintas: comparar tendencias, no niveles entre ellas.']},
-{id:'inseg',t:'Inseguridad',s:'% de hogares víctimas de un delito en 12 meses (UTDT)',type:'line',
- series:[{v:[...N8,27.3,31.8,39.6,30.6,35.3,32.5,33.5,39.0,27.5,30.6,27.2,28.3,null,25.7,32.3,28.0,null,24.1,21.8],f:pct,breaks:[2019]}],
+ foot:['<strong>Fuente:</strong> INDEC, metodología vieja (2001–06); UCA-ODSA (2007–15); INDEC metodología nueva (desde 2016; 2026: 1er semestre).','Son tres mediciones distintas: comparar tendencias, no niveles entre ellas.']},
+{id:'hom',b:'social',def:1,t:'Homicidios',s:'Víctimas de homicidio doloso cada 100.000 habitantes',type:'line',
+ series:[{v:[7.6,null,9.5,7.8,6.1,5.7,5.4,5.4,5.9,6.5,5.9,6.1,6.4,7.5,7.6,6.6,6.0,5.3,5.4,5.1,5.3,4.6,4.2,4.4,3.8,3.6,null],f:v=>nf(v,1)}],yf:v=>v,yMin0:true,
+ foot:['<strong>Fuente:</strong> Ministerio de Seguridad, SNIC (registros policiales). Sin dato publicado para 2001 ni todavía para 2026.']},
+{id:'inseg',b:'social',t:'Victimización',s:'% de hogares víctimas de un delito en 12 meses (encuesta UTDT)',type:'line',
+ series:[{v:[...N(8),27.3,31.8,39.6,30.6,35.3,32.5,33.5,39.0,27.5,30.6,27.2,28.3,null,25.7,32.3,28.0,null,24.1,21.8],f:pct,breaks:[2019]}],
  yf:v=>v+'%',yMin0:true,
- foot:['<strong>Fuente:</strong> LICIP – Universidad Di Tella. El índice nacional arranca en 2008.','Hasta 2018: medición de julio; desde 2019: promedios anuales. Sin dato 2020 ni 2024.']},
-{id:'real',t:'Poder de compra del salario',s:'Salario real de todos los asalariados (registrados y en negro)',type:'line',indec:true,rebase:true,
- series:[{v:[100.1,100.0,75.0,78.7,80.2,86.6,95.5,95.1,101.4,102.3,105.0,114.9,121.9,121.5,123.0,125.8,118.4,119.9,109.8,98.7,97.3,95.7,92.9,80.9,82.0,93.6,98.0],f:v=>nf(v,0),breaks:[2001,2016]}],
- yf:v=>nf(v,0),
- foot:['<strong>Cálculo propio:</strong> 64% registrados (RIPTE) + 36% no registrados (índice de salarios INDEC), ajustado por la inflación de arriba. El primer año del período elegido = 100.','2000: solo registrados. Los no registrados se publican con 5 meses de rezago; 2015→16 sin dato.']},
-{id:'sal',t:'Salario en dólares',s:'US$ por mes: salario registrado (RIPTE) ÷ dólar libre, diciembre',type:'line',
- series:[{v:[885,871,267,355,371,453,547,648,761,794,976,1056,998,874,854,1129,1217,1384,859,636,403,493,561,472,978,1068,1313],f:v=>v.toLocaleString('es-AR')}],
- yf:v=>v.toLocaleString('es-AR'),yMin0:true,
- foot:['<strong>Fuente:</strong> RIPTE; dólar oficial hasta 2010 (1 a 1 hasta 2001), blue desde 2011 (hoy cotizan casi igual). 2026: septiembre.','Mide salario vs. tipo de cambio, no poder de compra.']},
-{id:'fis',t:'Balanza fiscal',s:'Resultado del Sector Público Nacional, % del PBI',type:'bars',why:true,
- key:'<span><i style="background:var(--ink)"></i>Financiero (con intereses)</span><span>◆ Primario (sin intereses)</span>',
- yf:v=>v+'%',
- foot:['<strong>Fuente:</strong> IARAF (financiero 2000–14), Ministerio de Economía / Chequeado (desde 2015). 2026: enero–octubre.','Datos 2000–2003, 2010 y 2013–14 del primario: serie oficial de la época, sin verificar.']},
-{id:'debt',t:'Deuda: ¿se pagaba?',s:'Estado de la deuda, año por año',type:'debt',noY:true,
- key:'<span><i style="background:#2e9e5b"></i>Al día</span><span><i style="background:#e0a030"></i>Reestructurada, pero ~7% de bonistas (holdouts) sin cobrar</span><span><i style="background:#c62828"></i>Default</span>',
- yf:v=>v,
- foot:['<strong>Fuente:</strong> cronología de canjes y defaults (detalle en FUENTES.md).']}
+ foot:['<strong>Fuente:</strong> LICIP – Universidad Di Tella. Arranca en 2008.','Hasta 2018: medición de julio; desde 2019: promedios anuales. Sin dato 2020 ni 2024.']},
+
+{id:'tot',b:'contexto',t:'Términos de intercambio',s:'Precio de lo que exporta Argentina vs. lo que importa (2004 = 100)',type:'line',
+ series:[{v:[...N(4),100,97.0,101.3,107.6,120.6,121.6,125.1,138.8,144.7,135.2,132.6,126.3,134.2,130.2,131.4,130.5,131.3,144.0,143.9,138.0,135.4,140.5,null],f:v=>nf(v,0)}],yf:v=>v,
+ foot:['<strong>Fuente:</strong> INDEC, índice de términos del intercambio. 2025: enero–noviembre.','Incluye soja, maíz, petróleo, etc.: mide si el mundo pagaba bien lo que vende Argentina. Más alto = viento a favor.']}
 ];
 
 /* ---------- tema claro / oscuro ---------- */
@@ -233,7 +310,7 @@ ia.addEventListener('input',()=>{let a=+ia.value;if(a>+ib.value-2){a=+ib.value-2
 ib.addEventListener('input',()=>{let b=+ib.value;if(b<+ia.value+2){b=+ia.value+2;ib.value=b}setRange(+ia.value,b)});
 
 const grid=document.getElementById('grid');
-grid.innerHTML=CH.map(c=>`<article class="card"><header><h2>${c.t}</h2><p id="sub-${c.id}">${c.s}</p></header>
+const cardHTML=c=>`<article class="card" id="card-${c.id}"><header><h2>${c.t}</h2><p id="sub-${c.id}">${c.s}</p></header>
 ${c.table?'<div class="tbl"><table id="itab"></table></div>':''}
 <div class="fig${c.type==='debt'?' short':''}"><svg id="s-${c.id}" role="img" aria-label="${c.t}"></svg></div>
 ${c.key?`<div class="key">${c.key}</div>`:''}
@@ -242,7 +319,29 @@ ${c.why?`<div class="why"><b>Por qué 2000–2014 está rayado: esos resultados 
 <li><b>Intereses que cobraba la ANSES.</b> El fondo de las ex AFJP tenía bonos del propio Estado: el Tesoro le pagaba intereses y eso se sumaba como ingreso. El Estado pagándose a sí mismo.</li>
 <li><b>Plata de las AFJP.</b> En 2007 los ahorros de quienes pasaron al sistema estatal entraron como ingreso (sin eso, el superávit primario de 2007 baja de ~3% a ~2,4% del PBI).</li></ol>
 Desde 2015 se excluyen. Ejemplo: déficit primario 2015 = 1,8% con esos ingresos, 3,8% sin ellos (el que se muestra).</div>`:''}
-<footer><ul>${c.foot.map(f=>`<li>${f}</li>`).join('')}</ul></footer></article>`).join('');
+<footer><ul>${c.foot.map(f=>`<li>${f}</li>`).join('')}</ul></footer></article>`;
+grid.innerHTML=BLOCKS.map(([b,n])=>`<h2 class="sec" id="sec-${b}">${n}</h2>`+CH.filter(c=>c.b===b).map(cardHTML).join('')).join('');
+
+/* ---------- selección de gráficos ---------- */
+const DEF=CH.filter(c=>c.def).map(c=>c.id);
+let ON=null;try{ON=JSON.parse(localStorage.getItem('graficos'))}catch(e){}
+if(!Array.isArray(ON)||!ON.length)ON=[...DEF];
+const opts=document.getElementById('opts');
+opts.innerHTML=BLOCKS.map(([b,n])=>`<div class="grp"><h3>${n}</h3>${CH.filter(c=>c.b===b).map(c=>`<label class="opt"><input type="checkbox" value="${c.id}"><span class="box"></span>${c.t}</label>`).join('')}</div>`).join('');
+function applyVis(save){
+ CH.forEach(c=>{document.getElementById('card-'+c.id).hidden=!ON.includes(c.id)});
+ BLOCKS.forEach(([b])=>{document.getElementById('sec-'+b).hidden=!CH.some(c=>c.b===b&&ON.includes(c.id))});
+ opts.querySelectorAll('input').forEach(i=>{i.checked=ON.includes(i.value)});
+ document.getElementById('cnt').textContent='('+ON.length+')';
+ if(save)try{localStorage.setItem('graficos',JSON.stringify(ON))}catch(e){}}
+opts.addEventListener('change',e=>{const v=e.target.value;ON=e.target.checked?[...ON,v]:ON.filter(x=>x!==v);applyVis(true)});
+document.getElementById('reset').addEventListener('click',()=>{ON=[...DEF];applyVis(true)});
+const side=document.getElementById('side'),scrim=document.getElementById('scrim');
+const openSide=o=>{side.classList.toggle('open',o);scrim.classList.toggle('open',o)};
+document.getElementById('sidebtn').addEventListener('click',()=>openSide(true));
+document.getElementById('sideclose').addEventListener('click',()=>openSide(false));
+scrim.addEventListener('click',()=>openSide(false));
+applyVis(false);
 
 function table(){
  const gs=GOV.filter(g=>g.to>=A&&g.from<=B);
@@ -292,7 +391,7 @@ function frame(c,W,H,Ys){
   s+=`<text x="${x0-6}" y="${Yp(vv)+4}" text-anchor="end" font-size="12" fill="var(--muted)">${c.yf(vv)}</text>`}
  bands.slice(1).forEach(x=>{s+=`<line x1="${x}" x2="${x}" y1="${ys}" y2="${y1+4}" stroke="var(--ink)" stroke-opacity=".5" stroke-width="1.5"/>`});
  reel.forEach(x=>{s+=`<line x1="${x}" x2="${x}" y1="${y0}" y2="${y1+4}" stroke="var(--ink)" stroke-opacity=".35" stroke-width="1.2" stroke-dasharray="4 4"/>`;
-  if(!c.noY)s+=`<text x="${x+5}" y="${y1-6}" font-size="11" fill="var(--muted)">reelección</text>`});
+  if(!c.noY&&c.type!=='vbars')s+=`<text x="${x+5}" y="${y1-6}" font-size="11" fill="var(--muted)">reelección</text>`});
  const short=step<44;
  Ys.forEach((y,i)=>{const lab=short?("'"+String(y).slice(2)):y;
   if(step>=26||(Ys.length-1-i)%2===0)s+=`<text x="${X(i)}" y="${y1+18}" text-anchor="middle" font-size="${step<30?11:12}" font-weight="700" fill="${gov(y).c}">${lab}${y===2026?'*':''}</text>`});
@@ -334,6 +433,17 @@ function bars(c,W,H,Ys){
  return s;
 }
 
+function vbars(c,W,H,Ys){
+ const F=frame(c,W,H,Ys),thin=F.step<34;let s=F.s;const bw=Math.min(F.step*.6,30),z=F.Yp(0),off=ALL.indexOf(Ys[0]),se=c._series[0];
+ Ys.forEach((y,i)=>{const v=se.v[i+off],x=F.X(i);
+  if(v==null){s+=`<text x="${x}" y="${z-6}" text-anchor="middle" font-size="11" fill="var(--muted)">s/d</text>`;return}
+  const yy=F.Yp(v);
+  s+=`<rect x="${x-bw/2}" y="${Math.min(yy,z)}" width="${bw}" height="${Math.max(1.5,Math.abs(yy-z))}" rx="2" fill="${gov(y).c}"/>`;
+  if(thin&&(Ys.length-1-i)%2===1)return;
+  s+=`<text x="${x}" y="${yy-7}" text-anchor="middle" font-size="${thin?10:11.5}" font-weight="700" fill="var(--ink)" paint-order="stroke" stroke="var(--card)" stroke-width="3">${se.f(v)}</text>`});
+ return s;
+}
+
 function debt(c,W,H,Ys){
  const F=frame(c,W,H,Ys);let s=F.s;const off=ALL.indexOf(Ys[0]);
  const bt=F.y0+6,bh=46,bb=bt+bh;
@@ -362,7 +472,7 @@ CH.forEach(c=>{const el=document.getElementById('s-'+c.id);
   if(c.rebase){const off=ALL.indexOf(Ys[0]);const v=c.series[0].v;let k=off;while(v[k]==null)k++;const base=v[k];
    c._series=[{...c.series[0],v:v.map(x=>x==null?null:x/base*100)}];
    document.getElementById('sub-'+c.id).textContent=c.s+`, ${ALL[k]} = 100`}
-  el.innerHTML=c.type==='bars'?bars(c,W,H,Ys):c.type==='debt'?debt(c,W,H,Ys):line(c,W,H,Ys)};
+  el.innerHTML=c.type==='bars'?bars(c,W,H,Ys):c.type==='debt'?debt(c,W,H,Ys):c.type==='vbars'?vbars(c,W,H,Ys):line(c,W,H,Ys)};
  const ro=new ResizeObserver(draw);ro.observe(el);draws.push(draw)});
 
 function setRange(a,b){A=a;B=b;ia.value=a;ib.value=b;
@@ -375,7 +485,7 @@ setRange(2007,2026);
 
 /* alinear la línea de tiempo con el área de los gráficos */
 const axis=document.getElementById('axis'),ctrl=document.querySelector('.ctrl');
-function align(){const svg=document.querySelector('.fig>svg');if(!svg)return;
+function align(){const svg=[...document.querySelectorAll('.fig>svg')].find(x=>x.clientWidth);if(!svg)return;
  const r=svg.getBoundingClientRect(),c=ctrl.getBoundingClientRect(),cs=getComputedStyle(ctrl);
  const x0=r.width<470?36:46;
  const l=(r.left+x0)-(c.left+parseFloat(cs.paddingLeft)),rr=(c.right-parseFloat(cs.paddingRight))-(r.right-12);
