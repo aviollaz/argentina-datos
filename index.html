@@ -22,7 +22,11 @@ body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.5 Archivo,system
 .side h2{font-size:19px;margin:0 0 2px}
 .side .hint{font-size:13px;color:var(--muted);margin:0 0 14px}
 .grp{margin:0 0 14px}
-.grp h3{font-size:12.5px;color:var(--muted);font-weight:700;margin:0 0 2px;padding-bottom:5px;border-bottom:1px solid var(--grid)}
+.grp h3{margin:0 0 2px;border-bottom:1px solid var(--grid)}
+.grp h3 a{display:block;font-size:13px;color:var(--muted);font-weight:700;padding:4px 6px 5px;border-radius:6px;text-decoration:none}
+.grp h3 a:hover{color:var(--ink);text-decoration:underline}
+.grp h3 a.off{opacity:.5;pointer-events:none}
+.grp h3 a:focus-visible{outline:2px solid var(--warnb)}
 .opt{position:relative;display:flex;align-items:center;gap:10px;padding:6px 6px;border-radius:8px;cursor:pointer;font-size:14.5px;min-height:36px;line-height:1.2}
 .opt:hover{background:color-mix(in srgb,var(--grid) 60%,transparent)}
 .opt input{position:absolute;opacity:0;pointer-events:none}
@@ -33,8 +37,8 @@ body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.5 Archivo,system
 .opt input:focus-visible+.box{outline:2px solid var(--warnb);outline-offset:2px}
 .side .reset{font:600 13px Archivo,sans-serif;background:none;border:0;color:var(--muted);text-decoration:underline;cursor:pointer;padding:6px}
 .side .close,.sidebtn,.scrim{display:none}
-.sec{font-size:15px;font-weight:800;color:var(--muted);margin:16px 0 -4px;display:flex;align-items:center;gap:12px}
-.sec::after{content:'';flex:1;height:1px;background:var(--grid)}
+.sec{font-size:clamp(22px,2.6vw,28px);line-height:1.1;font-weight:800;color:var(--ink);margin:22px 0 0;display:flex;align-items:center;gap:14px;scroll-margin-top:calc(var(--ctrlh,170px) + 12px)}
+.sec::after{content:'';flex:1;height:2px;background:var(--ink);opacity:.18}
 .sec[hidden],.card[hidden]{display:none}
 @media(max-width:1000px){
  .wrap{grid-template-columns:minmax(0,1fr)}
@@ -97,9 +101,9 @@ h1{font-size:clamp(28px,4.4vw,44px);line-height:1.05;margin:0 0 6px;font-weight:
 .warn ul{margin:4px 0 0;padding-left:18px}
 .grid{display:grid;grid-template-columns:minmax(0,1fr);gap:20px}
 .card{background:var(--card);border-radius:14px;overflow:hidden;box-shadow:0 1px 3px #0002}
-.card header{background:var(--navy);color:#fff;text-align:center;padding:12px 14px 10px}
-.card h2{margin:0;font-size:26px;line-height:1.1;font-weight:800}
-.card header p{margin:2px 0 0;font-size:14px;opacity:.88}
+.card header{background:var(--navy);color:#fff;text-align:center;padding:8px 14px 7px}
+.card h2{margin:0;font-size:18px;line-height:1.2;font-weight:800}
+.card header p{margin:1px 0 0;font-size:13px;opacity:.85}
 .fig{position:relative;min-height:320px;margin:10px 8px 0}
 .fig.short{min-height:210px}
 .fig>svg{position:absolute;inset:0;width:100%;height:100%;overflow:visible}
@@ -248,7 +252,7 @@ const CH=[
  series:[{v:[885,871,267,355,371,453,547,648,761,794,976,1056,998,874,854,1129,1217,1384,859,636,403,493,561,472,978,1068,1313],f:v=>v.toLocaleString('es-AR')}],yf:v=>v.toLocaleString('es-AR'),yMin0:true,
  foot:['<strong>Fuente:</strong> RIPTE; dólar oficial hasta 2010 (1 a 1 hasta 2001), blue desde 2011. 2026: septiembre.','Mide salario vs. tipo de cambio, no poder de compra.']},
 
-{id:'pbi',b:'actividad',def:1,t:'PBI por persona',s:'Producción por habitante, a precios constantes',type:'line',rebase:true,
+{id:'pbi',b:'actividad',def:1,t:'PBI per cápita',s:'Producción por habitante, a precios constantes',type:'line',rebase:true,
  series:[{v:[98.1,92.7,81.8,88.0,95.0,102.4,109.4,118.1,121.7,113.3,123.5,129.5,126.9,128.6,124.1,126.2,122.3,124.6,120.4,117.2,105.0,115.7,122.3,120.0,118.1,122.8,125.0],f:v=>nf(v,0)}],yf:v=>nf(v,0),
  foot:['<strong>Cálculo propio:</strong> crecimiento del PBI (INDEC; 2000–02 y 2026: FMI) menos crecimiento de la población. El primer año del período elegido = 100.','2026: proyección del FMI (+2,1%).']},
 {id:'des',b:'actividad',def:1,t:'Desempleo',s:'% de la población activa',type:'line',
@@ -327,12 +331,13 @@ const DEF=CH.filter(c=>c.def).map(c=>c.id);
 let ON=null;try{ON=JSON.parse(localStorage.getItem('graficos'))}catch(e){}
 if(!Array.isArray(ON)||!ON.length)ON=[...DEF];
 const opts=document.getElementById('opts');
-opts.innerHTML=BLOCKS.map(([b,n])=>`<div class="grp"><h3>${n}</h3>${CH.filter(c=>c.b===b).map(c=>`<label class="opt"><input type="checkbox" value="${c.id}"><span class="box"></span>${c.t}</label>`).join('')}</div>`).join('');
+opts.innerHTML=BLOCKS.map(([b,n])=>`<div class="grp"><h3><a href="#sec-${b}" data-b="${b}">${n} →</a></h3>${CH.filter(c=>c.b===b).map(c=>`<label class="opt"><input type="checkbox" value="${c.id}"><span class="box"></span>${c.t}</label>`).join('')}</div>`).join('');
 function applyVis(save){
  CH.forEach(c=>{document.getElementById('card-'+c.id).hidden=!ON.includes(c.id)});
  BLOCKS.forEach(([b])=>{document.getElementById('sec-'+b).hidden=!CH.some(c=>c.b===b&&ON.includes(c.id))});
  opts.querySelectorAll('input').forEach(i=>{i.checked=ON.includes(i.value)});
  document.getElementById('cnt').textContent='('+ON.length+')';
+ opts.querySelectorAll('h3 a').forEach(a=>a.classList.toggle('off',!CH.some(c=>c.b===a.dataset.b&&ON.includes(c.id))));
  if(save)try{localStorage.setItem('graficos',JSON.stringify(ON))}catch(e){}}
 opts.addEventListener('change',e=>{const v=e.target.value;ON=e.target.checked?[...ON,v]:ON.filter(x=>x!==v);applyVis(true)});
 document.getElementById('reset').addEventListener('click',()=>{ON=[...DEF];applyVis(true)});
@@ -341,6 +346,9 @@ const openSide=o=>{side.classList.toggle('open',o);scrim.classList.toggle('open'
 document.getElementById('sidebtn').addEventListener('click',()=>openSide(true));
 document.getElementById('sideclose').addEventListener('click',()=>openSide(false));
 scrim.addEventListener('click',()=>openSide(false));
+opts.addEventListener('click',e=>{const a=e.target.closest('h3 a');if(!a)return;e.preventDefault();openSide(false);
+ document.getElementById('sec-'+a.dataset.b).scrollIntoView({behavior:matchMedia('(prefers-reduced-motion: reduce)').matches?'auto':'smooth',block:'start'})});
+{const ctl=document.querySelector('.ctrl');new ResizeObserver(()=>document.documentElement.style.setProperty('--ctrlh',ctl.offsetHeight+'px')).observe(ctl)}
 applyVis(false);
 
 function table(){
@@ -391,7 +399,7 @@ function frame(c,W,H,Ys){
   s+=`<text x="${x0-6}" y="${Yp(vv)+4}" text-anchor="end" font-size="12" fill="var(--muted)">${c.yf(vv)}</text>`}
  bands.slice(1).forEach(x=>{s+=`<line x1="${x}" x2="${x}" y1="${ys}" y2="${y1+4}" stroke="var(--ink)" stroke-opacity=".5" stroke-width="1.5"/>`});
  reel.forEach(x=>{s+=`<line x1="${x}" x2="${x}" y1="${y0}" y2="${y1+4}" stroke="var(--ink)" stroke-opacity=".35" stroke-width="1.2" stroke-dasharray="4 4"/>`;
-  if(!c.noY&&c.type!=='vbars')s+=`<text x="${x+5}" y="${y1-6}" font-size="11" fill="var(--muted)">reelección</text>`});
+  if(!c.noY&&c.type==='line')s+=`<text x="${x+5}" y="${y1-6}" font-size="11" fill="var(--muted)">reelección</text>`});
  const short=step<44;
  Ys.forEach((y,i)=>{const lab=short?("'"+String(y).slice(2)):y;
   if(step>=26||(Ys.length-1-i)%2===0)s+=`<text x="${X(i)}" y="${y1+18}" text-anchor="middle" font-size="${step<30?11:12}" font-weight="700" fill="${gov(y).c}">${lab}${y===2026?'*':''}</text>`});

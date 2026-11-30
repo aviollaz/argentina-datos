@@ -98,9 +98,9 @@ Fuentes: IARAF (financiero 2000–2014), Ministerio de Economía y Chequeado (de
 
 ## Series agregadas (dic-2026)
 
-En la página, los gráficos se agrupan en bloques. Por defecto se muestran: balanza fiscal, deuda (¿se pagaba?), inflación, poder de compra del salario, PBI por persona, desempleo, pobreza e indigencia, y homicidios. El resto se activa desde el panel "Gráficos".
+En la página, los gráficos se agrupan en bloques. Por defecto se muestran: balanza fiscal, deuda (¿se pagaba?), inflación, poder de compra del salario, PBI per cápita, desempleo, pobreza e indigencia, y homicidios. El resto se activa desde el panel "Gráficos".
 
-- **PBI por persona (`pbi_por_persona`, `pbi_crecimiento`):** crecimiento real del PBI menos crecimiento de la población, encadenado. 2023–2025 de INDEC; 2000–2022 vía FMI; 2026 es proyección del FMI. En la página se rebasa al primer año del período elegido.
+- **PBI per cápita (`pbi_per_capita`, `pbi_crecimiento`):** crecimiento real del PBI menos crecimiento de la población, encadenado. 2023–2025 de INDEC; 2000–2022 vía FMI; 2026 es proyección del FMI. En la página se rebasa al primer año del período elegido.
 - **Desempleo (`desempleo`):** INDEC, EPH. 2000–2002 corresponde a la onda de octubre (EPH puntual) y desde 2003 al 4º trimestre (EPH continua): hay corte de serie. En 2002–2003 los beneficiarios del plan Jefes de Hogar cuentan como ocupados. Varios años sin verificar (ver la columna fuente).
 - **Homicidios (`homicidios`):** víctimas de homicidio doloso cada 100.000 habitantes, SNIC. Es un registro administrativo y existe para todo el período (salvo 2001 en esta compilación). Reemplaza como indicador principal a la encuesta de victimización, que tiene cortes de serie.
 - **Emisión para financiar al Tesoro (`emision_al_tesoro`):** adelantos transitorios más transferencia de utilidades del BCRA al Tesoro, % del PBI. Fuentes distintas según el año (Cohen/IAE, Ecolatina, BCRA). 2008–2011 es un promedio del período, no un dato por año. Sin dato 2002–2007, 2013 y 2017.
