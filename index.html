@@ -19,7 +19,7 @@ body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.5 Archivo,system
 .wrap{display:grid;grid-template-columns:220px minmax(0,1fr);gap:0 28px;max-width:1500px;margin:0 auto;padding:0 max(2vw,14px)}
 .band{padding:clamp(18px,3vw,40px) 0;min-width:0}
 .side{position:sticky;top:0;align-self:start;max-height:100vh;overflow:auto;padding:30px 4px 24px 0}
-.side h2{font-size:19px;margin:0 0 2px}
+.side h2{font-size:19px;margin:0 0 12px}
 .side .hint{font-size:13px;color:var(--muted);margin:0 0 14px}
 .grp{margin:0 0 14px}
 .grp h3{margin:0 0 2px;border-bottom:1px solid var(--grid)}
@@ -131,7 +131,6 @@ svg text{font-family:Archivo,system-ui,sans-serif}
 <aside class="side" id="side" aria-label="Elegir gráficos">
  <button class="close" id="sideclose" aria-label="Cerrar">×</button>
  <h2>Gráficos</h2>
- <p class="hint">Elegí qué mostrar.</p>
  <div id="opts"></div>
  <button class="reset" id="reset">Volver a los de por defecto</button>
 </aside>
