@@ -48,7 +48,8 @@ h1{font-size:clamp(28px,4.4vw,44px);line-height:1.05;margin:0 0 6px;font-weight:
 .tl button:hover b{text-decoration:underline}
 .tl button:focus-visible{outline:2px solid var(--warnb);outline-offset:-2px}
 .ticks{position:relative;height:16px;margin:0;font-size:11px;color:var(--muted)}
-.ticks span{position:absolute;transform:translateX(-50%)}
+.ticks span{position:absolute;font-variant-numeric:tabular-nums}
+.ticks span::before{content:'';position:absolute;left:50%;top:-5px;height:4px;border-left:1px solid var(--muted)}
 .all{font:700 13px Archivo,sans-serif;background:none;border:1px solid var(--grid);color:var(--ink);border-radius:8px;padding:6px 12px;cursor:pointer;min-height:34px}
 .why{margin:12px 14px 0;border:2px solid var(--warnb);border-radius:10px;padding:10px 14px;font-size:14px}
 .why b{font-size:15px}
@@ -214,7 +215,14 @@ document.getElementById('track').innerHTML=GOV.map(g=>`<span style="left:${segL(
 const SHORT={'De la Rúa':'DLR','Duhalde':'Duh.','Néstor':'NK','CFK':'CFK','Macri':'Macri','Alberto':'AF','Milei':'JM'};
 const tl=document.getElementById('tl');
 tl.innerHTML=GOV.map((g,i)=>`<button data-i="${i}" style="--c:${g.c};left:${segL(g)*100}%;width:${segW(g)*100}%" aria-label="${g.n} ${g.r}"><b style="color:${g.c}"></b></button>`).join('');
-document.getElementById('ticks').innerHTML=[2000,2005,2010,2015,2020,2026].map(y=>`<span style="left:${pos(y)*100}%">${y}</span>`).join('');
+const TK=[...GOV.map(g=>({y:g.from,x:cell(g.from)})),{y:2026,x:1,end:true}];
+const ticksEl=document.getElementById('ticks');
+ticksEl.innerHTML=TK.map(t=>`<span style="left:${t.x*100}%;transform:translateX(${t.x===0?'0':t.end?'-100%':'-50%'})">${t.y}</span>`).join('');
+function tickFit(){let last=-1e9;const sp=[...ticksEl.children];const W=ticksEl.clientWidth;
+ sp.forEach((el,i)=>{const x=TK[i].x*W,w=29,l=TK[i].x===0?x:TK[i].end?x-w:x-w/2;
+  const ok=l>=last+2||i===0;if(TK[i].end&&!ok){sp[i-1].style.visibility='hidden';el.style.visibility='visible';return}
+  el.style.visibility=ok?'visible':'hidden';if(ok)last=l+w})}
+new ResizeObserver(tickFit).observe(ticksEl);
 function labels(){tl.querySelectorAll('button').forEach(bt=>{const g=GOV[+bt.dataset.i],w=bt.clientWidth;
  bt.querySelector('b').textContent=w>g.n.length*7.6?g.n:(w>SHORT[g.n].length*6.4?SHORT[g.n]:'');})}
 new ResizeObserver(labels).observe(tl);
