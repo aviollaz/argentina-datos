@@ -276,6 +276,9 @@ const CH=[
  yf:v=>v+'%',yMin0:true,
  foot:['<strong>Fuente:</strong> LICIP – Universidad Di Tella. Arranca en 2008.','Hasta 2018: medición de julio; desde 2019: promedios anuales. Sin dato 2020 ni 2024.']},
 
+{id:'soja',b:'contexto',t:'Precio de la soja',s:'US$ por tonelada, promedio anual',type:'line',
+ series:[{v:[183,169,189,233,277,223,217,317,453,379,385,484,538,517,458,347,363,359,343,327,350,505,570,520,405,381,null],f:v=>nf(v,0)}],yf:v=>v,yMin0:true,
+ foot:['<strong>Fuente:</strong> FMI, precio internacional de la soja (vía FRED). 2026: sin promedio anual todavía.','Desde 2024 la soja baja pero los términos de intercambio suben: pesa cada vez más la energía.']},
 {id:'tot',b:'contexto',t:'Términos de intercambio',s:'Precio de lo que exporta Argentina vs. lo que importa (2004 = 100)',type:'line',
  series:[{v:[...N(4),100,97.0,101.3,107.6,120.6,121.6,125.1,138.8,144.7,135.2,132.6,126.3,134.2,130.2,131.4,130.5,131.3,144.0,143.9,138.0,135.4,140.5,null],f:v=>nf(v,0)}],yf:v=>v,
  foot:['<strong>Fuente:</strong> INDEC, índice de términos del intercambio. 2025: enero–noviembre.','Incluye soja, maíz, petróleo, etc.: mide si el mundo pagaba bien lo que vende Argentina. Más alto = viento a favor.']}

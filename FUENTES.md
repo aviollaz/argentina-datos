@@ -110,7 +110,8 @@ En la página, los gráficos se agrupan en bloques. Por defecto se muestran: bal
 - **Brecha cambiaria (`brecha_cambiaria`):** promedio anual del blue sobre el oficial. Usar promedios esconde picos dentro de cada año.
 - **Tamaño del Estado (`gasto_publico_consolidado`, `presion_tributaria`):** solo años con dato publicado. El gasto es consolidado (Nación + provincias + municipios) y la presión tributaria es la recaudación de los tres niveles (IARAF). Para 2020–2024 de presión tributaria las fuentes solo dicen "en torno al 29%", así que no se grafican esos años. Gasto 2001 y 2021: serie GPC del Ministerio de Economía citada por Chequeado.
 - **Informalidad (`informalidad_asalariados`):** % de asalariados sin descuento jubilatorio (EPH). Solo años verificados; el gráfico une con líneas grises los años sin dato.
-- **Términos de intercambio (`terminos_de_intercambio`):** precios de exportación sobre precios de importación (INDEC, 2004=100). Se eligió en lugar del precio de la soja porque incluye todo lo que exporta Argentina (granos, petróleo, minería), así que sigue siendo relevante si cambia la canasta exportadora.
+- **Términos de intercambio (`terminos_de_intercambio`):** precios de exportación sobre precios de importación (INDEC, 2004=100). Se eligió en lugar del precio de la soja porque incluye todo lo que exporta Argentina (granos, petróleo, minería), así que sigue siendo relevante si cambia la canasta exportadora. Es un índice Paasche: cada producto pesa según cuánto se exporta de él en cada período, así que el peso de la energía crece solo si crecen sus exportaciones.
+- **Precio de la soja (`precio_soja`):** precio internacional en US$ por tonelada, promedio anual (FMI, Global price of Soybeans, serie PSOYBUSDA de FRED). Se muestra junto a términos de intercambio para ver cuánto del viento a favor o en contra venía de la soja. 2026 sin promedio anual todavía.
 
 ## Datos tomados de memoria (a verificar)
 
