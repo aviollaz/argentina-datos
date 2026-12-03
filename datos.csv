@@ -149,33 +149,33 @@ salario_no_registrado_indice_dic,2023,1555.65,índice (base de cada serie),"INDE
 salario_no_registrado_indice_dic,2024,4615.04,índice (base de cada serie),"INDEC, índice de salarios, sector privado no registrado, base oct-2016=100 (datos.gob.ar 149.1_SOR_PRIADO_OCTU_0_28). 2026 = agosto."
 salario_no_registrado_indice_dic,2025,8672.31,índice (base de cada serie),"INDEC, índice de salarios, sector privado no registrado, base oct-2016=100 (datos.gob.ar 149.1_SOR_PRIADO_OCTU_0_28). 2026 = agosto."
 salario_no_registrado_indice_dic,2026,12005.54,índice (base de cada serie),"INDEC, índice de salarios, sector privado no registrado, base oct-2016=100 (datos.gob.ar 149.1_SOR_PRIADO_OCTU_0_28). 2026 = agosto."
-salario_real_combinado,2000,100.1,"índice, 2001=100",Cálculo propio: 64% RIPTE real + 36% salario no registrado real (ver FUENTES.md)
-salario_real_combinado,2001,100.0,"índice, 2001=100",Cálculo propio: 64% RIPTE real + 36% salario no registrado real (ver FUENTES.md)
-salario_real_combinado,2002,75.0,"índice, 2001=100",Cálculo propio: 64% RIPTE real + 36% salario no registrado real (ver FUENTES.md)
-salario_real_combinado,2003,78.7,"índice, 2001=100",Cálculo propio: 64% RIPTE real + 36% salario no registrado real (ver FUENTES.md)
-salario_real_combinado,2004,80.2,"índice, 2001=100",Cálculo propio: 64% RIPTE real + 36% salario no registrado real (ver FUENTES.md)
-salario_real_combinado,2005,86.6,"índice, 2001=100",Cálculo propio: 64% RIPTE real + 36% salario no registrado real (ver FUENTES.md)
-salario_real_combinado,2006,95.5,"índice, 2001=100",Cálculo propio: 64% RIPTE real + 36% salario no registrado real (ver FUENTES.md)
-salario_real_combinado,2007,95.1,"índice, 2001=100",Cálculo propio: 64% RIPTE real + 36% salario no registrado real (ver FUENTES.md)
-salario_real_combinado,2008,101.4,"índice, 2001=100",Cálculo propio: 64% RIPTE real + 36% salario no registrado real (ver FUENTES.md)
-salario_real_combinado,2009,102.3,"índice, 2001=100",Cálculo propio: 64% RIPTE real + 36% salario no registrado real (ver FUENTES.md)
-salario_real_combinado,2010,105.0,"índice, 2001=100",Cálculo propio: 64% RIPTE real + 36% salario no registrado real (ver FUENTES.md)
-salario_real_combinado,2011,114.9,"índice, 2001=100",Cálculo propio: 64% RIPTE real + 36% salario no registrado real (ver FUENTES.md)
-salario_real_combinado,2012,121.9,"índice, 2001=100",Cálculo propio: 64% RIPTE real + 36% salario no registrado real (ver FUENTES.md)
-salario_real_combinado,2013,121.5,"índice, 2001=100",Cálculo propio: 64% RIPTE real + 36% salario no registrado real (ver FUENTES.md)
-salario_real_combinado,2014,123.0,"índice, 2001=100",Cálculo propio: 64% RIPTE real + 36% salario no registrado real (ver FUENTES.md)
-salario_real_combinado,2015,125.8,"índice, 2001=100",Cálculo propio: 64% RIPTE real + 36% salario no registrado real (ver FUENTES.md)
-salario_real_combinado,2016,118.4,"índice, 2001=100",Cálculo propio: 64% RIPTE real + 36% salario no registrado real (ver FUENTES.md)
-salario_real_combinado,2017,119.9,"índice, 2001=100",Cálculo propio: 64% RIPTE real + 36% salario no registrado real (ver FUENTES.md)
-salario_real_combinado,2018,109.8,"índice, 2001=100",Cálculo propio: 64% RIPTE real + 36% salario no registrado real (ver FUENTES.md)
-salario_real_combinado,2019,98.7,"índice, 2001=100",Cálculo propio: 64% RIPTE real + 36% salario no registrado real (ver FUENTES.md)
-salario_real_combinado,2020,97.3,"índice, 2001=100",Cálculo propio: 64% RIPTE real + 36% salario no registrado real (ver FUENTES.md)
-salario_real_combinado,2021,95.7,"índice, 2001=100",Cálculo propio: 64% RIPTE real + 36% salario no registrado real (ver FUENTES.md)
-salario_real_combinado,2022,92.9,"índice, 2001=100",Cálculo propio: 64% RIPTE real + 36% salario no registrado real (ver FUENTES.md)
-salario_real_combinado,2023,80.9,"índice, 2001=100",Cálculo propio: 64% RIPTE real + 36% salario no registrado real (ver FUENTES.md)
-salario_real_combinado,2024,82.0,"índice, 2001=100",Cálculo propio: 64% RIPTE real + 36% salario no registrado real (ver FUENTES.md)
-salario_real_combinado,2025,93.6,"índice, 2001=100",Cálculo propio: 64% RIPTE real + 36% salario no registrado real (ver FUENTES.md)
-salario_real_combinado,2026,98.0,"índice, 2001=100",Cálculo propio: 64% RIPTE real + 36% salario no registrado real (ver FUENTES.md)
+salario_real_combinado,2000,100.1,"índice, 2001=100",Cálculo propio: RIPTE real y salario no registrado real ponderados por la informalidad de cada año (ver FUENTES.md)
+salario_real_combinado,2001,100.0,"índice, 2001=100",Cálculo propio: RIPTE real y salario no registrado real ponderados por la informalidad de cada año (ver FUENTES.md)
+salario_real_combinado,2002,75.6,"índice, 2001=100",Cálculo propio: RIPTE real y salario no registrado real ponderados por la informalidad de cada año (ver FUENTES.md)
+salario_real_combinado,2003,77.6,"índice, 2001=100",Cálculo propio: RIPTE real y salario no registrado real ponderados por la informalidad de cada año (ver FUENTES.md)
+salario_real_combinado,2004,79.7,"índice, 2001=100",Cálculo propio: RIPTE real y salario no registrado real ponderados por la informalidad de cada año (ver FUENTES.md)
+salario_real_combinado,2005,85.5,"índice, 2001=100",Cálculo propio: RIPTE real y salario no registrado real ponderados por la informalidad de cada año (ver FUENTES.md)
+salario_real_combinado,2006,94.4,"índice, 2001=100",Cálculo propio: RIPTE real y salario no registrado real ponderados por la informalidad de cada año (ver FUENTES.md)
+salario_real_combinado,2007,94.8,"índice, 2001=100",Cálculo propio: RIPTE real y salario no registrado real ponderados por la informalidad de cada año (ver FUENTES.md)
+salario_real_combinado,2008,101.4,"índice, 2001=100",Cálculo propio: RIPTE real y salario no registrado real ponderados por la informalidad de cada año (ver FUENTES.md)
+salario_real_combinado,2009,102.3,"índice, 2001=100",Cálculo propio: RIPTE real y salario no registrado real ponderados por la informalidad de cada año (ver FUENTES.md)
+salario_real_combinado,2010,105.0,"índice, 2001=100",Cálculo propio: RIPTE real y salario no registrado real ponderados por la informalidad de cada año (ver FUENTES.md)
+salario_real_combinado,2011,115.0,"índice, 2001=100",Cálculo propio: RIPTE real y salario no registrado real ponderados por la informalidad de cada año (ver FUENTES.md)
+salario_real_combinado,2012,121.9,"índice, 2001=100",Cálculo propio: RIPTE real y salario no registrado real ponderados por la informalidad de cada año (ver FUENTES.md)
+salario_real_combinado,2013,121.5,"índice, 2001=100",Cálculo propio: RIPTE real y salario no registrado real ponderados por la informalidad de cada año (ver FUENTES.md)
+salario_real_combinado,2014,122.8,"índice, 2001=100",Cálculo propio: RIPTE real y salario no registrado real ponderados por la informalidad de cada año (ver FUENTES.md)
+salario_real_combinado,2015,125.7,"índice, 2001=100",Cálculo propio: RIPTE real y salario no registrado real ponderados por la informalidad de cada año (ver FUENTES.md)
+salario_real_combinado,2016,118.2,"índice, 2001=100",Cálculo propio: RIPTE real y salario no registrado real ponderados por la informalidad de cada año (ver FUENTES.md)
+salario_real_combinado,2017,119.8,"índice, 2001=100",Cálculo propio: RIPTE real y salario no registrado real ponderados por la informalidad de cada año (ver FUENTES.md)
+salario_real_combinado,2018,109.6,"índice, 2001=100",Cálculo propio: RIPTE real y salario no registrado real ponderados por la informalidad de cada año (ver FUENTES.md)
+salario_real_combinado,2019,98.7,"índice, 2001=100",Cálculo propio: RIPTE real y salario no registrado real ponderados por la informalidad de cada año (ver FUENTES.md)
+salario_real_combinado,2020,97.3,"índice, 2001=100",Cálculo propio: RIPTE real y salario no registrado real ponderados por la informalidad de cada año (ver FUENTES.md)
+salario_real_combinado,2021,96.0,"índice, 2001=100",Cálculo propio: RIPTE real y salario no registrado real ponderados por la informalidad de cada año (ver FUENTES.md)
+salario_real_combinado,2022,92.8,"índice, 2001=100",Cálculo propio: RIPTE real y salario no registrado real ponderados por la informalidad de cada año (ver FUENTES.md)
+salario_real_combinado,2023,80.9,"índice, 2001=100",Cálculo propio: RIPTE real y salario no registrado real ponderados por la informalidad de cada año (ver FUENTES.md)
+salario_real_combinado,2024,82.0,"índice, 2001=100",Cálculo propio: RIPTE real y salario no registrado real ponderados por la informalidad de cada año (ver FUENTES.md)
+salario_real_combinado,2025,93.7,"índice, 2001=100",Cálculo propio: RIPTE real y salario no registrado real ponderados por la informalidad de cada año (ver FUENTES.md)
+salario_real_combinado,2026,98.2,"índice, 2001=100",Cálculo propio: RIPTE real y salario no registrado real ponderados por la informalidad de cada año (ver FUENTES.md)
 dolar_libre_dic,2000,1,$ por US$,"Dólar oficial, cierre de diciembre (1 a 1 hasta 2001; sin brecha relevante hasta 2010)"
 dolar_libre_dic,2001,1,$ por US$,"Dólar oficial, cierre de diciembre (1 a 1 hasta 2001; sin brecha relevante hasta 2010)"
 dolar_libre_dic,2002,3.37,$ por US$,"Dólar oficial, cierre de diciembre (1 a 1 hasta 2001; sin brecha relevante hasta 2010)"
@@ -589,16 +589,6 @@ presion_tributaria,2015,32.6,% del PBI,IARAF
 presion_tributaria,2019,29.2,% del PBI,IARAF
 presion_tributaria,2025,27.6,% del PBI,IARAF
 presion_tributaria,2026,26.7,% del PBI,"IARAF, proyección"
-informalidad_asalariados,2004,48.9,% de asalariados,INDEC EPH 4º trim. (vía Dialnet)
-informalidad_asalariados,2008,37.7,% de asalariados,"IIEP-UBA en base a EPH, 4º trim."
-informalidad_asalariados,2015,33.1,% de asalariados,INDEC EPH 2º trim.
-informalidad_asalariados,2019,35.9,% de asalariados,INDEC EPH 4º trim. (sin verificar)
-informalidad_asalariados,2020,32.7,% de asalariados,INDEC EPH 4º trim.
-informalidad_asalariados,2021,33.3,% de asalariados,Cálculo con datos INDEC 4º trim. (vía Chequeado)
-informalidad_asalariados,2022,35.6,% de asalariados,Cálculo con datos INDEC 4º trim. (vía Chequeado)
-informalidad_asalariados,2024,36.1,% de asalariados,INDEC EPH 4º trim.
-informalidad_asalariados,2025,37.7,% de asalariados,INDEC EPH 2º trim.
-informalidad_asalariados,2026,35.7,% de asalariados,INDEC EPH 2º trim.
 terminos_de_intercambio,2004,100,"índice, 2004=100","INDEC, Índices de precios y cantidades del comercio exterior (2021–24 provisorios)"
 terminos_de_intercambio,2005,97.0,"índice, 2004=100","INDEC, Índices de precios y cantidades del comercio exterior (2021–24 provisorios)"
 terminos_de_intercambio,2006,101.3,"índice, 2004=100","INDEC, Índices de precios y cantidades del comercio exterior (2021–24 provisorios)"
@@ -647,3 +637,27 @@ precio_soja,2022,569.69,US$ por tonelada (promedio anual),"FMI, Global price of 
 precio_soja,2023,520.48,US$ por tonelada (promedio anual),"FMI, Global price of Soybeans (FRED: PSOYBUSDA)"
 precio_soja,2024,405.21,US$ por tonelada (promedio anual),"FMI, Global price of Soybeans (FRED: PSOYBUSDA)"
 precio_soja,2025,380.68,US$ por tonelada (promedio anual),"FMI, Global price of Soybeans (FRED: PSOYBUSDA)"
+informalidad_asalariados,2003,49.4,% de asalariados,"INDEC, EPH continua vía datos.gob.ar (52.2_ASDJ_0_0_37), promedio anual de los trimestres"
+informalidad_asalariados,2004,48.4,% de asalariados,"INDEC, EPH continua vía datos.gob.ar (52.2_ASDJ_0_0_37), promedio anual de los trimestres"
+informalidad_asalariados,2005,46.6,% de asalariados,"INDEC, EPH continua vía datos.gob.ar (52.2_ASDJ_0_0_37), promedio anual de los trimestres"
+informalidad_asalariados,2006,43.7,% de asalariados,"INDEC, EPH continua vía datos.gob.ar (52.2_ASDJ_0_0_37), promedio anual de los trimestres"
+informalidad_asalariados,2007,40.3,% de asalariados,"INDEC, EPH continua vía datos.gob.ar (52.2_ASDJ_0_0_37), promedio anual de los trimestres"
+informalidad_asalariados,2008,37.0,% de asalariados,"INDEC, EPH continua vía datos.gob.ar (52.2_ASDJ_0_0_37), promedio anual de los trimestres"
+informalidad_asalariados,2009,36.2,% de asalariados,"INDEC, EPH continua vía datos.gob.ar (52.2_ASDJ_0_0_37), promedio anual de los trimestres"
+informalidad_asalariados,2010,35.1,% de asalariados,"INDEC, EPH continua vía datos.gob.ar (52.2_ASDJ_0_0_37), promedio anual de los trimestres"
+informalidad_asalariados,2011,34.3,% de asalariados,"INDEC, EPH continua vía datos.gob.ar (52.2_ASDJ_0_0_37), promedio anual de los trimestres"
+informalidad_asalariados,2012,34.3,% de asalariados,"INDEC, EPH continua vía datos.gob.ar (52.2_ASDJ_0_0_37), promedio anual de los trimestres"
+informalidad_asalariados,2013,33.7,% de asalariados,"INDEC, EPH continua vía datos.gob.ar (52.2_ASDJ_0_0_37), promedio anual de los trimestres"
+informalidad_asalariados,2014,33.5,% de asalariados,"INDEC, EPH continua vía datos.gob.ar (52.2_ASDJ_0_0_37), promedio anual de los trimestres"
+informalidad_asalariados,2015,32.7,% de asalariados,"INDEC, EPH continua vía datos.gob.ar (52.2_ASDJ_0_0_37), promedio anual de los trimestres"
+informalidad_asalariados,2016,33.6,% de asalariados,"INDEC, EPH continua vía datos.gob.ar (52.2_ASDJ_0_0_37), promedio anual de los trimestres"
+informalidad_asalariados,2017,33.9,% de asalariados,"INDEC, EPH continua vía datos.gob.ar (52.2_ASDJ_0_0_37), promedio anual de los trimestres"
+informalidad_asalariados,2018,34.5,% de asalariados,"INDEC, EPH continua vía datos.gob.ar (52.2_ASDJ_0_0_37), promedio anual de los trimestres"
+informalidad_asalariados,2019,35.1,% de asalariados,"INDEC, EPH continua vía datos.gob.ar (52.2_ASDJ_0_0_37), promedio anual de los trimestres"
+informalidad_asalariados,2020,30.2,% de asalariados,"INDEC, EPH continua vía datos.gob.ar (52.2_ASDJ_0_0_37), promedio anual de los trimestres"
+informalidad_asalariados,2021,32.6,% de asalariados,"INDEC, EPH continua vía datos.gob.ar (52.2_ASDJ_0_0_37), promedio anual de los trimestres"
+informalidad_asalariados,2022,36.7,% de asalariados,"INDEC, EPH continua vía datos.gob.ar (52.2_ASDJ_0_0_37), promedio anual de los trimestres"
+informalidad_asalariados,2023,36.3,% de asalariados,"INDEC, EPH continua vía datos.gob.ar (52.2_ASDJ_0_0_37), promedio anual de los trimestres"
+informalidad_asalariados,2024,36.2,% de asalariados,"INDEC, EPH continua vía datos.gob.ar (52.2_ASDJ_0_0_37), promedio anual de los trimestres"
+informalidad_asalariados,2025,36.8,% de asalariados,"INDEC, EPH continua vía datos.gob.ar (52.2_ASDJ_0_0_37), promedio anual de los trimestres"
+informalidad_asalariados,2026,37.9,% de asalariados,"INDEC, EPH continua vía datos.gob.ar (52.2_ASDJ_0_0_37), promedio anual de los trimestres"
