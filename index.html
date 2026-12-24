@@ -224,8 +224,8 @@ const CH=[
  series:[{v:[45.0,53.7,166.4,138.2,118.1,80.5,70.0,62.0,53.8,55.4,43.5,38.9,40.4,43.5,44.7,52.6,53.1,57.0,85.2,88.8,102.8,80.6,84.5,155.0,83.2,80.1,73.4],f:v=>nf(v,0)+'%'}],yf:v=>v+'%',yMin0:true,
  foot:['<strong>Fuente:</strong> Secretaría de Finanzas y FMI. Verificados: 2001, 2019, 2023, 2025 y 2026 (agosto); el resto, serie oficial sin verificar.','Los saltos de 2002 y 2023 son en buena parte por devaluación: la deuda en dólares pasa a pesar más frente a un PBI en pesos.']},
 {id:'dneta',b:'estado',t:'Deuda del Estado en conjunto',s:'Tesoro + BCRA con privados y organismos, menos reservas. Miles de millones de US$, septiembre',type:'vbars',
- series:[{v:[null,null,null,null,null,null,null,null,null,null,54,56,null,69,null,101,122,177,155,166,187,200,225,247,229,220,null],f:v=>nf(v,0)}],yf:v=>v,yMin0:true,
- foot:['<strong>Fuente:</strong> DatoPuro (Secretaría de Finanzas + BCRA). No cuenta lo que el Estado se debe a sí mismo, así que el traspaso de Leliq y pases del BCRA al Tesoro no la mueve.','Se mide en septiembre porque diciembre de 2023 queda distorsionado por la devaluación del 13/12. En dólares, la deuda en pesos baja con cada devaluación aunque no se pague nada. 2015 incluye el BODEN 15, pagado en octubre.']},
+ series:[{v:[null,null,null,null,null,null,null,null,null,43,54,56,60,69,85,101,122,177,155,166,187,200,225,247,229,220,227],f:v=>nf(v,0),est:[2009,2012,2014,2026]}],yf:v=>v,yMin0:true,
+ foot:['<strong>Fuente:</strong> DatoPuro (Secretaría de Finanzas + BCRA). No cuenta lo que el Estado se debe a sí mismo, así que el traspaso de Leliq y pases del BCRA al Tesoro no la mueve.','Se mide en septiembre porque diciembre de 2023 queda distorsionado por la devaluación del 13/12. En dólares, la deuda en pesos baja con cada devaluación aunque no se pague nada. 2015 incluye el BODEN 15, pagado en octubre.','Barras claras: sin dato de septiembre. 2009 = diciembre; 2012 y 2014 = promedio de junio y diciembre; 2026 = marzo. Antes de 2009 no hay serie.']},
 {id:'debt',b:'estado',def:1,t:'Deuda: ¿se pagaba?',s:'Estado de la deuda, año por año',type:'debt',noY:true,
  key:'<span><i style="background:#2e9e5b"></i>Al día</span><span><i style="background:#e0a030"></i>Reestructurada, pero ~7% de bonistas (holdouts) sin cobrar</span><span><i style="background:#c62828"></i>Default</span>',
  yf:v=>v,foot:['<strong>Fuente:</strong> cronología de canjes y defaults (detalle en FUENTES.md).']},
@@ -456,7 +456,8 @@ function vbars(c,W,H,Ys){
  Ys.forEach((y,i)=>{const v=se.v[i+off],x=F.X(i);
   if(v==null){s+=`<text x="${x}" y="${z-6}" text-anchor="middle" font-size="11" fill="var(--muted)">s/d</text>`;return}
   const yy=F.Yp(v);
-  s+=`<rect x="${x-bw/2}" y="${Math.min(yy,z)}" width="${bw}" height="${Math.max(1.5,Math.abs(yy-z))}" rx="2" fill="${gov(y).c}"/>`;
+  const est=se.est&&se.est.includes(y);
+  s+=`<rect x="${x-bw/2}" y="${Math.min(yy,z)}" width="${bw}" height="${Math.max(1.5,Math.abs(yy-z))}" rx="2" fill="${gov(y).c}" ${est?`fill-opacity=".45" stroke="${gov(y).c}" stroke-width="1.5" stroke-dasharray="4 3"`:''}/>`;
   if(thin&&(Ys.length-1-i)%2===1)return;
   s+=`<text x="${x}" y="${yy-7}" text-anchor="middle" font-size="${thin?10:11.5}" font-weight="700" fill="var(--ink)" paint-order="stroke" stroke="var(--card)" stroke-width="3">${se.f(v)}</text>`});
  return s;
