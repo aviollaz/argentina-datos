@@ -367,9 +367,9 @@ function dtable(){
  const st=g=>{if(net[ix(g.from-1)]!=null)return g.from-1;for(let y=g.from;y<g.to;y++)if(net[ix(y)]!=null)return y;return null};
  const gs=GOV.filter(g=>g.to>=A&&g.from<=B&&st(g)!=null&&net[ix(g.to)]!=null);
  const ch=(d)=>`<span class="${d>0?'up':'dn'}">${d>0?'▲ +':'▼ '}${nf(d,0)} mil M</span>`;
- const rows=gs.map(g=>{const y0=st(g),a=net[ix(y0)],b=net[ix(g.to)],ta=tot[ix(y0)],tb=tot[ix(g.to)];
-  return `<tr><td class="g"><i style="background:${g.c}"></i>${g.n}${y0!==g.from-1?` <span style="color:var(--muted);font-weight:500">(desde ${y0})</span>`:''}</td><td>${fmt(a)}</td><td>${fmt(b)}${g.to===2026?'*':''}</td><td>${ch(b-a)}</td><td>${ch(tb-ta)}</td></tr>`}).join('');
- document.getElementById('tab-dneta').innerHTML=gs.length?`<thead><tr><th>Gobierno</th><th>Recibió</th><th>Dejó</th><th>Cambio</th><th>Cambio deuda total</th></tr></thead><tbody>${rows}</tbody>`:'';
+ const rows=gs.map(g=>{const y0=st(g),a=net[ix(y0)],b=net[ix(g.to)];
+  return `<tr><td class="g"><i style="background:${g.c}"></i>${g.n}${y0!==g.from-1?` <span style="color:var(--muted);font-weight:500">(desde ${y0})</span>`:''}</td><td>${fmt(a)}</td><td>${fmt(b)}${g.to===2026?'*':''}</td><td>${ch(b-a)}</td></tr>`}).join('');
+ document.getElementById('tab-dneta').innerHTML=gs.length?`<thead><tr><th>Gobierno</th><th>Recibió</th><th>Dejó</th><th>Cambio</th></tr></thead><tbody>${rows}</tbody>`:'';
 }
 
 function table(){
