@@ -190,10 +190,10 @@ const nf=(v,d=1)=>v.toLocaleString('es-AR',{minimumFractionDigits:d,maximumFract
 const pct=v=>nf(v)+'%';
 let A=2012,B=2026;
 
-const INFL=[-0.7,-1.5,41.0,3.7,6.1,12.3,9.8,25.7,23.0,15.0,25.1,22.8,25.6,26.6,38.0,26.9,41.0,24.8,47.6,53.8,36.1,50.9,94.8,211.4,117.8,31.5,33.1];
+const INFL=[-0.7,-1.5,41.0,3.7,6.1,12.3,9.8,25.7,23.0,15.0,25.1,22.8,25.6,26.6,38.0,26.9,41.0,24.8,47.6,53.8,36.1,50.9,94.8,211.4,117.8,31.5,31.9];
 const INFL1999=-1.8;
 const FIN=[-2.4,-3.2,-1.5,0.4,2.2,1.5,1.4,0.9,1.1,-0.5,0.2,-1.3,-2.0,-1.9,-2.5,-5.1,-5.8,-5.9,-4.9,-3.8,-8.4,-4.5,-4.2,-6.1,0.3,0.2,0.4];
-const PRI=[1.0,0.5,0.7,2.3,3.9,3.7,3.5,2.9,3.1,1.5,1.7,0.2,-0.2,-0.7,-0.9,-3.8,-4.2,-3.8,-2.3,-0.4,-6.4,-3.0,-2.4,-2.9,1.8,1.4,1.4];
+const PRI=[1.0,0.5,0.7,2.3,3.9,3.7,3.5,2.9,3.1,1.5,1.7,0.2,-0.2,-0.7,-0.9,-3.8,-4.2,-3.8,-2.3,-0.4,-6.4,-3.0,-2.4,-2.9,1.8,1.4,1.5];
 const INT=PRI.map((p,i)=>Math.round((p-FIN[i])*10)/10);
 const DEBT=[
  {from:2000,to:2001,k:'ok',t:'Al día (hasta dic-2001)',ts:'Al día'},
@@ -216,7 +216,7 @@ const CH=[
 {id:'fis',b:'estado',def:1,t:'Balanza fiscal',s:'Resultado del Sector Público Nacional, % del PBI',type:'bars',why:true,
  key:'<span><i style="background:var(--ink)"></i>Financiero (con intereses)</span><span>◆ Primario (sin intereses)</span>',
  yf:v=>v+'%',
- foot:['<strong>Fuente:</strong> IARAF (financiero 2000–14), Ministerio de Economía / Chequeado (desde 2015). 2026: enero–octubre.','Primario 2000–2003, 2010 y 2013–14: serie oficial de la época, sin verificar.']},
+ foot:['<strong>Fuente:</strong> IARAF (financiero 2000–14), Ministerio de Economía / Chequeado (desde 2015). 2026: enero–noviembre.','Primario 2000–2003, 2010 y 2013–14: serie oficial de la época, sin verificar.']},
 {id:'emi',b:'estado',t:'Emisión para financiar al Tesoro',s:'Adelantos transitorios + utilidades del BCRA al Tesoro, % del PBI',type:'vbars',
  series:[{v:[0,0,null,null,null,null,null,null,1.2,1.2,1.2,1.2,2.3,null,3.2,3.0,1.8,null,0.1,2.4,7.4,4.6,1.1,0.9,0,0,0],f:v=>nf(v)}],yf:v=>v+'%',yMin0:true,
  foot:['<strong>Fuente:</strong> Cohen/IAE (2008–12, 2015–19), Ecolatina (2014, 2020–22), BCRA (2023). 2008–11: promedio anual del período.','2000–01: prohibido por la convertibilidad. Sin dato 2002–07, 2013 y 2017. Desde 2024 el BCRA no financia al Tesoro.']},
@@ -231,11 +231,11 @@ const CH=[
  key:'<span><i style="background:#2e9e5b"></i>Al día</span><span><i style="background:#e0a030"></i>Reestructurada, pero ~7% de bonistas (holdouts) sin cobrar</span><span><i style="background:#c62828"></i>Default</span>',
  yf:v=>v,foot:['<strong>Fuente:</strong> cronología de canjes y defaults (detalle en FUENTES.md).']},
 {id:'rp',b:'estado',t:'Riesgo país',s:'Puntos básicos al cierre del año (EMBI)',type:'line',
- series:[{v:[766,4404,6303,5631,4702,503,215,410,1704,660,496,925,991,808,719,438,455,351,817,1744,1368,1688,2213,1906,635,571,960],f:v=>v.toLocaleString('es-AR')}],yf:v=>v.toLocaleString('es-AR'),yMin0:true,
- foot:['<strong>Fuente:</strong> JP Morgan EMBI, cierres anuales (tasometro.com.ar). 2026: último dato de noviembre.','Más alto = el mercado le cobra más interés a Argentina por miedo a que no pague.']},
+ series:[{v:[766,4404,6303,5631,4702,503,215,410,1704,660,496,925,991,808,719,438,455,351,817,1744,1368,1688,2213,1906,635,571,792],f:v=>v.toLocaleString('es-AR')}],yf:v=>v.toLocaleString('es-AR'),yMin0:true,
+ foot:['<strong>Fuente:</strong> JP Morgan EMBI, cierres anuales (tasometro.com.ar). 2026: 24 de diciembre.','Más alto = el mercado le cobra más interés a Argentina por miedo a que no pague.']},
 {id:'res',b:'estado',t:'Reservas del BCRA',s:'Reservas brutas al cierre del año, miles de millones de US$',type:'line',
- series:[{v:[34.2,15.2,10.5,14.1,19.6,28.1,32.0,46.2,46.4,48.0,52.1,46.4,43.3,30.6,31.4,25.6,39.3,55.1,65.8,44.8,39.4,39.7,44.6,23.1,29.6,41.2,48.8],f:v=>nf(v,1)}],yf:v=>v,yMin0:true,
- foot:['<strong>Fuente:</strong> BCRA vía Wikipedia (2000–19), prensa con datos del BCRA (2022, 2023, 2025, 2026: 24-nov). 2020, 2021 y 2024 sin verificar.','Brutas: incluyen préstamos, swaps y encajes que no son del BCRA. Las netas son mucho menores.']},
+ series:[{v:[34.2,15.2,10.5,14.1,19.6,28.1,32.0,46.2,46.4,48.0,52.1,46.4,43.3,30.6,31.4,25.6,39.3,55.1,65.8,44.8,39.4,39.7,44.6,23.1,29.6,41.2,53.0],f:v=>nf(v,1)}],yf:v=>v,yMin0:true,
+ foot:['<strong>Fuente:</strong> BCRA vía Wikipedia (2000–19), prensa con datos del BCRA (2022, 2023, 2025, 2026: 24-dic). 2020, 2021 y 2024 sin verificar.','Brutas: incluyen préstamos, swaps y encajes que no son del BCRA. Las netas son mucho menores.']},
 {id:'tam',b:'estado',t:'Tamaño del Estado',s:'% del PBI',type:'line',
  key:'<span><i style="background:var(--ink);height:4px"></i><b>Gasto público</b> (lo que gasta el Estado)</span><span><i style="background:#ff6b6b;height:4px"></i><b style="color:#ff6b6b">Impuestos</b> (presión tributaria)</span>',
  series:[{v:[null,35.6,null,null,27,null,null,null,34.3,null,null,null,null,null,null,null,47,null,null,43.5,47.4,42.8,42.3,41.6,35.6,null,null],f:v=>nf(v,1)+'%',col:'var(--ink)'},
@@ -245,29 +245,29 @@ const CH=[
 {id:'infl',b:'precios',def:1,t:'Inflación',s:'IPC, diciembre a diciembre',type:'line',indec:true,table:true,
  key:'<span><i style="background:var(--ink);height:3px"></i>Inflación (fuentes confiables)</span><span><i style="border-top:2px dotted var(--muted);height:0"></i>Lo que decía el INDEC intervenido</span>',
  series:[{v:INFL,f:pct,breaks:[2007,2011,2013,2017]},{v:[...N(7),8.5,7.2,7.7,10.9,9.5,10.8,10.9,23.9,...N(12)],f:v=>nf(v),official:true,below:true}],yf:v=>v+'%',
- foot:['<strong>Fuente:</strong> INDEC (2000–06 y desde 2017). 2007–10: IPC de G. Bevacqua, ex técnica del INDEC; 2011–12: IPC-Congreso; 2013–16: IPC-CABA.','Línea gris punteada: la cifra oficial de esos años, solo para comparar. 2026: interanual a octubre.']},
+ foot:['<strong>Fuente:</strong> INDEC (2000–06 y desde 2017). 2007–10: IPC de G. Bevacqua, ex técnica del INDEC; 2011–12: IPC-Congreso; 2013–16: IPC-CABA.','Línea gris punteada: la cifra oficial de esos años, solo para comparar. 2026: interanual a noviembre.']},
 {id:'bre',b:'precios',t:'Brecha cambiaria',s:'Cuánto más caro estaba el dólar blue que el oficial, promedio anual',type:'line',
  series:[{v:[...N(11),4.2,28.1,62.9,54.1,51.6,1.7,1.1,0,3.3,65.8,69.5,84.5,99.0,27.1,4.0,1.0],f:v=>nf(v,0)+'%'}],yf:v=>v+'%',yMin0:true,
  foot:['<strong>Fuente:</strong> cálculo propio con promedios anuales de blue y oficial (valordolarblue.ar / ArgentinaDatos).','Hasta 2010 no había cepo ni brecha relevante. Una brecha alta = cepo.']},
 {id:'real',b:'precios',def:1,t:'Poder de compra del salario',s:'Salario real de todos los asalariados (registrados y en negro)',type:'line',indec:true,rebase:true,
- series:[{v:[100.1,100.0,75.6,77.6,79.7,85.5,94.4,94.8,101.4,102.3,105.0,115.0,121.9,121.5,122.8,125.7,118.2,119.8,109.6,98.7,97.3,96.0,92.8,80.9,82.0,93.7,98.2],f:v=>nf(v,0),breaks:[2001,2016]}],yf:v=>nf(v,0),
- foot:['<strong>Cálculo propio:</strong> registrados (RIPTE) y no registrados (índice de salarios INDEC), ajustados por inflación y ponderados por el peso de cada grupo ese año (EPH: de 49% en negro en 2003 a ~36% hoy). El primer año del período elegido = 100.','2000: solo registrados; 2001–02 con el peso de 2003. Los no registrados se publican con 5 meses de rezago; 2015→16 sin dato.']},
+ series:[{v:[100.1,100.0,75.6,77.6,79.7,85.5,94.4,94.8,101.4,102.3,105.0,115.0,121.9,121.5,122.8,125.7,118.2,119.8,109.6,98.7,97.3,96.0,92.8,80.9,82.0,93.7,96.4],f:v=>nf(v,0),breaks:[2001,2016]}],yf:v=>nf(v,0),
+ foot:['<strong>Cálculo propio:</strong> registrados (RIPTE) y no registrados (índice de salarios INDEC), ajustados por inflación y ponderados por el peso de cada grupo ese año (EPH: de 49% en negro en 2003 a ~36% hoy). El primer año del período elegido = 100.','2000: solo registrados; 2001–02 con el peso de 2003. Los no registrados se publican con 5 meses de rezago; 2015→16 sin dato. 2026: registrados a octubre; no registrados, salarios de mayo.']},
 {id:'sal',b:'precios',t:'Salario en dólares',s:'US$ por mes: salario registrado (RIPTE) ÷ dólar libre, diciembre',type:'line',
- series:[{v:[885,871,267,355,371,453,547,648,761,794,976,1056,998,874,854,1129,1217,1384,859,636,403,493,561,472,978,1068,1313],f:v=>v.toLocaleString('es-AR')}],yf:v=>v.toLocaleString('es-AR'),yMin0:true,
- foot:['<strong>Fuente:</strong> RIPTE; dólar oficial hasta 2010 (1 a 1 hasta 2001), blue desde 2011. 2026: septiembre.','Mide salario vs. tipo de cambio, no poder de compra.']},
+ series:[{v:[885,871,267,355,371,453,547,648,761,794,976,1056,998,874,854,1129,1217,1384,859,636,403,493,561,472,978,1068,1326],f:v=>v.toLocaleString('es-AR')}],yf:v=>v.toLocaleString('es-AR'),yMin0:true,
+ foot:['<strong>Fuente:</strong> RIPTE; dólar oficial hasta 2010 (1 a 1 hasta 2001), blue desde 2011. 2026: octubre.','Mide salario vs. tipo de cambio, no poder de compra.']},
 
 {id:'pbi',b:'actividad',def:1,t:'PBI per cápita',s:'Producción por habitante, a precios constantes',type:'line',rebase:true,
- series:[{v:[98.1,92.7,81.8,88.0,95.0,102.4,109.4,118.1,121.7,113.3,123.5,129.5,126.9,128.6,124.1,126.2,122.3,124.6,120.4,117.2,105.0,115.7,122.3,120.0,118.1,122.8,125.0],f:v=>nf(v,0)}],yf:v=>nf(v,0),
- foot:['<strong>Cálculo propio:</strong> crecimiento del PBI (INDEC; 2000–02 y 2026: FMI) menos crecimiento de la población. El primer año del período elegido = 100.','2026: proyección del FMI (+2,1%).']},
+ series:[{v:[98.1,92.7,81.8,88.0,95.0,102.4,109.4,118.1,121.7,113.3,123.5,129.5,126.9,128.6,124.1,126.2,122.3,124.6,120.4,117.2,105.0,115.7,122.3,120.0,118.1,122.8,123.7],f:v=>nf(v,0)}],yf:v=>nf(v,0),
+ foot:['<strong>Cálculo propio:</strong> crecimiento del PBI (INDEC; 2000–02 y 2026: FMI) menos crecimiento de la población. El primer año del período elegido = 100.','2026: proyección del FMI de diciembre (+1,0%; en octubre era +2,1%).']},
 {id:'inv',b:'actividad',t:'Inversión privada',s:'Inversión en maquinaria, construcción y otros activos fijos, % del PBI',type:'vbars',
  series:[{v:[...N(4),14.2,15.0,15.5,16.6,16.4,12.7,13.7,14.3,13.5,13.6,13.2,12.8,11.9,12.3,12.8,11.8,12.7,15.2,15.2,16.1,14.8,14.9,null],f:v=>nf(v)}],yf:v=>v+'%',yMin0:true,
  foot:['<strong>Fuente:</strong> INDEC, formación bruta de capital fijo, "resto de sectores": todo lo que no invierten Nación, provincias y municipios. El INDEC la calcula por diferencia e incluye empresas y bancos públicos.','2026: sin dato todavía, porque el INDEC publica esta apertura una vez por año. 2024 y 2025: provisorio y preliminar. Antes de 2004 no hay serie.','Mide el peso de la inversión en la economía, a precios de cada año: puede cambiar porque se mueven los precios relativos o el PBI, no solo la cantidad invertida.']},
 {id:'des',b:'actividad',def:1,t:'Desempleo',s:'% de la población activa',type:'line',
- series:[{v:[14.7,18.3,17.8,14.5,12.1,10.1,8.7,7.5,7.3,8.4,7.3,6.7,6.9,6.4,6.9,5.9,7.6,7.2,9.1,8.9,11.0,7.0,6.3,5.7,6.4,7.5,7.9],f:v=>nf(v,1)+'%',breaks:[2003]}],yf:v=>v+'%',yMin0:true,
- foot:['<strong>Fuente:</strong> INDEC, EPH. 2000–02: onda octubre; desde 2003: 4º trimestre (2015: 3º; 2026: 2º).','2002–03 cuentan como ocupados a quienes cobraban planes Jefes de Hogar. 2006–08, 2011–14, 2016–18 y 2021: sin verificar en esta compilación.']},
+ series:[{v:[14.7,18.3,17.8,14.5,12.1,10.1,8.7,7.5,7.3,8.4,7.3,6.7,6.9,6.4,6.9,5.9,7.6,7.2,9.1,8.9,11.0,7.0,6.3,5.7,6.4,7.5,8.3],f:v=>nf(v,1)+'%',breaks:[2003]}],yf:v=>v+'%',yMin0:true,
+ foot:['<strong>Fuente:</strong> INDEC, EPH. 2000–02: onda octubre; desde 2003: 4º trimestre (2015: 3º; 2026: 3º).','2002–03 cuentan como ocupados a quienes cobraban planes Jefes de Hogar. 2006–08, 2011–14, 2016–18 y 2021: sin verificar en esta compilación.']},
 {id:'inf',b:'actividad',t:'Informalidad laboral',s:'% de asalariados sin aportes jubilatorios',type:'line',
- series:[{v:[null,null,null,49.4,48.4,46.6,43.7,40.3,37.0,36.2,35.1,34.3,34.3,33.7,33.5,32.7,33.6,33.9,34.5,35.1,30.2,32.6,36.7,36.3,36.2,36.8,37.9],f:v=>nf(v,1)+'%'}],yf:v=>v+'%',yMin0:true,
- foot:['<strong>Fuente:</strong> INDEC, EPH continua (vía datos.gob.ar), promedio de los trimestres de cada año. 2003: desde el 2º trimestre; 2026: 1º y 2º.','2020: la caída es por la pandemia (los informales perdieron el trabajo primero), no por formalización.']},
+ series:[{v:[null,null,null,49.4,48.4,46.6,43.7,40.3,37.0,36.2,35.1,34.3,34.3,33.7,33.5,32.7,33.6,33.9,34.5,35.1,30.2,32.6,36.7,36.3,36.2,36.8,37.7],f:v=>nf(v,1)+'%'}],yf:v=>v+'%',yMin0:true,
+ foot:['<strong>Fuente:</strong> INDEC, EPH continua (vía datos.gob.ar), promedio de los trimestres de cada año. 2003: desde el 2º trimestre; 2026: 1º a 3º.','2020: la caída es por la pandemia (los informales perdieron el trabajo primero), no por formalización.']},
 
 {id:'pob',b:'social',def:1,t:'Pobreza e indigencia',s:'% de personas',type:'line',indec:true,
  key:'<span><i style="background:var(--ink);height:3px"></i>Pobreza</span><span><i style="border-top:2px dashed var(--ink);height:0"></i>Indigencia</span>',
@@ -284,11 +284,11 @@ const CH=[
  foot:['<strong>Fuente:</strong> LICIP – Universidad Di Tella. Arranca en 2008.','Hasta 2018: medición de julio; desde 2019: promedios anuales. Sin dato 2020 ni 2024.']},
 
 {id:'soja',b:'contexto',t:'Precio de la soja',s:'US$ por tonelada, promedio anual',type:'line',
- series:[{v:[183,169,189,233,277,223,217,317,453,379,385,484,538,517,458,347,363,359,343,327,350,505,570,520,405,381,null],f:v=>nf(v,0)}],yf:v=>v,yMin0:true,
- foot:['<strong>Fuente:</strong> FMI, precio internacional de la soja (vía FRED). 2026: sin promedio anual todavía.','Desde 2024 la soja baja pero los términos de intercambio suben: pesa cada vez más la energía.']},
+ series:[{v:[183,169,189,233,277,223,217,317,453,379,385,484,538,517,458,347,363,359,343,327,350,505,570,520,405,381,434],f:v=>nf(v,0)}],yf:v=>v,yMin0:true,
+ foot:['<strong>Fuente:</strong> FMI, precio internacional de la soja (vía FRED). 2026: enero–noviembre.','Entre 2023 y 2025 la soja bajó 27% y los términos de intercambio subieron 2%: pesa cada vez más la energía.']},
 {id:'tot',b:'contexto',t:'Términos de intercambio',s:'Precio de lo que exporta Argentina vs. lo que importa (2004 = 100)',type:'line',
- series:[{v:[...N(4),100,97.0,101.3,107.6,120.6,121.6,125.1,138.8,144.7,135.2,132.6,126.3,134.2,130.2,131.4,130.5,131.3,144.0,143.9,138.0,135.4,140.5,null],f:v=>nf(v,0)}],yf:v=>v,
- foot:['<strong>Fuente:</strong> INDEC, índice de términos del intercambio. 2025: enero–noviembre.','Incluye soja, maíz, petróleo, etc.: mide si el mundo pagaba bien lo que vende Argentina. Más alto = viento a favor.']}
+ series:[{v:[...N(4),100,97.0,101.3,107.6,120.6,121.6,125.1,138.8,144.7,135.2,132.6,126.3,134.2,130.2,131.4,130.5,131.3,144.0,143.9,138.0,135.4,140.9,146.6],f:v=>nf(v,0)}],yf:v=>v,
+ foot:['<strong>Fuente:</strong> INDEC, índice de términos del intercambio. 2026: promedio del 1º y 2º trimestre.','Incluye soja, maíz, petróleo, etc.: mide si el mundo pagaba bien lo que vende Argentina. Más alto = viento a favor.']}
 ];
 
 /* ---------- eventos de analítica (GoatCounter) ---------- */

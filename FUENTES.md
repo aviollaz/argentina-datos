@@ -2,7 +2,7 @@
 
 Todos los valores de la página están en `datos.csv` (formato largo: `indicador, anio, valor, unidad, fuente`). Este archivo explica de dónde sale cada serie, cómo se calculó y qué limitaciones tiene.
 
-Compilado el 30 de noviembre de 2026. Los datos de 2026 son parciales. Los valores sin verificar están marcados como tales en la columna `fuente` de `datos.csv`.
+Compilado el 30 de noviembre de 2026; datos de 2026 actualizados el 24 de diciembre de 2026. Los datos de 2026 son parciales. Los valores sin verificar están marcados como tales en la columna `fuente` de `datos.csv`.
 
 ## Asignación de años a gobiernos
 
@@ -33,7 +33,7 @@ Variación del IPC de diciembre a diciembre.
 - 2011–2012: IPC-Congreso.
 - 2013–2016: IPC de la Ciudad de Buenos Aires.
 - 2017–2025: INDEC, IPC nacional.
-- 2026: interanual a octubre.
+- 2026: interanual a noviembre.
 - 1999 (usado como "recibió" de De la Rúa): −1,8%, INDEC.
 
 ## Pobreza e indigencia (`pobreza`, `indigencia`)
@@ -57,11 +57,11 @@ Porcentaje de personas bajo la línea de pobreza / indigencia en aglomerados urb
 Cálculo propio para cubrir registrados y no registrados:
 
 1. **Registrados:** RIPTE de diciembre (`ripte_dic`) dividido por el nivel de precios de diciembre.
-2. **No registrados:** índice de salarios del INDEC, sector privado no registrado (`salario_no_registrado_indice_dic`). El INDEC lo publica con ~5 meses de rezago, así que se deflacta con el nivel de precios de 5 meses antes (julio del mismo año; 2015: mayo; 2026: marzo).
+2. **No registrados:** índice de salarios del INDEC, sector privado no registrado (`salario_no_registrado_indice_dic`). El INDEC lo publica con ~5 meses de rezago, así que se deflacta con el nivel de precios de 5 meses antes (julio del mismo año; 2015: mayo; 2026: mayo).
 3. **Empalme:** la serie vieja (hasta oct-2015) y la nueva (desde oct-2016) no se solapan. Se supuso que los no registrados subieron lo mismo que el RIPTE entre dic-2015 y dic-2016.
 4. **Nivel de precios:** se encadena la serie `inflacion` (alternativa en 2007–2016) y, desde 2017, el IPC nacional del INDEC mensual (datos.gob.ar `148.3_INIVELNAL_DICI_M_26`).
 5. **Combinación:** cada año se pondera por el peso de cada grupo entre los asalariados según la EPH (`informalidad_asalariados`, promedio anual): peso no registrados = informalidad de ese año, peso registrados = el resto. Va de 49,4% en negro en 2003 a ~36–38% en 2022–2026. 2001–2002 usan el peso de 2003 (la EPH continua empieza en 2003). Cada componente con 2001 = 100; 2000 solo incluye registrados. Antes se usaba un peso fijo 64/36; el cambio baja ~1 punto el índice de 2003–2007 y casi no mueve el resto. 2026: se ajustó con la diferencia entre grupos de 2025, porque registrados y no registrados están a meses distintos.
-6. **2026:** registrados a julio; no registrados a agosto (= salarios de marzo).
+6. **2026:** registrados a octubre; no registrados a octubre (= salarios de mayo). El índice no registrado de octubre se calculó con el de agosto y las variaciones mensuales publicadas, redondeadas a un decimal. El RIPTE se toma de la Secretaría de Trabajo: la copia de datos.gob.ar repite en agosto de 2026 el valor de junio.
 
 Limitación: los niveles de 2007–2016 dependen de qué inflación alternativa se use. La recuperación de los no registrados en 2025–2026 fue cuestionada por un cambio en el cuestionario de la EPH a fines de 2023.
 
@@ -81,7 +81,7 @@ Sector Público Nacional, % del PBI. Primario = antes de pagar intereses; financ
 
 Desde 2015 la serie excluye (1) y (2). Ejemplo: el déficit primario de 2015 es 1,8% del PBI con esas rentas y 3,8% sin ellas. No se dispone de una serie anual verificada 2007–2014 sin esas rentas, por eso en la página esos años van rayados.
 
-Fuentes: IARAF (financiero 2000–2014), Ministerio de Economía y Chequeado (desde 2015), BCRA (primario 2004–2006). Algunos primarios (2000–2003, 2010, 2013–2014) son de la serie oficial de la época y no fueron verificados en esta compilación. 2026: enero–octubre.
+Fuentes: IARAF (financiero 2000–2014), Ministerio de Economía y Chequeado (desde 2015), BCRA (primario 2004–2006). Algunos primarios (2000–2003, 2010, 2013–2014) son de la serie oficial de la época y no fueron verificados en esta compilación. 2026: enero–noviembre.
 
 ## Deuda (`estado_deuda`)
 
@@ -100,7 +100,7 @@ Fuentes: IARAF (financiero 2000–2014), Ministerio de Economía y Chequeado (de
 
 En la página, los gráficos se agrupan en bloques. Por defecto se muestran: balanza fiscal, deuda (¿se pagaba?), inflación, poder de compra del salario, PBI per cápita, desempleo, pobreza e indigencia, y homicidios. El resto se activa desde el panel "Gráficos".
 
-- **PBI per cápita (`pbi_per_capita`, `pbi_crecimiento`):** crecimiento real del PBI menos crecimiento de la población, encadenado. 2023–2025 de INDEC; 2000–2022 vía FMI; 2026 es proyección del FMI. En la página se rebasa al primer año del período elegido.
+- **PBI per cápita (`pbi_per_capita`, `pbi_crecimiento`):** crecimiento real del PBI menos crecimiento de la población, encadenado. 2023–2025 de INDEC; 2000–2022 vía FMI; 2026 es proyección del FMI (diciembre de 2026: +1,0%). En la página se rebasa al primer año del período elegido.
 - **Desempleo (`desempleo`):** INDEC, EPH. 2000–2002 corresponde a la onda de octubre (EPH puntual) y desde 2003 al 4º trimestre (EPH continua): hay corte de serie. En 2002–2003 los beneficiarios del plan Jefes de Hogar cuentan como ocupados. Varios años sin verificar (ver la columna fuente).
 - **Homicidios (`homicidios`):** víctimas de homicidio doloso cada 100.000 habitantes, SNIC. Es un registro administrativo y existe para todo el período (salvo 2001 en esta compilación). Reemplaza como indicador principal a la encuesta de victimización, que tiene cortes de serie.
 - **Emisión para financiar al Tesoro (`emision_al_tesoro`):** adelantos transitorios más transferencia de utilidades del BCRA al Tesoro, % del PBI. Fuentes distintas según el año (Cohen/IAE, Ecolatina, BCRA). 2008–2011 es un promedio del período, no un dato por año. Sin dato 2002–2007, 2013 y 2017.
@@ -118,7 +118,7 @@ En la página, los gráficos se agrupan en bloques. Por defecto se muestran: bal
   - Desde 2019 el INDEC cuenta como gobierno a las obras sociales de empleados públicos.
   - Es un porcentaje del PBI a precios de cada año: no mide el volumen invertido.
 - **Términos de intercambio (`terminos_de_intercambio`):** precios de exportación sobre precios de importación (INDEC, 2004=100). Se eligió en lugar del precio de la soja porque incluye todo lo que exporta Argentina (granos, petróleo, minería), así que sigue siendo relevante si cambia la canasta exportadora. Es un índice Paasche: cada producto pesa según cuánto se exporta de él en cada período, así que el peso de la energía crece solo si crecen sus exportaciones.
-- **Precio de la soja (`precio_soja`):** precio internacional en US$ por tonelada, promedio anual (FMI, Global price of Soybeans, serie PSOYBUSDA de FRED). Se muestra junto a términos de intercambio para ver cuánto del viento a favor o en contra venía de la soja. 2026 sin promedio anual todavía.
+- **Precio de la soja (`precio_soja`):** precio internacional en US$ por tonelada, promedio anual (FMI, Global price of Soybeans, serie PSOYBUSDA de FRED). Se muestra junto a términos de intercambio para ver cuánto del viento a favor o en contra venía de la soja. 2026: promedio enero–noviembre.
 
 ## Datos tomados de memoria (a verificar)
 
