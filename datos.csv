@@ -134,7 +134,7 @@ salario_no_registrado_indice_dic,2025,8672.31,índice (base de cada serie),"INDE
 salario_no_registrado_indice_dic,2026,11885.7,índice (base de cada serie),"INDEC, índice de salarios, sector privado no registrado, octubre de 2026: índice de agosto (12.005,54; datos.gob.ar 149.1_SOR_PRIADO_OCTU_0_28) por las variaciones publicadas de septiembre (−0,8%) y octubre (−0,2%)"
 salario_real_combinado,2000,100.1,"índice, 2001=100",Cálculo propio: RIPTE real y salario no registrado real ponderados por la informalidad de cada año (ver FUENTES.md)
 salario_real_combinado,2001,100.0,"índice, 2001=100",Cálculo propio: RIPTE real y salario no registrado real ponderados por la informalidad de cada año (ver FUENTES.md)
-salario_real_combinado,2002,75.6,"índice, 2001=100",Cálculo propio: RIPTE real y salario no registrado real ponderados por la informalidad de cada año (ver FUENTES.md)
+salario_real_combinado,2002,72.3,"índice, 2001=100",Cálculo propio: RIPTE real y salario no registrado real ponderados por la informalidad de cada año (ver FUENTES.md)
 salario_real_combinado,2003,77.6,"índice, 2001=100",Cálculo propio: RIPTE real y salario no registrado real ponderados por la informalidad de cada año (ver FUENTES.md)
 salario_real_combinado,2004,79.7,"índice, 2001=100",Cálculo propio: RIPTE real y salario no registrado real ponderados por la informalidad de cada año (ver FUENTES.md)
 salario_real_combinado,2005,85.5,"índice, 2001=100",Cálculo propio: RIPTE real y salario no registrado real ponderados por la informalidad de cada año (ver FUENTES.md)
@@ -434,18 +434,20 @@ emision_al_tesoro,2009,1.2,% del PBI,Cohen/IAE: promedio anual 2008–2011 (no h
 emision_al_tesoro,2010,1.2,% del PBI,Cohen/IAE: promedio anual 2008–2011 (no hay dato por año)
 emision_al_tesoro,2011,1.2,% del PBI,Cohen/IAE: promedio anual 2008–2011 (no hay dato por año)
 emision_al_tesoro,2012,2.3,% del PBI,Cohen/IAE
-emision_al_tesoro,2014,3.2,% del PBI,Ecolatina
-emision_al_tesoro,2015,3.0,% del PBI,Cohen/IAE
-emision_al_tesoro,2016,1.8,% del PBI,Cohen/IAE
-emision_al_tesoro,2018,0.1,% del PBI,Cohen/IAE
-emision_al_tesoro,2019,2.4,% del PBI,Cohen/IAE
-emision_al_tesoro,2020,7.4,% del PBI,Ecolatina (sin uso de DEG)
-emision_al_tesoro,2021,4.6,% del PBI,Ecolatina (sin uso de DEG)
-emision_al_tesoro,2022,1.1,% del PBI,Ecolatina (sin uso de DEG)
-emision_al_tesoro,2023,0.9,% del PBI,"BCRA, Informe al Congreso 2023"
-emision_al_tesoro,2024,0,% del PBI,Sin adelantos ni utilidades al Tesoro
-emision_al_tesoro,2025,0,% del PBI,Sin adelantos ni utilidades al Tesoro
-emision_al_tesoro,2026,0,% del PBI,Sin adelantos ni utilidades al Tesoro
+emision_al_tesoro,2013,2.6,% del PBI,"BCRA, factores de explicación de la base monetaria: adelantos transitorios + transferencia de utilidades (datos.gob.ar 331.1) ÷ PBI del INDEC (4.4_OGP_2004_T_17)"
+emision_al_tesoro,2014,3.2,% del PBI,"BCRA, factores de explicación de la base monetaria: adelantos transitorios + transferencia de utilidades (datos.gob.ar 331.1) ÷ PBI del INDEC (4.4_OGP_2004_T_17)"
+emision_al_tesoro,2015,2.7,% del PBI,"BCRA, factores de explicación de la base monetaria: adelantos transitorios + transferencia de utilidades (datos.gob.ar 331.1) ÷ PBI del INDEC (4.4_OGP_2004_T_17)"
+emision_al_tesoro,2016,1.9,% del PBI,"BCRA, factores de explicación de la base monetaria: adelantos transitorios + transferencia de utilidades (datos.gob.ar 331.1) ÷ PBI del INDEC (4.4_OGP_2004_T_17)"
+emision_al_tesoro,2017,1.4,% del PBI,"BCRA, factores de explicación de la base monetaria: adelantos transitorios + transferencia de utilidades (datos.gob.ar 331.1) ÷ PBI del INDEC (4.4_OGP_2004_T_17)"
+emision_al_tesoro,2018,0.2,% del PBI,"BCRA, factores de explicación de la base monetaria: adelantos transitorios + transferencia de utilidades (datos.gob.ar 331.1) ÷ PBI del INDEC (4.4_OGP_2004_T_17)"
+emision_al_tesoro,2019,2.6,% del PBI,"BCRA, factores de explicación de la base monetaria: adelantos transitorios + transferencia de utilidades (datos.gob.ar 331.1) ÷ PBI del INDEC (4.4_OGP_2004_T_17)"
+emision_al_tesoro,2020,7.4,% del PBI,"BCRA, factores de explicación de la base monetaria: adelantos transitorios + transferencia de utilidades (datos.gob.ar 331.1) ÷ PBI del INDEC (4.4_OGP_2004_T_17)"
+emision_al_tesoro,2021,3.7,% del PBI,"BCRA, factores de explicación de la base monetaria: adelantos transitorios + transferencia de utilidades (datos.gob.ar 331.1) ÷ PBI del INDEC (4.4_OGP_2004_T_17)"
+emision_al_tesoro,2022,0.8,% del PBI,"BCRA, factores de explicación de la base monetaria: adelantos transitorios + transferencia de utilidades (datos.gob.ar 331.1) ÷ PBI del INDEC (4.4_OGP_2004_T_17)"
+emision_al_tesoro,2023,0.9,% del PBI,"BCRA, factores de explicación de la base monetaria: adelantos transitorios + transferencia de utilidades (datos.gob.ar 331.1) ÷ PBI del INDEC (4.4_OGP_2004_T_17)"
+emision_al_tesoro,2024,0,% del PBI,"BCRA, factores de explicación de la base monetaria: adelantos transitorios + transferencia de utilidades (datos.gob.ar 331.1) ÷ PBI del INDEC (4.4_OGP_2004_T_17)"
+emision_al_tesoro,2025,1.4,% del PBI,"BCRA, factores de explicación de la base monetaria: adelantos transitorios + transferencia de utilidades (datos.gob.ar 331.1) ÷ PBI del INDEC (4.4_OGP_2004_T_17)"
+emision_al_tesoro,2026,2.1,% del PBI,"BCRA, factores de explicación de la base monetaria: adelantos transitorios + transferencia de utilidades (datos.gob.ar 331.1) ÷ PBI del INDEC (4.4_OGP_2004_T_17). Giro de mayo; PBI del año proyectado"
 deuda_publica,2000,45.0,% del PBI,Secretaría de Finanzas (sin verificar)
 deuda_publica,2001,53.7,% del PBI,Secretaría de Finanzas vía Rodríguez (BCSF)
 deuda_publica,2002,166.4,% del PBI,Secretaría de Finanzas (sin verificar)

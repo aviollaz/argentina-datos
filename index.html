@@ -221,14 +221,18 @@ const N8=Array(8).fill(null);
 
 const N=n=>Array(n).fill(null);
 const BLOCKS=[['estado','Cuentas del Estado'],['precios','Precios y salarios'],['actividad','Actividad y empleo'],['social','Resultados sociales'],['contexto','Contexto externo']];
+const GIROS='2025 y 2026 son giros de ganancias del BCRA: $12 billones en abril de 2025 y $24,4 billones en mayo de 2026. El BCRA dice que no agregaron pesos a la calle, porque quedaron depositados o volvieron para cancelar deuda del Tesoro con el propio BCRA. Otros economistas los cuentan como financiamiento. Acá se cuentan igual que los de años anteriores.';
+const AJUSTES=['<strong>2021:</strong> no cuenta como ingreso los DEG que el FMI repartió por la pandemia ($427.401 millones). Con ellos, el déficit sería 3,6%.',
+ '<strong>2023:</strong> el 6,1% es el dato informado en enero de 2024. Incluía $2,9 billones de intereses que el Tesoro le pagó al propio sector público. La serie oficial actual ya no los cuenta y da 4,3%.',
+ '<strong>2024–26:</strong> se cuenta lo que se paga en efectivo. Los intereses de las Lecap y otras letras se suman a la deuda y no figuran como gasto. El FMI los estima en torno al 1,5% del PBI; otros cálculos dan más.'];
 const CH=[
 {id:'fis',b:'estado',def:1,t:'Balanza fiscal',s:'Resultado del Sector Público Nacional, % del PBI',type:'bars',why:true,
  key:'<span><i style="background:var(--ink)"></i>Financiero (con intereses)</span><span>◆ Primario (sin intereses)</span>',
  yf:v=>v+'%',
- foot:['<strong>Fuente:</strong> IARAF (financiero 2000–14), Ministerio de Economía / Chequeado (desde 2015). 2026: enero–noviembre.','Primario 2000–2003, 2010 y 2013–14: serie oficial de la época, sin verificar.']},
+ foot:['<strong>Fuente:</strong> IARAF (financiero 2000–14), Ministerio de Economía / Chequeado (desde 2015). 2026: enero–noviembre.','Primario 2000–2003, 2010 y 2013–14: serie oficial de la época, sin verificar.',...AJUSTES]},
 {id:'emi',b:'estado',t:'Emisión para financiar al Tesoro',s:'Adelantos transitorios + utilidades del BCRA al Tesoro, % del PBI',type:'vbars',
- series:[{v:[0,0,null,null,null,null,null,null,1.2,1.2,1.2,1.2,2.3,null,3.2,3.0,1.8,null,0.1,2.4,7.4,4.6,1.1,0.9,0,0,0],f:v=>nf(v)}],yf:v=>v+'%',yMin0:true,
- foot:['<strong>Fuente:</strong> Cohen/IAE (2008–12, 2015–19), Ecolatina (2014, 2020–22), BCRA (2023). 2008–11: promedio anual del período.','2000–01: prohibido por la convertibilidad. Sin dato 2002–07, 2013 y 2017. Desde 2024 el BCRA no financia al Tesoro.']},
+ series:[{v:[0,0,null,null,null,null,null,null,1.2,1.2,1.2,1.2,2.3,2.6,3.2,2.7,1.9,1.4,0.2,2.6,7.4,3.7,0.8,0.9,0,1.4,2.1],f:v=>nf(v)}],yf:v=>v+'%',yMin0:true,
+ foot:['<strong>Fuente:</strong> BCRA y PBI del INDEC (desde 2013); Cohen/IAE (2008–12; 2008–11 es el promedio del período). 2000–01: prohibido por la convertibilidad. Sin dato 2002–07.',GIROS]},
 {id:'deu',b:'estado',t:'Deuda pública',s:'Deuda bruta del Estado nacional, % del PBI',type:'line',
  series:[{v:[45.0,53.7,166.4,138.2,118.1,80.5,70.0,62.0,53.8,55.4,43.5,38.9,40.4,43.5,44.7,52.6,53.1,57.0,85.2,88.8,102.8,80.6,84.5,155.0,83.2,80.1,73.4],f:v=>nf(v,0)+'%'}],yf:v=>v+'%',yMin0:true,
  foot:['<strong>Fuente:</strong> Secretaría de Finanzas y FMI. Verificados: 2001, 2019, 2023, 2025 y 2026 (agosto); el resto, serie oficial sin verificar.','Los saltos de 2002 y 2023 son en buena parte por devaluación: la deuda en dólares pasa a pesar más frente a un PBI en pesos.']},
@@ -259,7 +263,7 @@ const CH=[
  series:[{v:[...N(11),4.2,28.1,62.9,54.1,51.6,1.7,1.1,0,3.3,65.8,69.5,84.5,99.0,27.1,4.0,1.0],f:v=>nf(v,0)+'%'}],yf:v=>v+'%',yMin0:true,
  foot:['<strong>Fuente:</strong> cálculo propio con promedios anuales de blue y oficial (valordolarblue.ar / ArgentinaDatos).','Hasta 2010 no había cepo ni brecha relevante. Una brecha alta = cepo.']},
 {id:'real',b:'precios',def:1,t:'Poder de compra del salario',s:'Salario real de todos los asalariados (registrados y en negro)',type:'line',indec:true,rebase:true,
- series:[{v:[100.1,100.0,75.6,77.6,79.7,85.5,94.4,94.8,101.4,102.3,105.0,115.0,121.9,121.5,122.8,125.7,118.2,119.8,109.6,98.7,97.3,96.0,92.8,80.9,82.0,93.7,96.4],f:v=>nf(v,0),breaks:[2001,2016]}],yf:v=>nf(v,0),
+ series:[{v:[100.1,100.0,72.3,77.6,79.7,85.5,94.4,94.8,101.4,102.3,105.0,115.0,121.9,121.5,122.8,125.7,118.2,119.8,109.6,98.7,97.3,96.0,92.8,80.9,82.0,93.7,96.4],f:v=>nf(v,0),breaks:[2001,2016]}],yf:v=>nf(v,0),
  foot:['<strong>Cálculo propio:</strong> registrados (RIPTE) y no registrados (índice de salarios INDEC), ajustados por inflación y ponderados por el peso de cada grupo ese año (EPH: de 49% en negro en 2003 a ~36% hoy). El primer año del período elegido = 100.','2000: solo registrados; 2001–02 con el peso de 2003. Los no registrados se publican con 5 meses de rezago; 2015→16 sin dato. 2026: registrados a octubre; no registrados, salarios de mayo.']},
 {id:'sal',b:'precios',t:'Salario en dólares',s:'US$ por mes: salario registrado (RIPTE) ÷ dólar libre, diciembre',type:'line',
  series:[{v:[885,871,267,355,371,453,547,648,761,794,976,1056,998,874,854,1129,1217,1384,859,636,403,493,561,472,978,1068,1326],f:v=>v.toLocaleString('es-AR')}],yf:v=>v.toLocaleString('es-AR'),yMin0:true,
@@ -298,6 +302,20 @@ const CH=[
 
 /* ---------- modo detallado: series mensuales y trimestrales (datos_detalle.csv) ---------- */
 const DET={
+ fis:{k:'resultado_financiero',s:'Resultado financiero (con intereses), suma de los últimos 12 meses, % del PBI',f:v=>(v>0?'+':'')+nf(v)+'%',cortes:[2015],cero:true,
+  foot:['<strong>Detallado:</strong> Ministerio de Economía, base caja, y PBI del INDEC (vía datos.gob.ar). Hasta septiembre de 2007, por trimestre. Últimos meses: el PBI todavía no publicado se proyecta.','Cada punto suma 12 meses, así que durante el primer año de un gobierno todavía incluye meses del anterior.',AJUSTES[0],'<strong>2023:</strong> acá da 4,3%; en el modo anual, 6,1%. El anual muestra el dato informado en enero de 2024, que incluía $2,9 billones de intereses que el Tesoro le pagó al propio sector público. La serie oficial actual ya no los cuenta.',AJUSTES[2]]},
+ emi:{k:'emision_al_tesoro',s:'Adelantos transitorios + utilidades del BCRA al Tesoro, suma de los últimos 12 meses, % del PBI',f:v=>nf(v)+'%',cortes:[],
+  foot:['<strong>Detallado:</strong> BCRA y PBI del INDEC. Empieza en diciembre de 2013 porque la fuente mensual no trae las utilidades anteriores.','Cada punto suma 12 meses: un giro grande se ve como un escalón que dura un año.',GIROS]},
+ bre:{k:'brecha_cambiaria',s:'Cuánto más caro estaba el dólar blue que el oficial, promedio de cada mes',f:v=>nf(v,0)+'%',cortes:[],
+  foot:['<strong>Detallado:</strong> cálculo propio. Blue: ArgentinaDatos; oficial: datos.gob.ar hasta 2015 y ArgentinaDatos desde 2016. Empieza en noviembre de 2011, con el cepo; antes no había brecha relevante.','Hasta 2022 la fuente redondea el blue a pesos enteros. Con el dólar a menos de $15 (hasta 2015), un salto de pocos puntos puede ser solo redondeo.']},
+ real:{k:'salario_real_combinado',s:'Salario real de todos los asalariados, por mes (2007–2016: por trimestre)',f:v=>nf(v,0),cortes:[],base:'fin',
+  foot:['<strong>Cálculo propio:</strong> mismo método que el gráfico anual, con datos mensuales de RIPTE y de salarios no registrados (INDEC). El cierre del primer año del período elegido = 100.','2007–16: la inflación de cada año es la del gráfico anual, y el deflactor del PBI la reparte entre trimestres. Sin dato entre fines de 2015 y fines de 2016. Antes de diciembre de 2001: solo registrados.','Los no registrados se publican con unos 5 meses de rezago: el último dato usa sus salarios de 5 meses antes.']},
+ sal:{k:'salario_usd',s:'US$ por mes: salario registrado (RIPTE) ÷ dólar libre, promedio de cada mes',f:v=>v.toLocaleString('es-AR'),cortes:[2011],
+  foot:['<strong>Detallado:</strong> RIPTE; dólar oficial hasta 2010 (1 a 1 hasta 2001), blue desde 2011. Usa el dólar promedio del mes; el anual usa el del cierre de diciembre, por eso difieren un poco.','2011–15: la fuente redondea el blue a pesos enteros, así que los saltos cortos pueden ser redondeo.','Mide salario vs. tipo de cambio, no poder de compra.']},
+ pbi:{k:'pbi_per_capita',s:'Producción por habitante a precios constantes, por trimestre, sin estacionalidad',f:v=>nf(v,0),cortes:[],base:'prom',
+  foot:['<strong>Detallado:</strong> PBI desestacionalizado y población del INDEC (vía datos.gob.ar). El promedio del primer año del período elegido = 100.','Desde 2020 queda hasta 3% por debajo del anual: el INDEC y el FMI, que se usa en el anual, estiman distinta población.']},
+ pob:{k:'pobreza',k2:'indigencia',s:'% de personas, por semestre (2007–2015: un dato por año)',f:v=>nf(v)+'%',cortes:[2003,2007,2011.5,2016],key:true,
+  foot:['<strong>Detallado:</strong> INDEC, metodología vieja (2001–06); UCA-ODSA (2007–15, anual); INDEC, metodología nueva (desde el 2º semestre de 2016).','Son tres mediciones distintas: comparar tendencias, no niveles entre ellas.']},
  infl:{k:'inflacion',s:'Variación interanual, mes a mes (2007–2017: por trimestre)',f:pct,cortes:[2007,2017.9],
   foot:['<strong>Detallado:</strong> 2000–06: IPC del INDEC (Gran Buenos Aires). 2007–17: deflactor del PBI del INDEC, trimestral y nacional; mide los precios de todo lo que se produce, no solo lo que compra la gente. Desde diciembre de 2017: IPC nacional del INDEC.','Cada punto compara con el mismo período del año anterior, así que los primeros meses de un gobierno todavía reflejan sobre todo al anterior.','Desde 2017 el índice mantiene la misma canasta de consumo (encuesta de 2004), así que la serie es comparable de punta a punta. Existe una más reciente (2017–18) que todavía no se aplica.']},
  des:{k:'desempleo',s:'% de la población activa, por trimestre',f:v=>nf(v)+'%',cortes:[2003],
@@ -317,8 +335,8 @@ const TR=[2000,2002.003,2003.395,2007.94,2015.94,2019.94,2023.94,2027];
 const REEL=2011.94;
 const govT=t=>GOV[Math.max(0,TR.findIndex(x=>x>t)-1)];
 const MES=['ene','feb','mar','abr','may','jun','jul','ago','sep','oct','nov','dic'];
-const perT=p=>+p.slice(0,4)+(p[5]==='T'?(+p[6]-.5)/4:(+p.slice(5)-.5)/12);
-const perL=p=>p[5]==='T'?`${p[6]}º trim. ${p.slice(0,4)}`:`${MES[+p.slice(5)-1]} ${p.slice(0,4)}`;
+const perT=p=>+p.slice(0,4)+(p[5]==='T'?(+p[6]-.5)/4:p[5]==='S'?(+p[6]-.5)/2:(+p.slice(5)-.5)/12);
+const perL=p=>p[5]==='T'?`${p[6]}º trim. ${p.slice(0,4)}`:p[5]==='S'?`${p[6]}º sem. ${p.slice(0,4)}`:`${MES[+p.slice(5)-1]} ${p.slice(0,4)}`;
 let MODO='anual';try{if(localStorage.getItem('modo')==='detallado')MODO='detallado'}catch(e){}
 const DD={};
 const esDet=c=>MODO==='detallado'&&DET[c.id]&&DD[DET[c.id].k];
@@ -452,7 +470,7 @@ function frame(c,W,H,Ys,det){
   if(a<=b){const xa=x0+step*Ys.indexOf(a),w=step*(b-a+1);
    s+=`<rect x="${xa}" y="${y0}" width="${w}" height="${y1-y0}" fill="url(#h-${c.id})" style="color:var(--ink)"/>`;
    if(c.indec&&w>90)s+=`<text x="${xa+6}" y="${y0+14}" font-size="12" font-weight="700" fill="var(--warnb)">INDEC intervenido</text>`;
-   if(c.type==='bars'&&w>120)s+=`<text x="${xa+6}" y="${y1-8}" font-size="12" font-weight="700" fill="var(--warnb)">Inflado por ingresos no genuinos (ver abajo)</text>`}}
+   if(c.type==='bars'&&w>120)s+=`<text x="${xa+6}" y="${y1-8}" font-size="12" font-weight="700" fill="var(--warnb)">${w>290?'Inflado por ingresos no genuinos (ver abajo)':'Inflado (ver abajo)'}</text>`}}
  if(!c.noY)for(let v=Math.ceil(yMin/yStep-1e-9)*yStep;v<=yMax+1e-9;v+=yStep){const vv=Math.round(v*1000)/1000||0;
   s+=`<line x1="${x0}" x2="${x1}" y1="${Yp(vv)}" y2="${Yp(vv)}" stroke="${vv===0&&yMin<0?'var(--muted)':'var(--grid)'}"/>`;
   s+=`<text x="${x0-6}" y="${Yp(vv)+4}" text-anchor="end" font-size="12" fill="var(--muted)">${c.yf(vv)}</text>`}
@@ -543,36 +561,48 @@ function escala(vals,cero){
  const span=(hi-lo)||1,raw=span/5,mag=10**Math.floor(Math.log10(raw)),step=[1,2,2.5,5,10].map(m=>m*mag).find(x=>x>=raw);
  return {yMin:(lo<0&&-lo<step*.3)?lo-step*.08:Math.floor(lo/step)*step,yMax:Math.ceil((hi+span*.08)/step)*step,yStep:step}}
 
+function baseDet(c,a){const d=DET[c.id];if(!d.base)return null;
+ for(let y=a;y<=B;y++){const l=DD[d.k].filter(p=>+p.p.slice(0,4)===y);
+  if(l.length)return {y,v:d.base==='fin'?l[l.length-1].v:l.reduce((t,p)=>t+p.v,0)/l.length}}
+ return null}
+
 function detalle(c,W,H,Ys){
- const d=DET[c.id],t0=Ys[0],t1=Ys[Ys.length-1]+1,P=DD[d.k].filter(p=>p.t>=t0&&p.t<t1);
+ const d=DET[c.id],t0=Ys[0],t1=Ys[Ys.length-1]+1,bs=baseDet(c,t0);
+ const sel=k=>(DD[k]||[]).filter(p=>p.t>=t0&&p.t<t1).map(p=>bs?{...p,v:p.v/bs.v*100}:p);
+ const P=sel(d.k),P2=d.k2?sel(d.k2):[];
  if(!P.length)return {s:frame(c,W,H,Ys).s,pts:[]};
- const F=frame(c,W,H,Ys,escala(P.map(p=>p.v),c.yMin0||c.id==='infl'));let s=F.s;
- const pts=P.map(p=>({...p,x:F.x0+F.step*(p.t-t0),y:F.Yp(p.v)}));
- const paso=p=>p.p[5]==='T'?.25:1/12;
- for(let k=1;k<pts.length;k++){const a=pts[k-1],b=pts[k];
-  const gap=b.t-a.t>Math.max(paso(a),paso(b))*1.6||d.cortes.some(x=>a.t<x&&b.t>=x);
-  s+=`<line x1="${a.x}" y1="${a.y}" x2="${b.x}" y2="${b.y}" stroke="${gap?'var(--muted)':govT(b.t).c}" stroke-width="${gap?1.8:2.4}" ${gap?'stroke-dasharray="4 4"':''} stroke-linecap="round"/>`}
- const sep=(F.x1-F.x0)/pts.length;
- if(sep>7)pts.forEach(p=>{s+=`<circle cx="${p.x}" cy="${p.y}" r="${sep>14?3.6:2.4}" fill="${govT(p.t).c}" stroke="var(--card)" stroke-width="1"/>`});
- const et=(p,dy)=>{const lx=Math.min(Math.max(p.x,F.x0+20),F.x1-20);
-  s+=`<circle cx="${p.x}" cy="${p.y}" r="4" fill="${govT(p.t).c}" stroke="var(--card)" stroke-width="1.5"/><text x="${lx}" y="${p.y+dy}" text-anchor="middle" font-size="11.5" font-weight="700" fill="var(--ink)" paint-order="stroke" stroke="var(--card)" stroke-width="3">${d.f(p.v)}</text>`};
- const ult=pts[pts.length-1],mx=pts.reduce((a,b)=>b.v>a.v?b:a),mn=pts.reduce((a,b)=>b.v<a.v?b:a);
+ const F=frame(c,W,H,Ys,escala([...P,...P2].map(p=>p.v),c.yMin0||d.cero||c.id==='infl'));let s=F.s;
+ const pos=p=>({...p,x:F.x0+F.step*(p.t-t0),y:F.Yp(p.v)}),pts=P.map(pos),pts2=P2.map(pos);
+ const paso=p=>({T:.25,S:.5}[p.p[5]]||1/12);
  const lejos=(a,b)=>Math.abs(a.x-b.x)>46||Math.abs(a.y-b.y)>26;
- et(ult,ult===mn?17:-10);if(mx!==ult&&lejos(mx,ult))et(mx,-10);if(mn!==ult&&lejos(mn,ult)&&lejos(mn,mx))et(mn,mn.y+17>F.y1-2?-10:17);
+ const linea=(pts,seg)=>{if(!pts.length)return;
+  for(let k=1;k<pts.length;k++){const a=pts[k-1],b=pts[k];
+   const gap=b.t-a.t>Math.max(paso(a),paso(b))*1.6||d.cortes.some(x=>a.t<x&&b.t>=x);
+   s+=`<line x1="${a.x}" y1="${a.y}" x2="${b.x}" y2="${b.y}" stroke="${gap?'var(--muted)':govT(b.t).c}" stroke-width="${gap?1.8:2.4}" ${gap?'stroke-dasharray="4 4"':seg?'stroke-dasharray="2 4"':''} stroke-linecap="round"/>`}
+  const sep=(F.x1-F.x0)/pts.length;
+  if(sep>7)pts.forEach(p=>{s+=`<circle cx="${p.x}" cy="${p.y}" r="${sep>14?3.6:2.4}" fill="${govT(p.t).c}" stroke="var(--card)" stroke-width="1"/>`});
+  const et=(p,dy)=>{const lx=Math.min(Math.max(p.x,F.x0+20),F.x1-20);
+   s+=`<circle cx="${p.x}" cy="${p.y}" r="4" fill="${govT(p.t).c}" stroke="var(--card)" stroke-width="1.5"/><text x="${lx}" y="${p.y+dy}" text-anchor="middle" font-size="11.5" font-weight="700" fill="var(--ink)" paint-order="stroke" stroke="var(--card)" stroke-width="3">${d.f(p.v)}</text>`};
+  const ult=pts[pts.length-1],mx=pts.reduce((a,b)=>b.v>a.v?b:a),mn=pts.reduce((a,b)=>b.v<a.v?b:a);
+  et(ult,ult===mn?17:-10);if(mx!==ult&&lejos(mx,ult))et(mx,-10);if(mn!==ult&&lejos(mn,ult)&&lejos(mn,mx))et(mn,mn.y+17>F.y1-2?-10:17)};
+ linea(pts);linea(pts2,true);
+ pts.forEach(p=>{const o=pts2.find(q=>q.p===p.p);if(o)p.o=o});
  return {s:s+'<g class="tip"></g>',pts,F,d}}
 
 function tip(el,ev){const D=el._det;if(!D||!D.pts.length)return;
  const r=el.getBoundingClientRect(),x=ev.clientX-r.left;
  const p=D.pts.reduce((a,b)=>Math.abs(b.x-x)<Math.abs(a.x-x)?b:a);
- const l1=perL(p.p),l2=D.d.f(p.v),w=Math.max(l1.length*6.6,l2.length*8.6)+18,F=D.F;
+ const l1=perL(p.p),l2=D.d.f(p.v)+(p.o?` · ${D.d.f(p.o.v)}`:''),w=Math.max(l1.length*6.6,l2.length*8.6)+18,F=D.F;
  let bx=p.x+10;if(bx+w>F.x1)bx=p.x-w-10;bx=Math.max(F.x0,bx);const by=Math.min(Math.max(p.y-50,F.y0+2),F.y1-46);
- el.querySelector('.tip').innerHTML=`<line x1="${p.x}" x2="${p.x}" y1="${F.y0}" y2="${F.y1}" stroke="var(--ink)" stroke-opacity=".5"/><circle cx="${p.x}" cy="${p.y}" r="5" fill="${govT(p.t).c}" stroke="var(--card)" stroke-width="2"/><rect x="${bx}" y="${by}" width="${w}" height="42" rx="7" fill="var(--card)" stroke="var(--muted)"/><text x="${bx+9}" y="${by+16}" font-size="12" fill="var(--muted)">${l1}</text><text x="${bx+9}" y="${by+34}" font-size="15" font-weight="800" fill="var(--ink)">${l2}</text>`}
+ const pt=q=>`<circle cx="${q.x}" cy="${q.y}" r="5" fill="${govT(q.t).c}" stroke="var(--card)" stroke-width="2"/>`;
+ el.querySelector('.tip').innerHTML=`<line x1="${p.x}" x2="${p.x}" y1="${F.y0}" y2="${F.y1}" stroke="var(--ink)" stroke-opacity=".5"/>${pt(p)}${p.o?pt(p.o):''}<rect x="${bx}" y="${by}" width="${w}" height="42" rx="7" fill="var(--card)" stroke="var(--muted)"/><text x="${bx+9}" y="${by+16}" font-size="12" fill="var(--muted)">${l1}</text><text x="${bx+9}" y="${by+34}" font-size="15" font-weight="800" fill="var(--ink)">${l2}</text>`}
 
 const draws=[];
 CH.forEach(c=>{const el=document.getElementById('s-'+c.id);
  if(DET[c.id]){['pointermove','pointerdown'].forEach(n=>el.addEventListener(n,e=>tip(el,e)));el.addEventListener('pointerleave',e=>{const g=el.querySelector('.tip');if(g&&e.pointerType==='mouse')g.innerHTML=''})}
  const draw=()=>{const W=el.clientWidth,H=el.clientHeight;if(!W)return;const Ys=ALL.filter(y=>y>=A&&y<=B);
-  if(esDet(c)){const r=detalle(c,W,H,Ys);el._det=r;el.innerHTML=r.s;return}
+  if(esDet(c)){const r=detalle(c,W,H,Ys),bs=baseDet(c,Ys[0]);el._det=r;el.innerHTML=r.s;
+   if(bs)document.getElementById('sub-'+c.id).textContent=DET[c.id].s+`, ${bs.y} = 100`;return}
   el._det=null;c._series=c.series;
   if(c.rebase){const off=ALL.indexOf(Ys[0]);const v=c.series[0].v;let k=off;while(v[k]==null)k++;const base=v[k];
    c._series=[{...c.series[0],v:v.map(x=>x==null?null:x/base*100)}];
@@ -594,7 +624,7 @@ function pintarModo(){
   q('.fig').classList.toggle('det',on);
   document.getElementById('sub-'+c.id).textContent=on?d.s:c.s;
   q('footer ul').innerHTML=(on?d.foot:c.foot).map(f=>`<li>${f}</li>`).join('');
-  const key=q('.key');if(key)key.hidden=on;const tb=q('.tbl');if(tb)tb.hidden=on});
+  const key=q('.key');if(key)key.hidden=on&&!d.key;const tb=q('.tbl');if(tb)tb.hidden=on});
  draws.forEach(f=>f())}
 modoEl.addEventListener('click',e=>{const b=e.target.closest('button');if(!b||b.dataset.m===MODO)return;MODO=b.dataset.m;try{localStorage.setItem('modo',MODO)}catch(x){}track('modo-'+MODO,'Modo '+MODO);pintarModo()});
 setRange(2007,2026);

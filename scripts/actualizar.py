@@ -5,7 +5,7 @@ Solo usa la biblioteca estándar. Si una serie falla la descarga o algún contro
 se conserva la versión anterior de esa serie y el script termina con código 1
 (el workflow abre un aviso). Las demás series se actualizan igual.
 """
-import csv, io, json, os, sys, time, urllib.request
+import csv, io, json, math, os, sys, time, urllib.request
 from datetime import date
 
 RAIZ = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
@@ -142,8 +142,265 @@ def soja():
             for f in list(csv.reader(io.StringIO(t)))[1:] if f[1] not in ('', '.') and int(f[0][:4]) >= DESDE]
 
 
+# ---------- series que combinan varias fuentes ----------
+_memo = {}
+
+
+def una_vez(clave, fn):
+    if clave not in _memo:
+        _memo[clave] = fn()
+    return _memo[clave]
+
+
+def anual(ind):
+    with open(os.path.join(RAIZ, 'datos.csv'), encoding='utf-8') as f:
+        return {int(r['anio']): float(r['valor']) for r in csv.DictReader(f) if r['indicador'] == ind}
+
+
+def con_manuales(ind, d):
+    """Completa {(año, mes): valor} con lo cargado a mano que la fuente todavía no tiene."""
+    d = dict(d)
+    for r in manuales(ind):
+        d.setdefault((int(r['periodo'][:4]), int(r['periodo'][5:7])), float(r['valor']))
+    return d
+
+
+def previo(k, n):
+    i = k[0] * 12 + k[1] - 1 - n
+    return (i // 12, i % 12 + 1)
+
+
+def pbi_nominal():
+    """PBI a precios corrientes, anualizado, por mes: {(año, mes): millones de pesos}."""
+    n = datosgob('4.4_OGP_2004_T_17', '2004-01-01')
+    v = datosgob('2.4_OGP_1993_T_17')
+    q = (1, 4, 7, 10)
+    empalme = sum(n[(2004, m)] for m in q) / sum(v[(2004, m)] for m in q)
+    t = {k: x * empalme for k, x in v.items() if k[0] < 2004}
+    t.update(n)
+    # trimestres todavía no publicados: se proyectan con la última variación interanual
+    u = max(t)
+    g = t[u] / t[(u[0] - 1, u[1])]
+    for i in range(1, 4):
+        k = previo(u, -3 * i)
+        t[k] = t[(k[0] - 1, k[1])] * g
+    return {(a, m + i): x for (a, m), x in t.items() for i in range(3)}
+
+
+def suma_12_sobre_pbi(flujo):
+    """Suma de los últimos 12 meses en % del PBI de esos 12 meses, donde no falta ninguno."""
+    pbi = una_vez('pbi', pbi_nominal)
+    r = {}
+    for k in sorted(flujo):
+        vent = [previo(k, i) for i in range(12)]
+        if all(x in flujo and x in pbi for x in vent):
+            r[k] = sum(flujo[x] for x in vent) / (sum(pbi[x] for x in vent) / 12) * 100
+    return r
+
+
+def fiscal():
+    # 2000-2006: solo trimestral (se reparte en partes iguales y se usa el cierre de cada trimestre)
+    t = datosgob('379.4_RESULTADO_006__23_0')
+    viejo = {(a, m + i): v / 3 for (a, m), v in t.items() for i in range(3)}
+    viejo.update(datosgob('379.8_RESULTADO_014__23_17', '2007-01-01'))
+    nuevo = datosgob('379.9_RESULTADO_017__18_38', '2015-01-01')
+    # sep-2021: los DEG que giró el FMI se registraron como ingreso; Economía informa el año sin ellos
+    nuevo[(2021, 9)] -= 427401
+    nuevo = con_manuales('resultado_financiero_millones', nuevo)
+    filas = []
+    for (a, m), v in suma_12_sobre_pbi(viejo).items():
+        if a < 2007 and m % 3 == 0 and a >= DESDE:
+            filas.append((tri(a, m), v, 'Ministerio de Economía, base caja, metodología 1993-2006 (datos.gob.ar 379.4_RESULTADO_006__23_0) y PBI del INDEC'))
+        elif a >= 2007 and (m % 3 == 0 if a == 2007 and m < 12 else True):
+            f = 'Ministerio de Economía, base caja, metodología 2007-2014 (datos.gob.ar 379.8_RESULTADO_014__23_17) y PBI del INDEC'
+            filas.append((tri(a, m) if a == 2007 and m < 12 else mes(a, m), v, f))
+    filas += [(mes(a, m), v, 'Ministerio de Economía, base caja, metodología 2017 (datos.gob.ar 379.9_RESULTADO_017__18_38) y PBI del INDEC')
+              for (a, m), v in suma_12_sobre_pbi(nuevo).items()]
+    return filas
+
+
+def bcra_mensual(var, desde):
+    """Suma por mes una serie diaria de la API del BCRA. Deja afuera el mes en curso."""
+    t = bajar('https://api.bcra.gob.ar/estadisticas/v4.0/Monetarias/%d?desde=%s&limit=3000' % (var, desde))
+    r = {}
+    for f in json.loads(t)['results'][0]['detalle']:
+        k = (int(f['fecha'][:4]), int(f['fecha'][5:7]))
+        r[k] = r.get(k, 0) + float(f['valor'])
+    hoy = date.today()
+    return {k: v for k, v in r.items() if k < (hoy.year, hoy.month)}
+
+
+def emision():
+    # antes de 2013 la serie de utilidades está vacía, así que el total quedaría incompleto
+    ad = datosgob('331.1_OTRAS_OPERIOS__58', '2013-01-01')
+    ut = datosgob('331.1_OTRAS_OPERDES__39', '2013-01-01')
+    flujo = {k: v + ut.get(k, 0) for k, v in ad.items()}
+    u = max(flujo)
+    sig = previo(u, -1)
+    try:  # datos.gob.ar viene con meses de atraso; el BCRA lo publica a diario
+        d = '%d-%02d-01' % sig
+        a2, u2 = bcra_mensual(49, d), bcra_mensual(50, d)
+        flujo.update({k: v + u2[k] for k, v in a2.items() if k in u2})
+    except Exception as e:
+        print('aviso: API del BCRA no disponible (%s); emisión solo hasta %s' % (e, mes(*u)))
+    return [(mes(a, m), v, 'BCRA, factores de explicación de la base monetaria (%s) y PBI del INDEC' %
+             ('datos.gob.ar 331.1' if (a, m) <= u else 'API del BCRA, variables 49 y 50'))
+            for (a, m), v in suma_12_sobre_pbi(flujo).items()]
+
+
+def ripte():
+    d = {}
+    for k, v in sorted(datosgob('158.1_REPTE_0_0_5').items()):
+        # datos.gob.ar a veces repite un valor viejo en el último mes: no se toma
+        if k >= (2010, 1) and any(d.get(previo(k, i)) == v for i in (1, 2, 3)):
+            continue
+        d[k] = v
+    return con_manuales('ripte', d)
+
+
+def cotizaciones(casa):
+    d = {}
+    for r in json.loads(bajar('https://api.argentinadatos.com/v1/cotizaciones/dolares/' + casa)):
+        d.setdefault((int(r['fecha'][:4]), int(r['fecha'][5:7])), []).append(float(r['venta']))
+    return {k: sum(v) / len(v) for k, v in d.items()}
+
+
+def oficial_mensual():
+    """Promedio mensual del dólar oficial minorista (datos.gob.ar, con centavos), 2000-2015."""
+    d = {}
+    for a in range(2000, 2016, 2):
+        t = bajar('https://apis.datos.gob.ar/series/api/series/?ids=175.1_DR_ESTANSE_0_0_20&start_date=%d-01-01&end_date=%d-12-31&limit=1000&format=csv' % (a, a + 1))
+        for f in list(csv.reader(io.StringIO(t)))[1:]:
+            if len(f) > 1 and f[1] != '':
+                d.setdefault((int(f[0][:4]), int(f[0][5:7])), []).append(float(f[1]))
+    return {k: sum(v) / len(v) for k, v in d.items()}
+
+
+def brecha():
+    blue, of = una_vez('blue', lambda: cotizaciones('blue')), cotizaciones('oficial')
+    viejo = una_vez('oficial', oficial_mensual)
+    return [(mes(a, m), (b / (viejo[(a, m)] if a < 2016 else of[(a, m)]) - 1) * 100,
+             'Cálculo propio, promedios del mes: blue (ArgentinaDatos) y oficial (%s)' %
+             ('datos.gob.ar 175.1_DR_ESTANSE_0_0_20' if a < 2016 else 'ArgentinaDatos'))
+            # antes del cepo (nov-2011) la brecha era menor que el redondeo del blue a pesos enteros
+            for (a, m), b in blue.items() if (a, m) >= (2011, 11) and (a < 2016 or (a, m) in of)]
+
+
+def salario_usd():
+    blue, viejo = una_vez('blue', lambda: cotizaciones('blue')), una_vez('oficial', oficial_mensual)
+    return [(mes(a, m), w / (viejo if a < 2011 else blue)[(a, m)],
+             'Cálculo propio: RIPTE ÷ dólar %s, promedio del mes' % ('oficial (datos.gob.ar)' if a < 2011 else 'blue (ArgentinaDatos)'))
+            for (a, m), w in una_vez('ripte', ripte).items() if a >= DESDE and (a, m) in (viejo if a < 2011 else blue)]
+
+
+def precios():
+    """Nivel de precios mensual coherente con el gráfico anual.
+
+    Hasta 2006 y desde dic-2016 es el IPC del INDEC. En 2007-2016 cada año sube lo mismo que en
+    la serie anual (fuentes alternativas) y el deflactor del PBI reparte esa suba dentro del año.
+    """
+    v = datosgob('96.3_INGV_2008_M_20')
+    p, x = {}, 1.0
+    for k in sorted(v):
+        if k <= (2006, 12):
+            x *= 1 + v[k] / 100
+            p[k] = x
+    d = datosgob('113.2_IOGP_2004_T_21', '2004-01-01')
+    ln = {}
+    puntos = sorted((a * 12 + m, math.log(z)) for (a, m), z in d.items())  # m+1 es el mes central, base 0
+    for (i, y), (j, z) in zip(puntos, puntos[1:]):
+        for n in range(i, j):
+            ln[(n // 12, n % 12 + 1)] = y + (z - y) * (n - i) / (j - i)
+    an = anual('inflacion')
+    for a in range(2007, 2017):
+        b0, b1 = ln[(a - 1, 12)], ln[(a, 12)]
+        falta = math.log(1 + an[a] / 100) - (b1 - b0)
+        for m in range(1, 13):
+            p[(a, m)] = p[(a - 1, 12)] * math.exp(ln[(a, m)] - b0 + falta * m / 12)
+    n = con_manuales('ipc_nacional_nivel', datosgob('148.3_INIVELNAL_DICI_M_26', '2016-12-01'))
+    b = p[(2016, 12)] / n[(2016, 12)]
+    p.update({k: z * b for k, z in n.items() if k > (2016, 12)})
+    return p
+
+
+def salario_real():
+    p, r = precios(), una_vez('ripte', ripte)
+    reg = {k: r[k] / p[k] for k in r if k in p}
+    v = datosgob('56.2_SPNRMD_2012_M_32')
+    n = con_manuales('salario_no_registrado', datosgob('149.1_SOR_PRIADO_OCTU_0_28'))
+    # sin dato entre nov-2015 y sep-2016: se supone que subieron lo mismo que el RIPTE
+    c = v[(2015, 10)] * r[(2016, 12)] / r[(2015, 12)] / n[(2016, 12)]
+    v = {**{k: z for k, z in v.items() if k <= (2015, 10)}, **{k: z * c for k, z in n.items()}}
+    # el INDEC los publica con unos 5 meses de rezago: se comparan con los precios de 5 meses antes
+    nor = {k: z / p[previo(k, 5)] for k, z in v.items() if previo(k, 5) in p}
+    inf = anual('informalidad_asalariados')
+    peso = lambda a: inf[min(max(a, 2003), max(inf))] / 100
+    b1, b2 = reg[(2001, 12)], nor[(2001, 12)]
+    x = {}
+    for k in sorted(reg):
+        a, m = k
+        if a < DESDE:
+            continue
+        if k < (2001, 12):
+            x[k] = reg[k] / b1 * 100
+        elif k in nor:
+            w = peso(a - 1) + (peso(a) - peso(a - 1)) * m / 12
+            x[k] = ((1 - w) * reg[k] / b1 + w * nor[k] / b2) * 100
+    f = 'Cálculo propio: RIPTE y salario no registrado (INDEC), ajustados por precios y ponderados por informalidad (ver FUENTES.md)'
+    # 2007-2016: los precios son trimestrales, así que se publica el promedio de cada trimestre
+    filas, tr = [], {}
+    for (a, m), z in x.items():
+        if 2007 <= a <= 2016:
+            tr.setdefault(tri(a, m), []).append(z)
+        else:
+            filas.append((mes(a, m), z, f))
+    return filas + [(k, sum(z) / 3, f) for k, z in tr.items() if len(z) == 3]
+
+
+def pbi_per_capita():
+    n = datosgob('3.2_OGP_D_2004_T_17', '2004-01-01')
+    v = datosgob('1.2_OGP_D_1993_T_17')
+    pob = datosgob('9.2_P_2004_T_9', '2004-01-01')
+    q = (1, 4, 7, 10)
+    crec = pob[(2005, 1)] / pob[(2004, 1)]  # antes de 2004 no hay población trimestral: mismo ritmo que 2004
+    for a in range(2003, 1998, -1):
+        for m in q:
+            pob[(a, m)] = pob[(a + 1, m)] / crec
+    e = sum(n[(2004, m)] for m in q) / sum(v[(2004, m)] for m in q)
+    pc = {k: z * e / pob[k] for k, z in v.items() if (1999, 1) <= k < (2004, 1)}
+    pc.update({k: z / pob[k] for k, z in n.items() if k in pob})
+    b = sum(pc[(1999, m)] for m in q) / 4
+    return [(tri(a, m), z / b * 100, 'INDEC, PBI sin estacionalidad (datos.gob.ar %s) ÷ población (9.2_P_2004_T_9)' %
+             ('1.2_OGP_D_1993_T_17' if a < 2004 else '3.2_OGP_D_2004_T_17')) for (a, m), z in pc.items() if a >= DESDE]
+
+
+sem = lambda a, s: '%d-S%d' % (a, s)
+
+
+def odsa(ind):
+    """2007-2015: un dato por año de la UCA, igual que en el gráfico anual."""
+    return [(sem(a, 2), v, 'UCA-ODSA, dato anual') for a, v in anual(ind).items() if 2007 <= a <= 2015]
+
+
+def pobreza():
+    filas = [(sem(a, 1 if m < 7 else 2), v * 100, 'INDEC, EPH puntual (datos.gob.ar 64.1_T_0_0_5)')
+             for (a, m), v in datosgob('64.1_T_0_0_5', '2001-01-01').items() if a < 2003]
+    # en esta serie cada dato lleva la fecha en que termina el semestre
+    for (a, m), v in datosgob('64.2_POBLACION_NUA_0_0_34_74', '2003-01-01').items():
+        k = (a, 1) if m == 7 else (a - 1, 2)
+        if not 2007 <= k[0] <= 2015:
+            filas.append((sem(*k), v * 100, 'INDEC, EPH (datos.gob.ar 64.2_POBLACION_NUA_0_0_34_74)'))
+    return filas + odsa('pobreza')
+
+
+def indigencia():
+    filas = [(sem(a, 1 if m < 7 else 2), v * 100, 'INDEC, EPH puntual (datos.gob.ar 62.1_T_0_0_5)')
+             for (a, m), v in datosgob('62.1_T_0_0_5', '2001-01-01').items() if a < 2003]
+    return sumar_manuales('indigencia', filas) + odsa('indigencia')
+
+
 # indicador: (función, unidad, decimales, mínimo, máximo, meses de atraso tolerados,
-#             indicador anual para contrastar, tipo de contraste, tolerancia relativa)
+#             indicador anual para contrastar, tipo de contraste, tolerancia relativa[, tolerancia absoluta])
 SERIES = {
     'inflacion': (inflacion, '% interanual', 1, -5, 400, 4, 'inflacion', 'dic', .01),
     'desempleo': (desempleo, '% de la PEA', 1, 2, 30, 9, 'desempleo', 'T4', .02),
@@ -152,19 +409,30 @@ SERIES = {
     'riesgo_pais': (riesgo_pais, 'puntos básicos, fin de mes', 0, 100, 8000, 2, 'riesgo_pais', 'dic', .05),
     'reservas_bcra': (reservas, 'miles de millones de US$, fin de mes', 1, 5, 200, 6, 'reservas_bcra', 'dic', .05),
     'precio_soja': (soja, 'US$ por tonelada', 0, 100, 1000, 4, 'precio_soja', 'prom', .02),
+    'resultado_financiero': (fiscal, '% del PBI, últimos 12 meses', 1, -12, 6, 4, 'resultado_financiero', 'dic', .05, .45),
+    'emision_al_tesoro': (emision, '% del PBI, últimos 12 meses', 1, -1, 12, 9, 'emision_al_tesoro', 'dic', .05),
+    'brecha_cambiaria': (brecha, '% promedio del mes', 0, -10, 250, 2, 'brecha_cambiaria', 'prom', .06, 6),
+    'salario_real_combinado': (salario_real, 'índice, dic-2001=100', 1, 50, 160, 6, 'salario_real_combinado', 'dic', .035),
+    'salario_usd': (salario_usd, 'US$ por mes', 0, 100, 4000, 5, 'salario_usd', 'dic', .12),
+    'pbi_per_capita': (pbi_per_capita, 'índice, 1999=100', 1, 60, 200, 9, 'pbi_per_capita', 'prom', .035),
+    'pobreza': (pobreza, '% de personas', 1, 5, 80, 15, 'pobreza', 'S2', .01),
+    'indigencia': (indigencia, '% de personas', 1, 1, 50, 15, 'indigencia', 'S2', .01),
 }
 # diferencias conocidas entre el dato anual y el detallado, por cambio de fuente
 SIN_CONTRASTE = {'inflacion': set(range(2007, 2017)), 'desempleo': {2000, 2001, 2002, 2015}, 'terminos_de_intercambio': set(range(2000, 2004)),
-                 'informalidad_asalariados': set()}
+                 # 2023: Economía sacó después los intereses pagados al propio sector público (ver FUENTES.md)
+                 'resultado_financiero': {2023}, 'brecha_cambiaria': {2011}}
 
 
 def orden(p):
     a = int(p[:4])
-    return a + ((int(p[6]) - .5) / 4 if 'T' in p else (int(p[5:]) - .5) / 12)
+    n = {'T': 4, 'S': 2}.get(p[5])
+    return a + ((int(p[6]) - .5) / n if n else (int(p[5:]) - .5) / 12)
 
 
 def controlar(ind, filas, anteriores):
-    _, _, _, lo, hi, atraso, anual, modo, tol = SERIES[ind]
+    _, _, _, lo, hi, atraso, ind_anual, modo, tol, *mas = SERIES[ind]
+    piso = mas[0] if mas else .15
     err = []
     pv = {p: v for p, v, _ in filas}
     if len(pv) != len(filas):
@@ -180,7 +448,7 @@ def controlar(ind, filas, anteriores):
         elif ult - orden(p) > 2 and abs(pv[p] - v) > max(.15 * abs(v), .5):
             err.append('%s cambió de %s a %s' % (p, v, pv[p]))
     with open(os.path.join(RAIZ, 'datos.csv'), encoding='utf-8') as f:
-        an = {int(r['anio']): float(r['valor']) for r in csv.DictReader(f) if r['indicador'] == anual}
+        an = {int(r['anio']): float(r['valor']) for r in csv.DictReader(f) if r['indicador'] == ind_anual}
     for a, v in an.items():
         if a >= hoy.year or a in SIN_CONTRASTE.get(ind, ()):
             continue
@@ -188,8 +456,10 @@ def controlar(ind, filas, anteriores):
             x = [w for p, w in pv.items() if int(p[:4]) == a]
             w = sum(x) / len(x) if x else None
         else:
-            w = pv.get('%d-12' % a if modo == 'dic' else '%d-T4' % a)
-        if w is not None and abs(w - v) > max(tol * abs(v), .15):
+            w = pv.get('%d-%s' % (a, {'dic': '12'}.get(modo, modo)))
+            if w is None and modo == 'dic':
+                w = pv.get('%d-T4' % a)
+        if w is not None and abs(w - v) > max(tol * abs(v), piso):
             err.append('contraste %d: anual %s, detallado %.2f' % (a, v, w))
     return err
 

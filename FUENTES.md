@@ -56,6 +56,8 @@ Cálculo propio para cubrir registrados y no registrados:
 5. **Combinación:** cada año se pondera por el peso de cada grupo entre los asalariados según la EPH (`informalidad_asalariados`, promedio anual): peso no registrados = informalidad de ese año, peso registrados = el resto. Va de 49,4% en negro en 2003 a ~36–38% en 2022–2026. 2001–2002 usan el peso de 2003 (la EPH continua empieza en 2003). Cada componente con 2001 = 100; 2000 solo incluye registrados. Antes se usaba un peso fijo 64/36; el cambio baja ~1 punto el índice de 2003–2007 y casi no mueve el resto. 2026: se ajustó con la diferencia entre grupos de 2025, porque registrados y no registrados están a meses distintos.
 6. **2026:** registrados a octubre; no registrados a octubre (= salarios de mayo). El índice no registrado de octubre se calculó con el de agosto y las variaciones mensuales publicadas, redondeadas a un decimal. El RIPTE se toma de la Secretaría de Trabajo: la copia de datos.gob.ar repite en agosto de 2026 el valor de junio.
 
+Corregido en diciembre de 2026: 2002 pasó de 75,6 a 72,3 al usar el IPC de julio de 2002 para los no registrados, como indica el punto 2.
+
 Limitación: los niveles de 2007–2016 dependen de qué inflación alternativa se use. La recuperación de los no registrados en 2025–2026 fue cuestionada por un cambio en el cuestionario de la EPH a fines de 2023.
 
 ## Salario en dólares (`salario_usd`)
@@ -73,6 +75,13 @@ Sector Público Nacional, % del PBI. Primario = antes de pagar intereses; financ
 3. **Fondos de las AFJP.** En 2007 los afiliados que pasaron al sistema estatal trajeron sus ahorros, contados como ingreso (sin ellos, el superávit primario de 2007 baja de ~3% a ~2,4% del PBI). Desde 2009 los aportes van a la ANSES: es ingreso real de un sistema de reparto, pero con una obligación futura que no figura como deuda.
 
 Desde 2015 la serie excluye (1) y (2). Ejemplo: el déficit primario de 2015 es 1,8% del PBI con esas rentas y 3,8% sin ellas. No se dispone de una serie anual verificada 2007–2014 sin esas rentas, por eso en la página esos años van rayados.
+
+**Ajustes y puntos discutidos desde 2015:**
+
+- **2021, DEG del FMI:** la serie oficial cruda cuenta como ingreso $427.401 millones que el FMI repartió por la pandemia. No es recaudación ni se repite, y Economía informó el resultado sin ellos. Acá se excluyen: el déficit es 4,5% y no 3,6%.
+- **2023, intereses al propio sector público:** el cierre informado en enero de 2024 (6,1%) incluye unos $2,9 billones de diciembre por cancelación anticipada de deuda intra sector público. La serie oficial actual ya no los cuenta y da 4,3%. El modo anual muestra 6,1% y el detallado 4,3%.
+- **2022:** la serie actual da 3,8% y el cierre informado en su momento, 4,2%. El detallado usa la primera.
+- **2024–2026, intereses capitalizados:** el resultado es base caja y no registra los intereses de Lecap y otras letras que se suman al capital. El FMI los estima en torno al 1,5% del PBI; otros cálculos, que suman más instrumentos, dan bastante más. No se ajusta la serie porque no hay una estimación oficial comparable para todos los años.
 
 Fuentes: IARAF (financiero 2000–2014), Ministerio de Economía y Chequeado (desde 2015), BCRA (primario 2004–2006). Algunos primarios (2000–2003, 2010, 2013–2014) son de la serie oficial de la época y no fueron verificados en esta compilación. 2026: enero–noviembre.
 
@@ -96,7 +105,9 @@ En la página, los gráficos se agrupan en bloques. Por defecto se muestran: bal
 - **PBI per cápita (`pbi_per_capita`, `pbi_crecimiento`):** crecimiento real del PBI menos crecimiento de la población, encadenado. 2023–2025 de INDEC; 2000–2022 vía FMI; 2026 es proyección del FMI (diciembre de 2026: +1,0%). En la página se rebasa al primer año del período elegido.
 - **Desempleo (`desempleo`):** INDEC, EPH. 2000–2002 corresponde a la onda de octubre (EPH puntual) y desde 2003 al 4º trimestre (EPH continua): hay corte de serie. En 2002–2003 los beneficiarios del plan Jefes de Hogar cuentan como ocupados. Varios años sin verificar (ver la columna fuente).
 - **Homicidios (`homicidios`):** víctimas de homicidio doloso cada 100.000 habitantes, SNIC. Es un registro administrativo y existe para todo el período (salvo 2001 en esta compilación).
-- **Emisión para financiar al Tesoro (`emision_al_tesoro`):** adelantos transitorios más transferencia de utilidades del BCRA al Tesoro, % del PBI. Fuentes distintas según el año (Cohen/IAE, Ecolatina, BCRA). 2008–2011 es un promedio del período, no un dato por año. Sin dato 2002–2007, 2013 y 2017.
+- **Emisión para financiar al Tesoro (`emision_al_tesoro`):** adelantos transitorios más transferencia de utilidades del BCRA al Tesoro, % del PBI. 2013–2026: BCRA, factores de explicación de la base monetaria, sobre el PBI del INDEC. 2008–2012: Cohen/IAE; 2008–2011 es un promedio del período, no un dato por año. Sin dato 2002–2007.
+  - Corregido en diciembre de 2026: antes 2025 y 2026 figuraban en 0, pero el BCRA giró utilidades por $12 billones (abril de 2025) y $24,4 billones (mayo de 2026). 2013–2024 se pasó a la misma fuente; el cambio más grande es 2021 (de 4,6% a 3,7%).
+  - El BCRA considera neutros esos dos giros: el de 2025 quedó depositado en la cuenta del Tesoro y el de 2026 se usó sobre todo para recomprar letras intransferibles. Otros economistas los cuentan como financiamiento. Se incluyen porque el gráfico cuenta las utilidades de todos los gobiernos por igual, sin mirar en qué se usaron.
 - **Deuda pública (`deuda_publica`):** deuda bruta de la Administración Central, % del PBI. Muchos años sin verificar en esta compilación. Los saltos de 2002 y 2023 reflejan sobre todo devaluaciones.
 - **Deuda del Estado en conjunto (`deuda_neta_consolidada_sep`):** deuda del Tesoro y del BCRA con privados y organismos internacionales, sin la que el Estado se debe a sí mismo (BCRA, ANSES), menos reservas brutas. Cálculo de DatoPuro con datos de Finanzas y BCRA. Se toma septiembre de cada año porque la devaluación del 13/12/2023 achica en dólares la deuda en pesos y distorsiona diciembre de 2023. Sin dato publicado para septiembre de 2009, 2012, 2014 ni 2026: se usan diciembre de 2009, el promedio de junio y diciembre en 2012 y 2014, y marzo de 2026 (último dato), y el gráfico los muestra con barras claras. DatoPuro no tiene la serie antes de diciembre de 2009. Septiembre de 2015 incluye el BODEN 15 (US$ 5.700 millones, pagado el 5/10/2015).
 - **Deuda del Estado en conjunto, sin restar reservas (`deuda_consolidada_sin_restar_reservas_sep`):** la serie anterior más las reservas brutas del BCRA del mismo mes (datos.gob.ar `174.1_RRVAS_IDOS_0_0_36`). En el gráfico es la barra.
@@ -126,6 +137,13 @@ Series mensuales y trimestrales, con la fuente de cada dato. Las descarga todos 
 - **Reservas:** último dato de cada mes (BCRA).
 - **Soja:** promedio mensual (FMI vía FRED).
 - **Términos de intercambio:** trimestral. Se omite 2018, porque los niveles publicados en datos.gob.ar contradicen las variaciones del mismo archivo y el dato anual.
+- **Balanza fiscal:** resultado financiero de los últimos 12 meses sobre el PBI de esos 12 meses. Trimestral hasta septiembre de 2007 y mensual después. Tres metodologías (1993–2006, 2007–2014 y 2017); sin dato de enero a noviembre de 2015 para no mezclar las dos últimas. Antes de 2004 el PBI es el de base 1993 empalmado con el de 2004. Los trimestres sin PBI publicado se proyectan con la última variación interanual.
+- **Emisión al Tesoro:** mismo cálculo de 12 meses. Empieza en diciembre de 2013 porque la serie de utilidades está vacía antes de 2013.
+- **Brecha:** promedio mensual, desde noviembre de 2011. La fuente redondea el blue a pesos enteros hasta 2022, lo que pesa sobre todo hasta 2015.
+- **Poder de compra del salario:** método del gráfico anual. En 2007–2016 la inflación de cada año es la de `inflacion` y el deflactor del PBI la reparte dentro del año; se publica por trimestre. El peso de la informalidad se interpola entre años.
+- **Salario en dólares:** RIPTE ÷ dólar promedio del mes (el anual usa el cierre de diciembre).
+- **PBI per cápita:** PBI sin estacionalidad ÷ población, INDEC. Antes de 2004: base 1993 empalmada y población proyectada hacia atrás. Desde 2020 queda hasta 3% por debajo del anual, que usa la población del FMI.
+- **Pobreza e indigencia:** INDEC por semestre; 2007–2015, el dato anual de la UCA. La indigencia desde 2003 se carga a mano de los informes del INDEC.
 - **`datos_manuales.csv`:** datos ya publicados que todavía no llegaron a la fuente automática. Se dejan de usar cuando la fuente los incorpora.
 
 ## Datos tomados de memoria (a verificar)
