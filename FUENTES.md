@@ -34,6 +34,7 @@ Variación del IPC de diciembre a diciembre.
 - 2013–2016: IPC de la Ciudad de Buenos Aires.
 - 2017–2025: INDEC, IPC nacional.
 - 2026: interanual a noviembre.
+- Canasta: el IPC nacional usa desde 2017 las ponderaciones de la encuesta de gastos de 2004. Mantenerla fija hace comparable toda la serie, a costa de reflejar menos el consumo actual. El INDEC tiene una actualización basada en la encuesta 2017–18 que todavía no se aplica.
 - 1999 (usado como "recibió" de De la Rúa): −1,8%, INDEC.
 
 ## Pobreza e indigencia (`pobreza`, `indigencia`)
@@ -43,14 +44,6 @@ Porcentaje de personas bajo la línea de pobreza / indigencia en aglomerados urb
 - 2001–2006: INDEC, metodología vieja (2001–2002: onda octubre; 2003–2006: 2º semestre). Da niveles más bajos que la metodología actual.
 - 2007–2015: UCA-ODSA (encuesta propia, canastas no oficiales). 2007–2010 y 2011/2015 son dos versiones distintas de su serie. Sin datos 2012–2014.
 - 2016–2025: INDEC, metodología nueva, 2º semestre. 2026: 1er semestre.
-
-## Inseguridad (`victimizacion`)
-
-Índice de Victimización del LICIP (Universidad Torcuato Di Tella): % de hogares con al menos un miembro víctima de un delito en los últimos 12 meses. El índice nacional arranca en 2008.
-
-- 2008–2018: medición de julio de cada año.
-- 2019–2026: valores del gráfico que circuló en redes (promedios anuales; 2026 a octubre).
-- Hay un corte de serie entre 2018 y 2019. Sin dato 2020 ni 2024.
 
 ## Poder de compra del salario (`salario_real_combinado`)
 
@@ -102,7 +95,7 @@ En la página, los gráficos se agrupan en bloques. Por defecto se muestran: bal
 
 - **PBI per cápita (`pbi_per_capita`, `pbi_crecimiento`):** crecimiento real del PBI menos crecimiento de la población, encadenado. 2023–2025 de INDEC; 2000–2022 vía FMI; 2026 es proyección del FMI (diciembre de 2026: +1,0%). En la página se rebasa al primer año del período elegido.
 - **Desempleo (`desempleo`):** INDEC, EPH. 2000–2002 corresponde a la onda de octubre (EPH puntual) y desde 2003 al 4º trimestre (EPH continua): hay corte de serie. En 2002–2003 los beneficiarios del plan Jefes de Hogar cuentan como ocupados. Varios años sin verificar (ver la columna fuente).
-- **Homicidios (`homicidios`):** víctimas de homicidio doloso cada 100.000 habitantes, SNIC. Es un registro administrativo y existe para todo el período (salvo 2001 en esta compilación). Reemplaza como indicador principal a la encuesta de victimización, que tiene cortes de serie.
+- **Homicidios (`homicidios`):** víctimas de homicidio doloso cada 100.000 habitantes, SNIC. Es un registro administrativo y existe para todo el período (salvo 2001 en esta compilación).
 - **Emisión para financiar al Tesoro (`emision_al_tesoro`):** adelantos transitorios más transferencia de utilidades del BCRA al Tesoro, % del PBI. Fuentes distintas según el año (Cohen/IAE, Ecolatina, BCRA). 2008–2011 es un promedio del período, no un dato por año. Sin dato 2002–2007, 2013 y 2017.
 - **Deuda pública (`deuda_publica`):** deuda bruta de la Administración Central, % del PBI. Muchos años sin verificar en esta compilación. Los saltos de 2002 y 2023 reflejan sobre todo devaluaciones.
 - **Deuda del Estado en conjunto (`deuda_neta_consolidada_sep`):** deuda del Tesoro y del BCRA con privados y organismos internacionales, sin la que el Estado se debe a sí mismo (BCRA, ANSES), menos reservas brutas. Cálculo de DatoPuro con datos de Finanzas y BCRA. Se toma septiembre de cada año porque la devaluación del 13/12/2023 achica en dólares la deuda en pesos y distorsiona diciembre de 2023. Sin dato publicado para septiembre de 2009, 2012, 2014 ni 2026: se usan diciembre de 2009, el promedio de junio y diciembre en 2012 y 2014, y marzo de 2026 (último dato), y el gráfico los muestra con barras claras. DatoPuro no tiene la serie antes de diciembre de 2009. Septiembre de 2015 incluye el BODEN 15 (US$ 5.700 millones, pagado el 5/10/2015).

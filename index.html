@@ -245,7 +245,7 @@ const CH=[
 {id:'infl',b:'precios',def:1,t:'Inflación',s:'IPC, diciembre a diciembre',type:'line',indec:true,table:true,
  key:'<span><i style="background:var(--ink);height:3px"></i>Inflación (fuentes confiables)</span><span><i style="border-top:2px dotted var(--muted);height:0"></i>Lo que decía el INDEC intervenido</span>',
  series:[{v:INFL,f:pct,breaks:[2007,2011,2013,2017]},{v:[...N(7),8.5,7.2,7.7,10.9,9.5,10.8,10.9,23.9,...N(12)],f:v=>nf(v),official:true,below:true}],yf:v=>v+'%',
- foot:['<strong>Fuente:</strong> INDEC (2000–06 y desde 2017). 2007–10: IPC de G. Bevacqua, ex técnica del INDEC; 2011–12: IPC-Congreso; 2013–16: IPC-CABA.','Línea gris punteada: la cifra oficial de esos años, solo para comparar. 2026: interanual a noviembre.']},
+ foot:['<strong>Fuente:</strong> INDEC (2000–06 y desde 2017). 2007–10: IPC de G. Bevacqua, ex técnica del INDEC; 2011–12: IPC-Congreso; 2013–16: IPC-CABA.','Línea gris punteada: la cifra oficial de esos años, solo para comparar. 2026: interanual a noviembre.','Desde 2017 el índice mantiene la misma canasta de consumo (encuesta de 2004), así que la serie es comparable de punta a punta. Existe una más reciente (2017–18) que todavía no se aplica.']},
 {id:'bre',b:'precios',t:'Brecha cambiaria',s:'Cuánto más caro estaba el dólar blue que el oficial, promedio anual',type:'line',
  series:[{v:[...N(11),4.2,28.1,62.9,54.1,51.6,1.7,1.1,0,3.3,65.8,69.5,84.5,99.0,27.1,4.0,1.0],f:v=>nf(v,0)+'%'}],yf:v=>v+'%',yMin0:true,
  foot:['<strong>Fuente:</strong> cálculo propio con promedios anuales de blue y oficial (valordolarblue.ar / ArgentinaDatos).','Hasta 2010 no había cepo ni brecha relevante. Una brecha alta = cepo.']},
@@ -278,10 +278,6 @@ const CH=[
 {id:'hom',b:'social',def:1,t:'Homicidios',s:'Víctimas de homicidio doloso cada 100.000 habitantes',type:'line',
  series:[{v:[7.6,null,9.5,7.8,6.1,5.7,5.4,5.4,5.9,6.5,5.9,6.1,6.4,7.5,7.6,6.6,6.0,5.3,5.4,5.1,5.3,4.6,4.2,4.4,3.8,3.6,null],f:v=>nf(v,1)}],yf:v=>v,yMin0:true,
  foot:['<strong>Fuente:</strong> Ministerio de Seguridad, SNIC (registros policiales). Sin dato publicado para 2001 ni todavía para 2026.']},
-{id:'inseg',b:'social',t:'Victimización',s:'% de hogares víctimas de un delito en 12 meses (encuesta UTDT)',type:'line',
- series:[{v:[...N(8),27.3,31.8,39.6,30.6,35.3,32.5,33.5,39.0,27.5,30.6,27.2,28.3,null,25.7,32.3,28.0,null,24.1,21.8],f:pct,breaks:[2019]}],
- yf:v=>v+'%',yMin0:true,
- foot:['<strong>Fuente:</strong> LICIP – Universidad Di Tella. Arranca en 2008.','Hasta 2018: medición de julio; desde 2019: promedios anuales. Sin dato 2020 ni 2024.']},
 
 {id:'soja',b:'contexto',t:'Precio de la soja',s:'US$ por tonelada, promedio anual',type:'line',
  series:[{v:[183,169,189,233,277,223,217,317,453,379,385,484,538,517,458,347,363,359,343,327,350,505,570,520,405,381,434],f:v=>nf(v,0)}],yf:v=>v,yMin0:true,
@@ -342,6 +338,7 @@ grid.innerHTML=BLOCKS.map(([b,n])=>`<h2 class="sec" id="sec-${b}">${n}</h2>`+CH.
 /* ---------- selección de gráficos ---------- */
 const DEF=CH.filter(c=>c.def).map(c=>c.id);
 let ON=null;try{ON=JSON.parse(localStorage.getItem('graficos'))}catch(e){}
+if(Array.isArray(ON))ON=ON.filter(id=>CH.some(c=>c.id===id));
 if(!Array.isArray(ON)||!ON.length)ON=[...DEF];
 const opts=document.getElementById('opts');
 opts.innerHTML=BLOCKS.map(([b,n])=>`<div class="grp"><h3><a href="#sec-${b}" data-b="${b}">${n} →</a></h3>${CH.filter(c=>c.b===b).map(c=>`<label class="opt"><input type="checkbox" value="${c.id}"><span class="box"></span>${c.t}</label>`).join('')}</div>`).join('');

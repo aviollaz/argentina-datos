@@ -1,6 +1,6 @@
 # Argentina 2000–2026, gobierno por gobierno
 
-Página interactiva con siete indicadores (inflación, pobreza e indigencia, inseguridad, poder de compra del salario, salario en dólares, balanza fiscal y deuda) desde De la Rúa hasta Milei. Se elige el período con un deslizador y los gráficos se ajustan solos.
+Página interactiva con indicadores de inflación, pobreza e indigencia, homicidios, salarios, actividad, empleo, balanza fiscal y deuda desde De la Rúa hasta Milei. Se elige el período con un deslizador y los gráficos se ajustan solos.
 
 **Ver la página:** https://aviollaz.github.io/argentina-datos/
 
