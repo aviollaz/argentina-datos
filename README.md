@@ -8,6 +8,9 @@ Página interactiva con indicadores de inflación, pobreza e indigencia, homicid
 
 - `index.html`: la página (un solo archivo, sin dependencias salvo la tipografía de Google Fonts).
 - `datos.csv`: todos los valores, uno por fila, con su fuente año por año.
+- `datos_detalle.csv`: series mensuales y trimestrales del modo detallado (se actualiza solo, a diario).
+- `datos_manuales.csv`: datos recientes cargados a mano hasta que la fuente automática los publica.
+- `scripts/actualizar.py`: descarga y controla esas series.
 - `FUENTES.md`: metodología, cortes de serie y limitaciones.
 
 ## Advertencias

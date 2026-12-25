@@ -113,6 +113,21 @@ En la página, los gráficos se agrupan en bloques. Por defecto se muestran: bal
 - **Términos de intercambio (`terminos_de_intercambio`):** precios de exportación sobre precios de importación (INDEC, 2004=100). Se eligió en lugar del precio de la soja porque incluye todo lo que exporta Argentina (granos, petróleo, minería), así que sigue siendo relevante si cambia la canasta exportadora. Es un índice Paasche: cada producto pesa según cuánto se exporta de él en cada período, así que el peso de la energía crece solo si crecen sus exportaciones.
 - **Precio de la soja (`precio_soja`):** precio internacional en US$ por tonelada, promedio anual (FMI, Global price of Soybeans, serie PSOYBUSDA de FRED). Se muestra junto a términos de intercambio para ver cuánto del viento a favor o en contra venía de la soja. 2026: promedio enero–noviembre.
 
+## Modo detallado (`datos_detalle.csv`)
+
+Series mensuales y trimestrales, con la fuente de cada dato. Las descarga todos los días `scripts/actualizar.py`. Si una serie falla algún control (valores fuera de rango, historia que cambia, atraso, diferencia con el dato anual), se conserva la versión anterior y se abre un aviso en el repositorio.
+
+- **Franjas:** cambian en la fecha real de cada traspaso. En el modo anual, cada año se asigna completo a un gobierno.
+- **Inflación:** variación contra el mismo período del año anterior. 2000–2006: IPC-GBA. 2007–2017: deflactor del PBI, trimestral. Desde diciembre de 2017: IPC nacional.
+  - Se eligió el deflactor porque es la única serie nacional y al menos trimestral encontrada para ese tramo; las alternativas son de una provincia, de Buenos Aires o un promedio de algunas provincias. Pertenece a la serie del PBI revisada en junio de 2016.
+  - No es un índice de precios al consumidor: incluye exportaciones, inversión y gasto público. Frente a la serie anual (diciembre a diciembre), el 4º trimestre difiere hasta 3,2 puntos, salvo en 2007 (6,3) y 2012 (4,5).
+- **Desempleo e informalidad:** EPH continua, trimestral desde 2003, sin desestacionalizar. 2000–2002: solo onda de octubre.
+- **Riesgo país:** último dato de cada mes (ArgentinaDatos).
+- **Reservas:** último dato de cada mes (BCRA).
+- **Soja:** promedio mensual (FMI vía FRED).
+- **Términos de intercambio:** trimestral. Se omite 2018, porque los niveles publicados en datos.gob.ar contradicen las variaciones del mismo archivo y el dato anual.
+- **`datos_manuales.csv`:** datos ya publicados que todavía no llegaron a la fuente automática. Se dejan de usar cuando la fuente los incorpora.
+
 ## Datos tomados de memoria (a verificar)
 
 - Pobreza 2005 e indigencia 2001, 2002 y 2005.

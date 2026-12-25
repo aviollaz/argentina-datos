@@ -1,0 +1,4 @@
+indicador,periodo,valor,fuente
+desempleo,2026-T3,8.3,"INDEC, EPH, informe del 18/12/2026 (cargado a mano hasta que llegue a datos.gob.ar)"
+informalidad_asalariados,2026-T3,37.3,"INDEC, EPH, informe del 18/12/2026 (cargado a mano hasta que llegue a datos.gob.ar)"
+ipc_nacional_nivel,2026-11,12980.68,"INDEC, IPC nacional, publicado el 15/12/2026 (cargado a mano hasta que llegue a datos.gob.ar)"

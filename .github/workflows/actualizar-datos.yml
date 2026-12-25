@@ -1,0 +1,49 @@
+name: Actualizar datos detallados
+
+on:
+  schedule:
+    - cron: '40 22 * * *' # 19:40 de Argentina, después de las publicaciones de las 16
+  workflow_dispatch:
+  push:
+    branches: [main]
+    paths: ['scripts/actualizar.py', 'datos_manuales.csv', '.github/workflows/actualizar-datos.yml']
+
+permissions:
+  contents: write
+  issues: write
+
+concurrency: actualizar-datos
+
+jobs:
+  actualizar:
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    steps:
+      - uses: actions/checkout@v4
+      - name: Descargar y controlar
+        id: datos
+        continue-on-error: true
+        env:
+          AVISO: ${{ runner.temp }}/aviso.md
+        run: python3 scripts/actualizar.py
+      - name: Guardar si hubo cambios
+        run: |
+          git add datos_detalle.csv
+          git diff --cached --quiet && exit 0
+          git config user.name 'github-actions[bot]'
+          git config user.email '41898282+github-actions[bot]@users.noreply.github.com'
+          git commit -m "Actualizar datos detallados ($(date -u +%F))"
+          git pull --rebase origin main
+          git push
+      - name: Avisar si algún control falló
+        if: steps.datos.outcome == 'failure'
+        env:
+          GH_TOKEN: ${{ github.token }}
+          AVISO: ${{ runner.temp }}/aviso.md
+        run: |
+          [ -f "$AVISO" ] || echo "El script de actualización falló. Ver el registro de la corrida." > "$AVISO"
+          titulo='Problema al actualizar los datos detallados'
+          n=$(gh issue list -R "$GITHUB_REPOSITORY" --state open --search "\"$titulo\" in:title" --json number -q '.[0].number')
+          if [ -z "$n" ]; then
+            gh issue create -R "$GITHUB_REPOSITORY" --title "$titulo" --body-file "$AVISO" --assignee "$GITHUB_REPOSITORY_OWNER"
+          fi

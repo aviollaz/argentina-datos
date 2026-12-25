@@ -39,7 +39,7 @@ body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.5 Archivo,system
 .side .close,.sidebtn,.scrim{display:none}
 .sec{font-size:clamp(22px,2.6vw,28px);line-height:1.1;font-weight:800;color:var(--ink);margin:22px 0 0;display:flex;align-items:center;gap:14px;scroll-margin-top:calc(var(--ctrlh,170px) + 12px)}
 .sec::after{content:'';flex:1;height:2px;background:var(--ink);opacity:.18}
-.sec[hidden],.card[hidden]{display:none}
+.sec[hidden],.card[hidden],.key[hidden],.tbl[hidden]{display:none}
 @media(max-width:1000px){
  .wrap{grid-template-columns:minmax(0,1fr)}
  .side{position:fixed;left:0;top:0;bottom:0;max-height:none;width:min(300px,86vw);z-index:40;background:var(--card);box-shadow:4px 0 24px #0004;padding:20px 16px;transform:translateX(-105%);transition:transform .2s}
@@ -83,6 +83,13 @@ h1{font-size:clamp(28px,4.4vw,44px);line-height:1.05;margin:0 0 6px;font-weight:
 .ticks span{position:absolute;font-variant-numeric:tabular-nums}
 .ticks span::before{content:'';position:absolute;left:50%;top:-5px;height:4px;border-left:1px solid var(--muted)}
 .all{font:700 13px Archivo,sans-serif;background:none;border:1px solid var(--grid);color:var(--ink);border-radius:8px;padding:6px 12px;cursor:pointer;min-height:34px}
+.modo{display:inline-flex;border:1px solid var(--grid);border-radius:8px;overflow:hidden;margin:2px 0 4px}
+.modo button{font:700 13px Archivo,sans-serif;background:none;border:0;color:var(--muted);padding:6px 12px;cursor:pointer;min-height:34px}
+.modo button[aria-pressed=true]{background:var(--navy);color:#fff}
+:root[data-theme=dark] .modo button[aria-pressed=true]{background:#5b8def}
+.modo button:focus-visible{outline:2px solid var(--warnb);outline-offset:-2px}
+.modo[hidden]{display:none}
+.fig.det>svg{cursor:crosshair;touch-action:pan-y}
 .why{margin:12px 14px 0;border:2px solid var(--warnb);border-radius:10px;padding:10px 14px;font-size:14px}
 .why b{font-size:15px}
 .why ol{margin:6px 0 0;padding-left:20px}.why li{margin:3px 0}
@@ -143,6 +150,7 @@ svg text{font-family:Archivo,system-ui,sans-serif}
 </button>
 <div class="ctrl">
  <div class="ctrl-top"><span class="range-lab" id="rlab"></span><span><small>Arrastrá los extremos o tocá un gobierno&nbsp;</small><button class="all" id="all">Ver todo</button></span></div>
+ <div class="modo" id="modo" role="group" aria-label="Nivel de detalle" hidden><button data-m="anual" aria-pressed="true">Anual</button><button data-m="detallado" aria-pressed="false">Detallado</button></div>
  <div id="axis"><div class="slider"><div class="track" id="track"></div><div class="sel" id="sel"></div>
   <input type="range" id="a" min="2000" max="2026" step="1" value="2012" aria-label="Año inicial">
   <input type="range" id="b" min="2000" max="2026" step="1" value="2026" aria-label="Año final"></div>
@@ -159,8 +167,8 @@ svg text{font-family:Archivo,system-ui,sans-serif}
 <div class="grid" id="grid"></div>
 <section class="data" id="datos">
  <h2>Datos crudos y fuentes</h2>
- <p>Cada valor de la página, con su fuente año por año. La metodología completa está en FUENTES.md.</p>
- <div class="acts"><a href="datos.csv" id="dl-csv">datos.csv</a><a href="FUENTES.md" id="dl-md">FUENTES.md</a><button id="copy">Copiar CSV</button><span id="copied" style="align-self:center;color:var(--muted);font-size:13px"></span></div>
+ <p>Cada valor de la página, con su fuente año por año. Las series mensuales y trimestrales están en datos_detalle.csv. La metodología completa está en FUENTES.md.</p>
+ <div class="acts"><a href="datos.csv" id="dl-csv">datos.csv</a><a href="datos_detalle.csv" id="dl-det">datos_detalle.csv</a><a href="FUENTES.md" id="dl-md">FUENTES.md</a><button id="copy">Copiar CSV</button><span id="copied" style="align-self:center;color:var(--muted);font-size:13px"></span></div>
  <div id="dtabs"></div>
 </section>
 <section class="notes">
@@ -168,6 +176,7 @@ svg text{font-family:Archivo,system-ui,sans-serif}
   <li>Cada año se asigna al gobierno que estuvo la mayor parte del año (2003: Néstor; 2007: Néstor).</li>
   <li>Línea punteada = sin dato o cambio de fuente. No leer ese salto como dato.</li>
   <li>2026 = dato parcial (ver cada gráfico).</li>
+  <li>Detallado: las franjas cambian en la fecha real de cada traspaso. Los gráficos sin serie mensual o trimestral siguen en anual.</li>
  </ul>
 </section>
 </main>
@@ -287,6 +296,33 @@ const CH=[
  foot:['<strong>Fuente:</strong> INDEC, índice de términos del intercambio. 2026: promedio del 1º y 2º trimestre.','Incluye soja, maíz, petróleo, etc.: mide si el mundo pagaba bien lo que vende Argentina. Más alto = viento a favor.']}
 ];
 
+/* ---------- modo detallado: series mensuales y trimestrales (datos_detalle.csv) ---------- */
+const DET={
+ infl:{k:'inflacion',s:'Variación interanual, mes a mes (2007–2017: por trimestre)',f:pct,cortes:[2007,2017.9],
+  foot:['<strong>Detallado:</strong> 2000–06: IPC del INDEC (Gran Buenos Aires). 2007–17: deflactor del PBI del INDEC, trimestral y nacional; mide los precios de todo lo que se produce, no solo lo que compra la gente. Desde diciembre de 2017: IPC nacional del INDEC.','Cada punto compara con el mismo período del año anterior, así que los primeros meses de un gobierno todavía reflejan sobre todo al anterior.','Desde 2017 el índice mantiene la misma canasta de consumo (encuesta de 2004), así que la serie es comparable de punta a punta. Existe una más reciente (2017–18) que todavía no se aplica.']},
+ des:{k:'desempleo',s:'% de la población activa, por trimestre',f:v=>nf(v)+'%',cortes:[2003],
+  foot:['<strong>Detallado:</strong> INDEC, EPH continua (vía datos.gob.ar). 2000–02: solo octubre, con la encuesta anterior.','Sin corregir por estacionalidad: el 1º trimestre suele dar más alto. Conviene comparar con el mismo trimestre de otro año. Sin dato entre fines de 2015 y principios de 2016.']},
+ inf:{k:'informalidad_asalariados',s:'% de asalariados sin aportes jubilatorios, por trimestre',f:v=>nf(v)+'%',cortes:[],
+  foot:['<strong>Detallado:</strong> INDEC, EPH continua (vía datos.gob.ar). Sin dato entre fines de 2015 y principios de 2016.','2020: la caída es por la pandemia (los informales perdieron el trabajo primero), no por formalización.']},
+ rp:{k:'riesgo_pais',s:'Puntos básicos, último dato de cada mes (EMBI)',f:v=>v.toLocaleString('es-AR'),cortes:[],
+  foot:['<strong>Detallado:</strong> JP Morgan EMBI (vía ArgentinaDatos). El último punto es el dato más reciente del mes en curso.','La caída de junio de 2005 es por el canje de deuda: los bonos en default salieron del índice.']},
+ res:{k:'reservas_bcra',s:'Reservas brutas a fin de cada mes, miles de millones de US$',f:v=>nf(v,1),cortes:[],
+  foot:['<strong>Detallado:</strong> BCRA (vía datos.gob.ar y API del BCRA).','Brutas: incluyen préstamos, swaps y encajes que no son del BCRA. Las netas son mucho menores.']},
+ soja:{k:'precio_soja',s:'US$ por tonelada, promedio mensual',f:v=>nf(v,0),cortes:[],
+  foot:['<strong>Detallado:</strong> FMI, precio internacional de la soja (vía FRED).']},
+ tot:{k:'terminos_de_intercambio',s:'Precio de lo que exporta Argentina vs. lo que importa, por trimestre (2004 = 100)',f:v=>nf(v,0),cortes:[],
+  foot:['<strong>Detallado:</strong> INDEC (vía datos.gob.ar). Se omite 2018: los trimestres publicados no coinciden con el dato anual.','Mide si el mundo pagaba bien lo que vende Argentina. Más alto = viento a favor.']}};
+/* fechas reales de traspaso, en años decimales */
+const TR=[2000,2002.003,2003.395,2007.94,2015.94,2019.94,2023.94,2027];
+const REEL=2011.94;
+const govT=t=>GOV[Math.max(0,TR.findIndex(x=>x>t)-1)];
+const MES=['ene','feb','mar','abr','may','jun','jul','ago','sep','oct','nov','dic'];
+const perT=p=>+p.slice(0,4)+(p[5]==='T'?(+p[6]-.5)/4:(+p.slice(5)-.5)/12);
+const perL=p=>p[5]==='T'?`${p[6]}º trim. ${p.slice(0,4)}`:`${MES[+p.slice(5)-1]} ${p.slice(0,4)}`;
+let MODO='anual';try{if(localStorage.getItem('modo')==='detallado')MODO='detallado'}catch(e){}
+const DD={};
+const esDet=c=>MODO==='detallado'&&DET[c.id]&&DD[DET[c.id].k];
+
 /* ---------- eventos de analítica (GoatCounter) ---------- */
 const track=(path,title)=>{try{if(window.goatcounter&&window.goatcounter.count)window.goatcounter.count({path,title,event:true})}catch(e){}};
 
@@ -393,22 +429,24 @@ function scale(c,Ys){
  return {yMin,yMax,yStep:step};
 }
 
-function frame(c,W,H,Ys){
+function frame(c,W,H,Ys,det){
  const m={l:W<470?36:46,r:12,t:16,b:30};
- const {yMin,yMax,yStep}=c.noY?{yMin:0,yMax:1,yStep:1}:scale(c,Ys);
+ const {yMin,yMax,yStep}=det?det:c.noY?{yMin:0,yMax:1,yStep:1}:scale(c,Ys);
  const SH=20,x0=m.l,x1=W-m.r,ys=m.t-8,y0=m.t+SH-2,y1=H-m.b;
  const step=(x1-x0)/Ys.length;
  const X=i=>x0+step*(i+.5);
  const Yp=v=>y1-(v-yMin)/(yMax-yMin)*(y1-y0);
  let s=`<defs><pattern id="h-${c.id}" width="7" height="7" patternUnits="userSpaceOnUse" patternTransform="rotate(45)"><line x1="0" y1="0" x2="0" y2="7" stroke="currentColor" stroke-opacity=".2" stroke-width="2.4"/></pattern></defs>`;
  const bands=[],reel=[];
- GOV.forEach(g=>{const a=Math.max(g.from,Ys[0]),b=Math.min(g.to,Ys[Ys.length-1]);if(a>b)return;
-  const xa=x0+step*Ys.indexOf(a),w=step*(b-a+1);bands.push(xa);
+ GOV.forEach((g,gi)=>{let a=Math.max(g.from,Ys[0]),b=Math.min(g.to,Ys[Ys.length-1]);if(det){if(TR[gi]>=Ys[Ys.length-1]+1||TR[gi+1]<=Ys[0])return;a=Ys[0];b=Ys[Ys.length-1]}else if(a>b)return;
+  let xa=x0+step*Ys.indexOf(a),w=step*(b-a+1);
+  if(det){const i=GOV.indexOf(g),ta=Math.max(TR[i],Ys[0]),tb=Math.min(TR[i+1],Ys[Ys.length-1]+1);xa=x0+step*(ta-Ys[0]);w=step*(tb-ta)}
+  bands.push(xa);
   s+=`<rect x="${xa}" y="${y0}" width="${w}" height="${y1-y0}" fill="${g.bg}"/>`;
   s+=`<rect x="${xa+1}" y="${ys}" width="${w-2}" height="${SH}" rx="4" fill="${g.c}"/>`;
   const nm=w>g.n.length*7.4+8?g.n:(w>SHORT[g.n].length*7+6?SHORT[g.n]:'');
   if(nm)s+=`<text x="${xa+w/2}" y="${ys+14}" text-anchor="middle" font-size="12" font-weight="800" fill="${g.n==='Macri'?'#2a2000':'#fff'}">${nm}</text>`;
-  if(g.re&&g.re>Ys[0]&&g.re<=b)reel.push(x0+step*Ys.indexOf(g.re))});
+  if(det){if(g.re&&REEL>Ys[0]&&REEL<Ys[Ys.length-1]+1)reel.push(x0+step*(REEL-Ys[0]))}else if(g.re&&g.re>Ys[0]&&g.re<=b)reel.push(x0+step*Ys.indexOf(g.re))});
  const hz=c.type==='bars'?[2000,2014]:(c.indec?[2007,2015]:null);
  if(hz){const a=Math.max(hz[0],Ys[0]),b=Math.min(hz[1],Ys[Ys.length-1]);
   if(a<=b){const xa=x0+step*Ys.indexOf(a),w=step*(b-a+1);
@@ -420,7 +458,7 @@ function frame(c,W,H,Ys){
   s+=`<text x="${x0-6}" y="${Yp(vv)+4}" text-anchor="end" font-size="12" fill="var(--muted)">${c.yf(vv)}</text>`}
  bands.slice(1).forEach(x=>{s+=`<line x1="${x}" x2="${x}" y1="${ys}" y2="${y1+4}" stroke="var(--ink)" stroke-opacity=".5" stroke-width="1.5"/>`});
  reel.forEach(x=>{s+=`<line x1="${x}" x2="${x}" y1="${y0}" y2="${y1+4}" stroke="var(--ink)" stroke-opacity=".35" stroke-width="1.2" stroke-dasharray="4 4"/>`;
-  if(!c.noY&&c.type==='line')s+=`<text x="${x+5}" y="${y1-6}" font-size="11" fill="var(--muted)">reelección</text>`});
+  if(!c.noY&&c.type==='line'&&!det)s+=`<text x="${x+5}" y="${y1-6}" font-size="11" fill="var(--muted)">reelección</text>`});
  const short=step<44;
  Ys.forEach((y,i)=>{const lab=short?("'"+String(y).slice(2)):y;
   if(step>=26||(Ys.length-1-i)%2===0)s+=`<text x="${X(i)}" y="${y1+18}" text-anchor="middle" font-size="${step<30?11:12}" font-weight="700" fill="${gov(y).c}">${lab}${y===2026?'*':''}</text>`});
@@ -500,10 +538,42 @@ function debt(c,W,H,Ys){
  return s;
 }
 
+function escala(vals,cero){
+ let lo=Math.min(...vals),hi=Math.max(...vals);if(cero)lo=Math.min(0,lo);
+ const span=(hi-lo)||1,raw=span/5,mag=10**Math.floor(Math.log10(raw)),step=[1,2,2.5,5,10].map(m=>m*mag).find(x=>x>=raw);
+ return {yMin:(lo<0&&-lo<step*.3)?lo-step*.08:Math.floor(lo/step)*step,yMax:Math.ceil((hi+span*.08)/step)*step,yStep:step}}
+
+function detalle(c,W,H,Ys){
+ const d=DET[c.id],t0=Ys[0],t1=Ys[Ys.length-1]+1,P=DD[d.k].filter(p=>p.t>=t0&&p.t<t1);
+ if(!P.length)return {s:frame(c,W,H,Ys).s,pts:[]};
+ const F=frame(c,W,H,Ys,escala(P.map(p=>p.v),c.yMin0||c.id==='infl'));let s=F.s;
+ const pts=P.map(p=>({...p,x:F.x0+F.step*(p.t-t0),y:F.Yp(p.v)}));
+ const paso=p=>p.p[5]==='T'?.25:1/12;
+ for(let k=1;k<pts.length;k++){const a=pts[k-1],b=pts[k];
+  const gap=b.t-a.t>Math.max(paso(a),paso(b))*1.6||d.cortes.some(x=>a.t<x&&b.t>=x);
+  s+=`<line x1="${a.x}" y1="${a.y}" x2="${b.x}" y2="${b.y}" stroke="${gap?'var(--muted)':govT(b.t).c}" stroke-width="${gap?1.8:2.4}" ${gap?'stroke-dasharray="4 4"':''} stroke-linecap="round"/>`}
+ const sep=(F.x1-F.x0)/pts.length;
+ if(sep>7)pts.forEach(p=>{s+=`<circle cx="${p.x}" cy="${p.y}" r="${sep>14?3.6:2.4}" fill="${govT(p.t).c}" stroke="var(--card)" stroke-width="1"/>`});
+ const et=(p,dy)=>{const lx=Math.min(Math.max(p.x,F.x0+20),F.x1-20);
+  s+=`<circle cx="${p.x}" cy="${p.y}" r="4" fill="${govT(p.t).c}" stroke="var(--card)" stroke-width="1.5"/><text x="${lx}" y="${p.y+dy}" text-anchor="middle" font-size="11.5" font-weight="700" fill="var(--ink)" paint-order="stroke" stroke="var(--card)" stroke-width="3">${d.f(p.v)}</text>`};
+ const ult=pts[pts.length-1],mx=pts.reduce((a,b)=>b.v>a.v?b:a),mn=pts.reduce((a,b)=>b.v<a.v?b:a);
+ const lejos=(a,b)=>Math.abs(a.x-b.x)>46||Math.abs(a.y-b.y)>26;
+ et(ult,ult===mn?17:-10);if(mx!==ult&&lejos(mx,ult))et(mx,-10);if(mn!==ult&&lejos(mn,ult)&&lejos(mn,mx))et(mn,mn.y+17>F.y1-2?-10:17);
+ return {s:s+'<g class="tip"></g>',pts,F,d}}
+
+function tip(el,ev){const D=el._det;if(!D||!D.pts.length)return;
+ const r=el.getBoundingClientRect(),x=ev.clientX-r.left;
+ const p=D.pts.reduce((a,b)=>Math.abs(b.x-x)<Math.abs(a.x-x)?b:a);
+ const l1=perL(p.p),l2=D.d.f(p.v),w=Math.max(l1.length*6.6,l2.length*8.6)+18,F=D.F;
+ let bx=p.x+10;if(bx+w>F.x1)bx=p.x-w-10;bx=Math.max(F.x0,bx);const by=Math.min(Math.max(p.y-50,F.y0+2),F.y1-46);
+ el.querySelector('.tip').innerHTML=`<line x1="${p.x}" x2="${p.x}" y1="${F.y0}" y2="${F.y1}" stroke="var(--ink)" stroke-opacity=".5"/><circle cx="${p.x}" cy="${p.y}" r="5" fill="${govT(p.t).c}" stroke="var(--card)" stroke-width="2"/><rect x="${bx}" y="${by}" width="${w}" height="42" rx="7" fill="var(--card)" stroke="var(--muted)"/><text x="${bx+9}" y="${by+16}" font-size="12" fill="var(--muted)">${l1}</text><text x="${bx+9}" y="${by+34}" font-size="15" font-weight="800" fill="var(--ink)">${l2}</text>`}
+
 const draws=[];
 CH.forEach(c=>{const el=document.getElementById('s-'+c.id);
+ if(DET[c.id]){['pointermove','pointerdown'].forEach(n=>el.addEventListener(n,e=>tip(el,e)));el.addEventListener('pointerleave',e=>{const g=el.querySelector('.tip');if(g&&e.pointerType==='mouse')g.innerHTML=''})}
  const draw=()=>{const W=el.clientWidth,H=el.clientHeight;if(!W)return;const Ys=ALL.filter(y=>y>=A&&y<=B);
-  c._series=c.series;
+  if(esDet(c)){const r=detalle(c,W,H,Ys);el._det=r;el.innerHTML=r.s;return}
+  el._det=null;c._series=c.series;
   if(c.rebase){const off=ALL.indexOf(Ys[0]);const v=c.series[0].v;let k=off;while(v[k]==null)k++;const base=v[k];
    c._series=[{...c.series[0],v:v.map(x=>x==null?null:x/base*100)}];
    document.getElementById('sub-'+c.id).textContent=c.s+`, ${ALL[k]} = 100`}
@@ -516,6 +586,17 @@ function setRange(a,b){A=a;B=b;ia.value=a;ib.value=b;
  document.getElementById('rlab').textContent=`${a} – ${b}`;
  tl.querySelectorAll('button').forEach(bt=>{const g=GOV[+bt.dataset.i];bt.classList.toggle('on',g.from<=b&&g.to>=a&&!(a===2000&&b===2026))});
  table();dtable();draws.forEach(d=>d())}
+const modoEl=document.getElementById('modo');
+function pintarModo(){
+ modoEl.querySelectorAll('button').forEach(b=>b.setAttribute('aria-pressed',b.dataset.m===MODO));
+ CH.forEach(c=>{const on=!!esDet(c),d=DET[c.id],q=x=>document.querySelector('#card-'+c.id+' '+x);
+  if(!d)return;
+  q('.fig').classList.toggle('det',on);
+  document.getElementById('sub-'+c.id).textContent=on?d.s:c.s;
+  q('footer ul').innerHTML=(on?d.foot:c.foot).map(f=>`<li>${f}</li>`).join('');
+  const key=q('.key');if(key)key.hidden=on;const tb=q('.tbl');if(tb)tb.hidden=on});
+ draws.forEach(f=>f())}
+modoEl.addEventListener('click',e=>{const b=e.target.closest('button');if(!b||b.dataset.m===MODO)return;MODO=b.dataset.m;try{localStorage.setItem('modo',MODO)}catch(x){}track('modo-'+MODO,'Modo '+MODO);pintarModo()});
 setRange(2007,2026);
 
 /* alinear la línea de tiempo con el área de los gráficos */
@@ -533,6 +614,10 @@ function parseCSV(t){const rows=[];let row=[],f='',q=false;for(let i=0;i<t.lengt
  if(q){if(ch=='"'){if(t[i+1]=='"'){f+='"';i++}else q=false}else f+=ch}
  else if(ch=='"')q=true;else if(ch==','){row.push(f);f=''}else if(ch=='\n'){row.push(f);rows.push(row);row=[];f=''}else if(ch!='\r')f+=ch}
  if(f||row.length){row.push(f);rows.push(row)}return rows}
+fetch('datos_detalle.csv').then(r=>r.ok?r.text():Promise.reject()).then(t=>{
+ parseCSV(t).slice(1).forEach(r=>{if(r.length>2&&r[2]!=='')(DD[r[0]]=DD[r[0]]||[]).push({p:r[1],t:perT(r[1]),v:+r[2]})});
+ Object.values(DD).forEach(l=>l.sort((a,b)=>a.t-b.t));
+ if(Object.keys(DD).length){modoEl.hidden=false;pintarModo()}}).catch(()=>{});
 let CSV='';
 fetch('datos.csv').then(r=>r.ok?r.text():Promise.reject()).then(t=>{CSV=t;const rows=parseCSV(t).slice(1);const by={};
  rows.forEach(r=>{(by[r[0]]=by[r[0]]||[]).push(r)});
